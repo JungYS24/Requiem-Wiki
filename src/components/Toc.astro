@@ -1,0 +1,18 @@
+---
+import { numberHeadings } from '../lib/wiki';
+interface Props { headings: { depth: number; slug: string; text: string }[] }
+const items = numberHeadings(Astro.props.headings.filter((h) => h.slug !== 'footnote-label'));
+---
+{items.length > 0 && (
+  <nav id="toc" class="my-5 inline-block min-w-56 rounded-md border border-slate-line bg-slate-card px-5 py-3 text-sm">
+    <div class="mb-1.5 font-serif font-bold text-parchment">목차</div>
+    <ol class="space-y-0.5">
+      {items.map((h) => (
+        <li style={`padding-left:${h.level * 1.1}rem`}>
+          <a href={`#${h.slug}`} class="text-burgundy-bright hover:underline">{h.num}</a>{' '}
+          <a href={`#${h.slug}`} class="text-parchment/90 hover:underline">{h.text}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

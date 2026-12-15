@@ -1,0 +1,18 @@
+---
+import WikiLayout from '../layouts/WikiLayout.astro';
+import DocList from '../components/DocList.astro';
+import { wikiIndex, NAMESPACES, namespaceOf } from '../lib/wiki';
+const { docs } = await wikiIndex();
+---
+<WikiLayout title="모든 문서">
+  <h1 class="mb-4 border-b-2 border-burgundy pb-2 font-serif text-3xl font-black">모든 문서 <span class="text-base text-mist">({docs.length})</span></h1>
+  {Object.entries(NAMESPACES).map(([ns, label]) => {
+    const list = docs.filter((d) => namespaceOf(d) === ns);
+    return list.length > 0 && (
+      <section class="mb-6">
+        <h2 class="mb-2 font-serif text-lg font-bold text-gold">{label} ({list.length})</h2>
+        <DocList docs={list} />
+      </section>
+    );
+  })}
+</WikiLayout>

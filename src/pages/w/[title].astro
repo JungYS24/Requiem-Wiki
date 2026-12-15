@@ -1,0 +1,109 @@
+---
+import { render } from 'astro:content';
+import WikiLayout from '../../layouts/WikiLayout.astro';
+import Infobox from '../../components/Infobox.astro';
+import Toc from '../../components/Toc.astro';
+import Fold from '../../components/Fold.astro';
+import Notice from '../../components/Notice.astro';
+import { wikiIndex, backlinksOf, categoriesOf, categoryUrl, docUrl, NAMESPACES, namespaceOf, type Doc } from '../../lib/wiki';
+
+export async function getStaticPaths() {
+  const { docs } = await wikiIndex();
+  return docs.map((doc) => ({ params: { title: doc.data.title }, props: { doc } }));
+}
+
+const { doc } = Astro.props as { doc: Doc };
+const { Content, headings } = await render(doc);
+const backlinks = await backlinksOf(doc.data.title);
+const categories = categoriesOf(doc);
+const d = doc.data;
+---
+<WikiLayout title={d.title} description={d.summary}>
+  <article>
+    <div class="mb-3 flex flex-wrap items-end gap-3 border-b-2 border-burgundy pb-2">
+      <h1 class="font-serif text-3xl font-black text-white">{d.title}</h1>
+      <span class="mb-1 text-xs text-mist">{NAMESPACES[namespaceOf(doc)] ?? ''} 문서</span>
+    </div>
+    {d.aliases.length > 0 && (
+      <p class="mb-2 text-sm text-mist">다른 이름: {d.aliases.join(', ')}</p>
+    )}
+    <div class="mb-4 rounded border border-slate-line bg-slate-card/60 px-3 py-1.5 text-sm">
+      <span class="text-mist">분류:</span>
+      {categories.map((c, i) => (
+        <>{i > 0 && <span class="text-mist"> | </span>}<a class="text-burgundy-bright hover:underline" href={categoryUrl(c)}>{c}</a></>
+      ))}
+    </div>
+
+    {d.placeholder && (
+      <Notice type="warn">
+        <strong class="text-burgundy-bright">자리표시 문서</strong> — 이 문서는 구조 확인용 샘플입니다. 괄호 안의 안내문을 실제 설정으로 바꾼 뒤
+        프런트매터의 <code>placeholder: true</code> 를 지우세요.
+      </Notice>
+    )}
+    {d.spoiler && <Notice type="spoiler">이 문서에는 스포일러가 포함되어 있습니다.</Notice>}
+
+    {d.infobox && (
+      <Infobox title={d.infoboxTitle ?? d.title} data={d.infobox} image={d.image} imageCaption={d.imageCaption} kind={NAMESPACES[namespaceOf(doc)]} />
+    )}
+
+    <Toc headings={headings} />
+
+    <div class="wiki-body">
+      <Content components={{ Fold, Notice }} />
+    </div>
+
+    <div class="clear-both"></div>
+    <section class="mt-10 rounded-md border border-slate-line bg-slate-card px-5 py-4 text-sm">
+      <h2 class="mb-2 font-serif text-base font-bold text-gold">이 문서를 링크한 문서 ({backlinks.length})</h2>
+      {backlinks.length ? (
+        <ul class="columns-2 gap-6 sm:columns-3">
+          {backlinks.map((b) => <li><a class="text-burgundy-bright hover:underline" href={docUrl(b.data.title)}>{b.data.title}</a></li>)}
+        </ul>
+      ) : <p class="text-mist">아직 이 문서를 링크한 문서가 없습니다.</p>}
+    </section>
+  </article>
+
+  <script>
+    // 1) 문단 제목 클릭 → 해당 문단 접기/펼치기 (나무위키식)
+    const body = document.querySelector('.wiki-body')!;
+    const level = (el: Element) => { const m = /^H([2-4])$/.exec(el.tagName); return m ? Number(m[1]) : 0; };
+    body.querySelectorAll('h2[data-num], h3[data-num], h4[data-num]').forEach((h) => {
+      h.addEventListener('click', () => {
+        const lv = level(h);
+        const collapsed = h.classList.toggle('section-collapsed');
+        let el = h.nextElementSibling;
+        while (el && !(level(el) && level(el) <= lv) && !el.matches('section.footnotes')) {
+          el.classList.toggle('section-hidden', collapsed);
+          el = el.nextElementSibling;
+        }
+      });
+    });
+
+    // 2) 각주 호버 툴팁
+    let tip: HTMLDivElement | null = null;
+    const hide = () => { tip?.remove(); tip = null; };
+    body.querySelectorAll<HTMLAnchorElement>('a[data-footnote-ref]').forEach((a) => {
+      const show = () => {
+        hide();
+        const raw = a.hash.slice(1);
+        const target = document.getElementById(raw) ?? document.getElementById(decodeURIComponent(raw));
+        if (!target) return;
+        tip = document.createElement('div');
+        tip.className = 'fn-tooltip';
+        tip.innerHTML = `<strong class="text-gold">[${a.textContent}]</strong> ` + target.innerHTML;
+        document.body.appendChild(tip);
+        const r = a.getBoundingClientRect();
+        const left = Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - tip.offsetWidth - 8);
+        tip.style.left = `${Math.max(8, left)}px`;
+        tip.style.top = `${window.scrollY + r.bottom + 6}px`;
+      };
+      a.addEventListener('mouseenter', show);
+      a.addEventListener('focus', show);
+      a.addEventListener('mouseleave', hide);
+      a.addEventListener('blur', hide);
+      // 모바일: 첫 탭은 툴팁, 두 번째 탭에 이동
+      a.addEventListener('click', (e) => { if (matchMedia('(hover: none)').matches && !tip) { e.preventDefault(); show(); } });
+    });
+    document.addEventListener('scroll', hide, { passive: true });
+  </script>
+</WikiLayout>

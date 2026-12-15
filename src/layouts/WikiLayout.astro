@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import { href, docUrl, wikiIndex } from '../lib/wiki';
+
+interface Props { title: string; description?: string }
+const { title, description } = Astro.props;
+const siteName = '버건디 브라이트 아카이브';
+const { docs } = await wikiIndex();
+// 제목 검색용 데이터 (본문 검색은 4단계 Pagefind 에서)
+const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases, u: docUrl(d.data.title) }));
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === siteName ? siteName : `${title} - ${siteName}`}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap" />
+  </head>
+  <body class="min-h-screen">
+    <header class="sticky top-0 z-40 border-b border-burgundy/60 bg-obsidian/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5">
+        <a href={href()} class="flex items-center gap-2 font-serif text-lg font-black tracking-wide text-parchment no-underline">
+          <span class="inline-block h-5 w-5 rotate-45 border-2 border-gold bg-burgundy"></span>
+          <span>버건디 브라이트</span>
+          <span class="hidden text-xs font-medium text-gold sm:inline">적명세계관 아카이브</span>
+        </a>
+        <nav class="ml-auto hidden gap-4 text-sm text-mist md:flex">
+          <a class="hover:text-parchment" href={href('모든문서/')}>모든 문서</a>
+          <a class="hover:text-parchment" href={href('분류/')}>분류</a>
+          <a class="hover:text-parchment" href={href('작성필요/')}>작성 필요</a>
+          <a class="hover:text-parchment" id="random-link" href="#">무작위</a>
+        </nav>
+        <div class="relative w-44 sm:w-60">
+          <input id="wiki-search" type="search" placeholder="문서 제목 검색" autocomplete="off"
+            class="w-full rounded border border-slate-line bg-slate-card px-3 py-1.5 text-sm text-parchment placeholder:text-mist/70 focus:border-burgundy-bright focus:outline-none" />
+          <ul id="wiki-search-results" class="absolute right-0 left-0 mt-1 hidden max-h-80 overflow-auto rounded border border-slate-line bg-slate-card text-sm shadow-xl"></ul>
+        </div>
+      </div>
+      <nav class="flex justify-center gap-5 border-t border-slate-line py-1.5 text-xs text-mist md:hidden">
+        <a href={href('모든문서/')}>모든 문서</a>
+        <a href={href('분류/')}>분류</a>
+        <a href={href('작성필요/')}>작성 필요</a>
+      </nav>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-6">
+      <slot />
+    </main>
+
+    <footer class="mt-16 border-t border-slate-line py-6 text-center text-xs text-mist">
+      버건디 브라이트 · 적명세계관 아카이브 — 문서 수정 이력은 Git 커밋 기록으로 관리됩니다.
+    </footer>
+
+    <script is:inline define:vars={{ searchData }}>
+      window.__WIKI_SEARCH__ = searchData;
+    </script>
+    <script>
+      const data: { t: string; a: string[]; u: string }[] = (window as any).__WIKI_SEARCH__ ?? [];
+      const input = document.getElementById('wiki-search') as HTMLInputElement;
+      const list = document.getElementById('wiki-search-results') as HTMLUListElement;
+      const norm = (s: string) => s.toLowerCase().replace(/\s+/g, '');
+      // 한글 초성 검색: "ㅂㄱㄷ" → 버건디
+      const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+      const chosung = (s: string) => [...s].map((c) => {
+        const code = c.charCodeAt(0) - 0xac00;
+        return code >= 0 && code < 11172 ? CHO[Math.floor(code / 588)] : c;
+      }).join('');
+      let selected = -1;
+      function render(q: string) {
+        const n = norm(q);
+        if (!n) { list.classList.add('hidden'); return; }
+        const hits = data.filter((d) => [d.t, ...d.a].some((x) => norm(x).includes(n) || chosung(norm(x)).includes(n))).slice(0, 10);
+        list.innerHTML = hits.length
+          ? hits.map((h, i) => `<li><a class="block px-3 py-1.5 hover:bg-burgundy/40 ${i === selected ? 'bg-burgundy/40' : ''}" href="${h.u}">${h.t}</a></li>`).join('')
+          : `<li class="px-3 py-1.5 text-mist">일치하는 문서가 없습니다</li>`;
+        list.classList.remove('hidden');
+      }
+      input.addEventListener('input', () => { selected = -1; render(input.value); });
+      input.addEventListener('keydown', (e) => {
+        const items = list.querySelectorAll('a');
+        if (e.key === 'ArrowDown') { selected = Math.min(selected + 1, items.length - 1); render(input.value); e.preventDefault(); }
+        if (e.key === 'ArrowUp') { selected = Math.max(selected - 1, 0); render(input.value); e.preventDefault(); }
+        if (e.key === 'Enter') { const a = items[Math.max(selected, 0)]; if (a) location.href = a.href; }
+        if (e.key === 'Escape') list.classList.add('hidden');
+      });
+      document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('#wiki-search, #wiki-search-results')) list.classList.add('hidden'); });
+      document.getElementById('random-link')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (data.length) location.href = data[Math.floor(Math.random() * data.length)].u;
+      });
+    </script>
+  </body>
+</html>

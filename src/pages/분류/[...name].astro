@@ -1,0 +1,40 @@
+---
+import WikiLayout from '../../layouts/WikiLayout.astro';
+import DocList from '../../components/DocList.astro';
+import { categoryIndex, categoryUrl, type Doc } from '../../lib/wiki';
+
+export async function getStaticPaths() {
+  const idx = await categoryIndex();
+  const names = [...idx.keys()];
+  return names.map((name) => ({
+    params: { name },
+    props: {
+      name,
+      docs: idx.get(name)!,
+      children: names.filter((n) => n.startsWith(name + '/') && n.split('/').length === name.split('/').length + 1),
+    },
+  }));
+}
+const { name, docs, children } = Astro.props as { name: string; docs: Doc[]; children: string[] };
+const parts = name.split('/');
+---
+<WikiLayout title={`분류:${name}`}>
+  <div class="mb-4 border-b-2 border-burgundy pb-2">
+    <div class="text-xs text-mist">
+      {parts.slice(0, -1).map((_, i) => (
+        <><a class="hover:underline" href={categoryUrl(parts.slice(0, i + 1).join('/'))}>{parts[i]}</a> › </>
+      ))}
+    </div>
+    <h1 class="font-serif text-3xl font-black">분류:{name}</h1>
+  </div>
+  {children.length > 0 && (
+    <section class="mb-6">
+      <h2 class="mb-2 font-serif text-lg font-bold text-gold">하위 분류 ({children.length})</h2>
+      <ul class="text-sm">
+        {children.map((c) => <li><a class="text-burgundy-bright hover:underline" href={categoryUrl(c)}>{c.split('/').pop()}</a></li>)}
+      </ul>
+    </section>
+  )}
+  <h2 class="mb-2 font-serif text-lg font-bold text-gold">이 분류에 속하는 문서 ({docs.length})</h2>
+  <DocList docs={docs} />
+</WikiLayout>

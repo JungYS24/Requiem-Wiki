@@ -1,0 +1,19 @@
+---
+import WikiLayout from '../layouts/WikiLayout.astro';
+import { wantedDocs, docUrl } from '../lib/wiki';
+const wanted = await wantedDocs();
+---
+<WikiLayout title="작성이 필요한 문서">
+  <h1 class="mb-2 border-b-2 border-burgundy pb-2 font-serif text-3xl font-black">작성이 필요한 문서</h1>
+  <p class="mb-4 text-sm text-mist">다른 문서에서 <code>[[링크]]</code> 되었지만 아직 만들어지지 않은 문서입니다. 많이 링크된 순서로 정렬됩니다.</p>
+  {wanted.length ? (
+    <ul class="space-y-1 text-sm">
+      {wanted.map(([title, from]) => (
+        <li>
+          <span class="font-semibold text-[#e0525a]">{title}</span>
+          <span class="text-mist"> ← {[...from].map((f, i) => <>{i > 0 && ', '}<a class="text-burgundy-bright hover:underline" href={docUrl(f)}>{f}</a></>)}</span>
+        </li>
+      ))}
+    </ul>
+  ) : <p>모든 링크가 존재하는 문서를 가리킵니다.</p>}
+</WikiLayout>

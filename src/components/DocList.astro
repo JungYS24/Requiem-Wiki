@@ -1,0 +1,13 @@
+---
+import { docUrl, type Doc } from '../lib/wiki';
+interface Props { docs: Doc[]; cols?: boolean }
+const { docs, cols = true } = Astro.props;
+---
+<ul class:list={['text-sm', { 'columns-1 gap-6 sm:columns-2 lg:columns-3': cols }]}>
+  {docs.map((d) => (
+    <li class="break-inside-avoid py-0.5">
+      <a class="text-burgundy-bright hover:underline" href={docUrl(d.data.title)}>{d.data.title}</a>
+      {d.data.summary && <span class="text-mist"> — {d.data.summary}</span>}
+    </li>
+  ))}
+</ul>

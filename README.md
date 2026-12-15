@@ -1,0 +1,82 @@
+# 버건디 브라이트 아카이브 위키
+
+적명세계관 설정을 나무위키 스타일로 정리하는 정적 위키입니다. Astro + MDX 기반이라 서버 없이 GitHub Pages 등에 올릴 수 있습니다.
+
+## 실행
+
+```bash
+npm install
+npm run dev        # http://localhost:4321 에서 미리보기 (문서 저장 시 자동 반영)
+npm run build      # dist/ 에 정적 사이트 생성
+```
+
+GitHub Pages 프로젝트 페이지(`https://아이디.github.io/저장소/`)로 올릴 때는 `BASE_PATH=/저장소/ npm run build`.
+
+## 문서 쓰기
+
+```bash
+npm run new -- 인물 "인물 이름"     # templates/인물.mdx 로 src/content/characters/인물 이름.mdx 생성
+npm run new -- 단체 "단체 이름"
+npm run new -- 설정 "용어 이름"     # 지역, 연표 도 가능
+```
+
+| 폴더 (`src/content/`) | 내용 | 기본 분류 |
+| --- | --- | --- |
+| `overview/` | 세계관 개요 | 적명세계관/개요 |
+| `characters/` | 인물 | 적명세계관/인물 |
+| `organizations/` | 단체·세력 | 적명세계관/단체 |
+| `lore/` | 규칙·능력 체계·용어 | 적명세계관/설정 |
+| `locations/` | 지역·거점 | 적명세계관/지역 |
+| `timeline/` | 연표·사건 | 적명세계관/연표 |
+
+문서 URL은 파일 이름이 아니라 프런트매터의 `title` 로 정해집니다 (`/w/문서 제목/`).
+
+### 문법
+
+| 쓰는 법 | 결과 |
+| --- | --- |
+| `[[샘플 인물 A]]` | 내부 링크. 없는 문서는 빨간 링크로 표시되고 '작성 필요' 목록에 올라감 |
+| `[[샘플 인물 A\|표시할 글]]` | 다른 글자로 보이는 링크 |
+| `[[샘플 인물 A#능력]]` | 특정 문단으로 링크 |
+| `[[별칭]]` | `aliases` 에 적은 이름으로도 링크됨 |
+| `## 제목` / `### 소제목` | 자동 번호(1., 1.1.) + 목차. 제목을 누르면 문단 접기 |
+| `본문[^1]` + `[^1]: 각주 내용` | [1] 각주. 마우스를 올리면 툴팁 |
+| `~~취소선~~` | 취소선 |
+| `<Fold title="연표">…</Fold>` | 접기 블록. `spoiler` 를 붙이면 스포일러 표시, `open` 은 처음부터 펼침 |
+| `<Notice type="warn">…</Notice>` | 안내 틀 (info / warn / spoiler) |
+
+`<Fold>` 안에서 마크다운을 쓰려면 여는 태그 다음과 닫는 태그 앞에 빈 줄을 두세요.
+
+### 프런트매터
+
+```yaml
+title: "문서 제목"          # 필수. URL·링크 대상
+aliases: ["이명", "약칭"]
+summary: "한 줄 소개"       # 목록과 검색 결과에 표시
+category: "인물/주연"       # 선택. 생략하면 폴더 기준. 여러 개면 배열
+infobox:                    # 우측 요약표. 값 안에서도 [[링크]] 사용 가능, 배열은 줄바꿈
+  소속: "[[단체]]"
+  주요인물: ["[[인물A]]", "[[인물B]]"]
+infoboxTitle: "표 제목"     # 선택
+image: "/images/파일.webp"  # 선택. public/images/ 에 넣기
+spoiler: true               # 문서 상단 스포일러 경고
+placeholder: true           # 샘플 문서 표시. 실제 설정을 채우면 지우기
+```
+
+## 페이지
+
+- `/` 대문, `/모든문서/`, `/분류/`(분류 트리), `/작성필요/`(링크는 있는데 아직 없는 문서)
+- 각 문서 하단에 '이 문서를 링크한 문서'(역링크)가 본문과 인포박스 링크 기준으로 자동 생성됩니다.
+- 상단 검색창은 문서 제목·별칭 검색(초성 검색 지원). 본문 검색은 4단계에서 Pagefind 로 붙일 예정입니다.
+
+## 구조
+
+```
+plugins/remark-wikilink.mjs        [[링크]] → <a> 변환 (빌드 시)
+plugins/rehype-section-numbers.mjs 문단 번호
+src/lib/wikilink-core.mjs          링크 파서 (공용)
+src/lib/wiki.ts                    문서 색인·역링크·분류
+src/components/                    Infobox, Toc, Fold, Notice
+src/pages/w/[title].astro          문서 페이지
+templates/                         새 문서 템플릿
+```

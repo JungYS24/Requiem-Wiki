@@ -1,0 +1,7 @@
+---
+// 문서 상단 안내 틀. type: info | warn | spoiler
+interface Props { type?: 'info' | 'warn' | 'spoiler' }
+const { type = 'info' } = Astro.props;
+const color = { info: 'border-gold', warn: 'border-burgundy-bright', spoiler: 'border-[#e0525a]' }[type];
+---
+<div class={`my-3 rounded border-l-4 ${color} bg-slate-card px-4 py-2.5 text-sm`}><slot /></div>

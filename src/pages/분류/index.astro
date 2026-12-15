@@ -1,0 +1,20 @@
+---
+import WikiLayout from '../../layouts/WikiLayout.astro';
+import { categoryIndex, categoryUrl } from '../../lib/wiki';
+const cats = [...(await categoryIndex()).entries()].sort((a, b) => a[0].localeCompare(b[0], 'ko'));
+---
+<WikiLayout title="분류 목록">
+  <h1 class="mb-4 border-b-2 border-burgundy pb-2 font-serif text-3xl font-black">분류 목록</h1>
+  <ul class="space-y-1">
+    {cats.map(([name, docs]) => {
+      const depth = name.split('/').length - 1;
+      return (
+        <li style={`padding-left:${depth * 1.25}rem`}>
+          {depth > 0 && <span class="text-gold">└ </span>}
+          <a class="text-burgundy-bright hover:underline" href={categoryUrl(name)}>분류:{name}</a>
+          <span class="text-xs text-mist"> ({docs.length})</span>
+        </li>
+      );
+    })}
+  </ul>
+</WikiLayout>
