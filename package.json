@@ -4,7 +4,7 @@
   "description": "버건디 브라이트(적명세계관) 아카이브 위키",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "new": "node scripts/new-doc.mjs"
   },
@@ -19,5 +19,8 @@
     "unist-util-visit": "^5.2.0"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "pagefind": "^1.6.0"
+  }
 }

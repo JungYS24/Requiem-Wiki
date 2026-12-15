@@ -1,0 +1,37 @@
+---
+import WikiLayout from '../layouts/WikiLayout.astro';
+import { href } from '../lib/wiki';
+const pf = href('pagefind/');
+---
+<WikiLayout title="본문 검색">
+  <h1 class="mb-4 border-b-2 border-burgundy pb-2 font-serif text-3xl font-black">본문 검색</h1>
+  <link rel="stylesheet" href={`${pf}pagefind-ui.css`} />
+  <div id="pagefind-search"></div>
+  <p id="pagefind-missing" class="hidden text-sm text-mist">
+    검색 색인이 없습니다. 본문 검색은 <code>npm run build</code> 로 빌드한 사이트(배포본, <code>npm run preview</code>)에서만 동작합니다.
+  </p>
+  <script is:inline define:vars={{ pf }}>
+    const s = document.createElement('script');
+    s.src = `${pf}pagefind-ui.js`;
+    s.onload = () => {
+      const ui = new PagefindUI({
+        element: '#pagefind-search',
+        showSubResults: true,
+        showImages: false,
+        resetStyles: false,
+        translations: {
+          placeholder: '본문 내용으로 검색',
+          zero_results: '[SEARCH_TERM]에 대한 결과가 없습니다',
+          many_results: '[SEARCH_TERM] 검색 결과 [COUNT]건',
+          one_result: '[SEARCH_TERM] 검색 결과 1건',
+          load_more: '결과 더 보기',
+          clear_search: '지우기',
+        },
+      });
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) ui.triggerSearch(q);
+    };
+    s.onerror = () => document.getElementById('pagefind-missing').classList.remove('hidden');
+    document.head.appendChild(s);
+  </script>
+</WikiLayout>
