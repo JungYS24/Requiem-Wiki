@@ -1,0 +1,44 @@
+---
+// 문서 상단 '[ 펼치기 · 접기 ]' 내비게이션 박스. 정의는 src/data/navboxes.yaml
+import { getEntry } from 'astro:content';
+import { wikiTextToHtml } from '../lib/wikilink-core.mjs';
+import { wikiIndex, categoryIndex, base, href, docUrl } from '../lib/wiki';
+
+interface Props { id: string; current?: string }
+const { id, current } = Astro.props;
+const entry = await getEntry('navboxes', id);
+const { titleMap } = await wikiIndex();
+const auto = entry?.data.category ? ((await categoryIndex()).get(entry.data.category) ?? []) : [];
+const link = (s: string) => wikiTextToHtml(s, titleMap, base);
+---
+{entry ? (
+  <details class="navbox">
+    <summary>
+      <div class="navbox-head">
+        {entry.data.image && <img src={href(entry.data.image)} alt="" class="mx-auto mb-1 h-12 w-auto" />}
+        <div>{entry.data.title}</div>
+      </div>
+      <div class="navbox-toggle">[ 펼치기 · 접기 ]</div>
+    </summary>
+    <div class="navbox-body">
+      {auto.length > 0 && (
+        <div class="navbox-row">
+          <div class="navbox-label">문서</div>
+          <div class="navbox-items">
+            {auto.map((d) => (
+              <a href={docUrl(d.data.title)} class:list={['wikilink', { 'font-bold text-white!': d.data.title === current }]}>{d.data.title}</a>
+            ))}
+          </div>
+        </div>
+      )}
+      {entry.data.groups.map((g) => (
+        <div class="navbox-row">
+          <div class="navbox-label">{g.label}</div>
+          <div class="navbox-items">{g.items.map((it) => <span set:html={link(it)} />)}</div>
+        </div>
+      ))}
+    </div>
+  </details>
+) : (
+  <div class="my-2 rounded border border-dashed border-burgundy-bright px-3 py-2 text-xs text-burgundy-bright">내비게이션 박스 '{id}' 정의가 src/data/navboxes.yaml 에 없습니다.</div>
+)}
