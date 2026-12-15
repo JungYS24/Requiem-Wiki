@@ -4,9 +4,11 @@ interface Props { headings: { depth: number; slug: string; text: string }[] }
 const items = numberHeadings(Astro.props.headings.filter((h) => h.slug !== 'footnote-label'));
 ---
 {items.length > 0 && (
-  <nav id="toc" class="my-5 inline-block min-w-56 rounded-md border border-slate-line bg-slate-card px-5 py-3 text-sm">
-    <div class="mb-1.5 font-serif font-bold text-parchment">목차</div>
-    <ol class="space-y-0.5">
+  <details id="toc" open class="toc my-5 inline-block min-w-60 border border-slate-line bg-slate-card px-5 py-3 text-sm">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-serif text-base font-bold text-parchment">
+      목차 <span class="toc-chevron text-mist">⌄</span>
+    </summary>
+    <ol class="mt-2 space-y-0.5">
       {items.map((h) => (
         <li style={`padding-left:${h.level * 1.1}rem`}>
           <a href={`#${h.slug}`} class="text-burgundy-bright hover:underline">{h.num}</a>{' '}
@@ -14,5 +16,5 @@ const items = numberHeadings(Astro.props.headings.filter((h) => h.slug !== 'foot
         </li>
       ))}
     </ol>
-  </nav>
+  </details>
 )}

@@ -1,38 +1,100 @@
 ---
+// 나무위키식 인물·단체 요약표.
+// 제목 + 부제(원어 표기) 헤더 → 대표 이미지(여러 장이면 탭) + 캡션 바 → 라벨/값 표(값이 객체면 하위 행) → 맨 아래 접기 행
 import { wikiTextToHtml } from '../lib/wikilink-core.mjs';
-import { wikiIndex, base } from '../lib/wiki';
+import { wikiIndex, base, href } from '../lib/wiki';
 
+type Cell = string | number | (string | number)[];
+type Value = Cell | Record<string, Cell>;
 interface Props {
   title: string;
-  data: Record<string, string | number | (string | number)[]>;
-  image?: string;
-  imageCaption?: string;
+  subtitles?: string[];
+  data: Record<string, Value>;
+  images?: { src: string; caption?: string }[];
+  fold?: { title: string; rows: Record<string, Value> };
   kind?: string;
 }
-const { title, data, image, imageCaption, kind } = Astro.props;
+const { title, subtitles = [], data, images = [], fold, kind } = Astro.props;
 const { titleMap } = await wikiIndex();
-const cell = (v: string | number | (string | number)[]) =>
-  (Array.isArray(v) ? v : [v]).map((x) => wikiTextToHtml(String(x), titleMap, base)).join('<br />');
+const html = (v: Cell) => (Array.isArray(v) ? v : [v]).map((x) => wikiTextToHtml(String(x), titleMap, base)).join('<br />');
+const isGroup = (v: Value): v is Record<string, Cell> => !!v && typeof v === 'object' && !Array.isArray(v);
+const src = (s: string) => (/^(https?:)?\/\//.test(s) ? s : href(s));
+const uid = `ib-${Math.random().toString(36).slice(2, 8)}`;
 ---
-<aside class="infobox float-none mb-5 w-full overflow-hidden rounded-md border border-burgundy bg-slate-card text-sm shadow-lg md:float-right md:ml-6 md:w-80">
-  <div class="bg-burgundy px-3 py-2.5 text-center">
-    {kind && <div class="text-[0.7rem] tracking-[0.2em] text-gold">{kind}</div>}
+<aside class="infobox mb-5 w-full border-2 border-burgundy bg-slate-card text-sm shadow-lg md:float-right md:ml-6 md:w-[22rem]">
+  <header class="bg-[#2a0f1a] px-3 py-2.5 text-center">
+    {kind && <div class="text-[0.68rem] tracking-[0.25em] text-gold/80">{kind}</div>}
     <div class="font-serif text-lg font-bold text-white">{title}</div>
-  </div>
-  {image && (
-    <figure class="border-b border-slate-line bg-obsidian">
-      <img src={image} alt={imageCaption ?? title} class="mx-auto max-h-80 w-full object-contain" loading="lazy" />
-      {imageCaption && <figcaption class="px-3 py-1 text-center text-xs text-mist">{imageCaption}</figcaption>}
-    </figure>
-  )}
-  <table class="w-full border-collapse">
-    <tbody>
-      {Object.entries(data).map(([k, v]) => (
-        <tr class="border-b border-slate-line last:border-0">
-          <th class="w-24 bg-burgundy/25 px-3 py-1.5 text-left align-top font-semibold whitespace-nowrap text-gold">{k}</th>
-          <td class="px-3 py-1.5 align-top" set:html={cell(v)} />
-        </tr>
+    {subtitles.map((s) => <div class="text-xs font-semibold text-parchment/85" set:html={wikiTextToHtml(s, titleMap, base)} />)}
+  </header>
+
+  {images.length > 0 && (
+    <div class="infobox-images" data-ib={uid}>
+      {images.length > 1 && (
+        <div class="flex border-y border-burgundy/60 text-xs">
+          {images.map((im, i) => (
+            <button type="button" data-tab={i} class:list={['ib-tab flex-1 px-2 py-1.5', { active: i === 0 }]}>{im.caption ?? `이미지 ${i + 1}`}</button>
+          ))}
+        </div>
+      )}
+      {images.map((im, i) => (
+        <figure data-panel={i} class:list={['bg-obsidian', { hidden: i !== 0 }]}>
+          <img src={src(im.src)} alt={im.caption ?? title} class="mx-auto max-h-[30rem] w-full object-contain" loading="lazy" />
+          {im.caption && <figcaption class="bg-[#2a0f1a] px-3 py-1.5 text-center text-xs font-bold text-white">{im.caption}</figcaption>}
+        </figure>
       ))}
+    </div>
+  )}
+
+  <table class="ib-table w-full border-collapse">
+    <tbody>
+      {Object.entries(data).map(([k, v]) =>
+        isGroup(v) ? (
+          Object.entries(v).map(([sk, sv], i) => (
+            <tr>
+              {i === 0 && <th rowspan={Object.keys(v).length}>{k}</th>}
+              <td class="ib-subkey">{sk}</td>
+              <td set:html={html(sv)} />
+            </tr>
+          ))
+        ) : (
+          <tr><th>{k}</th><td colspan="2" set:html={html(v)} /></tr>
+        )
+      )}
     </tbody>
   </table>
+
+  {fold && (
+    <details class="ib-fold">
+      <summary>[ {fold.title} ]</summary>
+      <table class="ib-table w-full border-collapse">
+        <tbody>
+          {Object.entries(fold.rows).map(([k, v]) =>
+            isGroup(v) ? (
+              Object.entries(v).map(([sk, sv], i) => (
+                <tr>
+                  {i === 0 && <th rowspan={Object.keys(v).length}>{k}</th>}
+                  <td class="ib-subkey">{sk}</td>
+                  <td set:html={html(sv)} />
+                </tr>
+              ))
+            ) : (
+              <tr><th>{k}</th><td colspan="2" set:html={html(v)} /></tr>
+            )
+          )}
+        </tbody>
+      </table>
+    </details>
+  )}
 </aside>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.infobox-images').forEach((box) => {
+    box.querySelectorAll<HTMLButtonElement>('.ib-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        box.querySelectorAll('.ib-tab').forEach((b) => b.classList.toggle('active', b === btn));
+        box.querySelectorAll('[data-panel]').forEach((p) => p.classList.toggle('hidden', (p as HTMLElement).dataset.panel !== btn.dataset.tab));
+      });
+    });
+  });
+</script>

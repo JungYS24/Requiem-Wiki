@@ -1,37 +1,70 @@
 ---
-# 이 파일을 src/content/characters/ 에 복사한 뒤 내용을 채우세요. 파일 이름은 영문/숫자 권장 (예: char-hero.mdx)
+# 이 파일을 src/content/characters/ 에 복사하거나 `npm run new -- 인물 "이름"` 으로 만드세요.
 title: "인물 이름"
-aliases: []            # 이명·약칭. [[이명]] 으로 링크해도 이 문서로 연결됩니다.
+aliases: []                       # 이명·약칭. [[이명]] 으로 링크해도 이 문서로 연결됩니다.
 summary: "한 줄 소개"
-# category: "인물/주연"  # 생략하면 폴더 기준 '적명세계관/인물'. 하위 분류가 필요할 때만 적으세요.
-# image: "/images/인물이름.webp"   # public/images/ 에 넣은 이미지
+# category: ["인물", "단체명/구성원"]   # 생략하면 '적명세계관/인물'
+navboxes: ["등장인물"]            # 상단 펼치기·접기 박스. src/data/navboxes.yaml 의 id
+infoboxSubtitles: ["원어 표기", "영문 표기"]
+images:                           # public/images/ 에 넣은 이미지. 여러 장이면 탭으로 전환
+  - { src: "/images/portrait-placeholder.svg", caption: "원작 이미지" }
 infobox:
   이명: ""
-  소속: "[[소속 단체]]"
-  직책: ""
-  종족: ""
   나이: ""
-  위험도: ""
+  생일: ""
+  출신지: "[[지역]]"
+  신체:                           # 값에 항목을 나열하면 하위 행으로 표시
+    키: ""
+    체중: ""
+  소속: "[[소속 단체]]"
+  능력 계통: ""
   첫 등장: ""
+infoboxFold:                      # 인포박스 맨 아래 [ 접기 행 ]
+  title: "능력치"
+  rows:
+    힘: ""
+    지능: ""
 spoiler: false
 ---
 
-## 개요
+> 대표 대사 한 줄.
+> 원어 대사가 있다면 둘째 줄에.
 
-## 외모
+(작품명)의 등장인물. [[소속 단체]]의 (직책)이다.
 
-## 성격
+## 설정 이미지
 
-## 능력
+<Gallery items={[
+  { src: "/images/gallery-placeholder.svg", caption: "설정화" },
+  { src: "/images/gallery-placeholder.svg", caption: "작중 모습" },
+]} />
+
+## 특징
+
+### 외모
+
+### 성격
+
+> 성격이 드러나는 대사.
+
+## 작중 행적
+
+<Fold title="스포일러 주의" spoiler>
+
+### 과거
+
+### (에피소드 이름) 편
+
+</Fold>
+
+## 전투력
+
+### 능력
+
+#### (능력 이름)
 
 ## 인간관계
 
 ### [[다른 인물]]
-
-## 행적
-
-<Fold title="본편 행적" spoiler>
-
-</Fold>
 
 ## 기타

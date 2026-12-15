@@ -5,6 +5,9 @@ import Infobox from '../../components/Infobox.astro';
 import Toc from '../../components/Toc.astro';
 import Fold from '../../components/Fold.astro';
 import Notice from '../../components/Notice.astro';
+import NavBox from '../../components/NavBox.astro';
+import Gallery from '../../components/Gallery.astro';
+import { editUrl, historyUrl, lastModified, formatKST } from '../../lib/site';
 import { wikiIndex, backlinksOf, categoriesOf, categoryUrl, docUrl, NAMESPACES, namespaceOf, type Doc } from '../../lib/wiki';
 
 export async function getStaticPaths() {
@@ -17,22 +20,43 @@ const { Content, headings } = await render(doc);
 const backlinks = await backlinksOf(doc.data.title);
 const categories = categoriesOf(doc);
 const d = doc.data;
+const filePath = doc.filePath ?? '';
+const modified = filePath ? lastModified(filePath) : null;
+const images = d.images.length ? d.images : d.image ? [{ src: d.image, caption: d.imageCaption }] : [];
 ---
 <WikiLayout title={d.title} description={d.summary}>
   <article data-pagefind-body>
-    <div class="mb-3 flex flex-wrap items-end gap-3 border-b-2 border-burgundy pb-2">
-      <h1 class="font-serif text-3xl font-black text-white" data-pagefind-meta="title">{d.title}</h1>
-      <span class="mb-1 text-xs text-mist">{NAMESPACES[namespaceOf(doc)] ?? ''} 문서</span>
+    <div class="mb-3 flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h1 class="font-serif text-3xl font-black text-white" data-pagefind-meta="title">{d.title}</h1>
+        <p class="mt-1 text-xs text-mist" data-pagefind-ignore>
+          {modified ? <>최근 수정 시각: <time datetime={modified.toISOString()}>{formatKST(modified)}</time></> : '아직 커밋되지 않은 문서'}
+          <span class="ml-2">· {NAMESPACES[namespaceOf(doc)] ?? ''} 문서</span>
+        </p>
+      </div>
+      {filePath && (
+        <div class="doc-actions flex overflow-hidden rounded border border-slate-line text-sm" data-pagefind-ignore>
+          <a href={editUrl(filePath)} target="_blank" rel="noopener">✎ 편집</a>
+          <a href={historyUrl(filePath)} target="_blank" rel="noopener">⟲ 역사</a>
+        </div>
+      )}
     </div>
     {d.aliases.length > 0 && (
       <p class="mb-2 text-sm text-mist">다른 이름: {d.aliases.join(', ')}</p>
     )}
-    <div class="mb-4 rounded border border-slate-line bg-slate-card/60 px-3 py-1.5 text-sm">
-      <span class="text-mist">분류:</span>
+    <div class="mb-4 rounded border border-slate-line bg-slate-card/60 px-3 py-1.5 text-sm" data-pagefind-ignore>
+      <span class="font-bold text-parchment">분류:</span>
       {categories.map((c, i) => (
         <>{i > 0 && <span class="text-mist"> | </span>}<a class="text-burgundy-bright hover:underline" href={categoryUrl(c)}>{c}</a></>
       ))}
     </div>
+
+    {d.navboxes.length > 0 && (
+      <div class="mb-4 space-y-2.5" data-pagefind-ignore>
+        {d.navboxes.map((id) => <NavBox id={id} current={d.title} />)}
+      </div>
+    )}
+    {d.navboxes.length > 0 && <hr class="mb-4 border-slate-line" />}
 
     {d.placeholder && (
       <Notice type="warn">
@@ -43,13 +67,13 @@ const d = doc.data;
     {d.spoiler && <Notice type="spoiler">이 문서에는 스포일러가 포함되어 있습니다.</Notice>}
 
     {d.infobox && (
-      <Infobox title={d.infoboxTitle ?? d.title} data={d.infobox} image={d.image} imageCaption={d.imageCaption} kind={NAMESPACES[namespaceOf(doc)]} />
+      <Infobox title={d.infoboxTitle ?? d.title} subtitles={d.infoboxSubtitles} data={d.infobox} images={images} fold={d.infoboxFold} kind={NAMESPACES[namespaceOf(doc)]} />
     )}
 
     <Toc headings={headings} />
 
-    <div class="wiki-body">
-      <Content components={{ Fold, Notice }} />
+    <div class="wiki-body" data-edit-url={filePath ? editUrl(filePath) : ''}>
+      <Content components={{ Fold, Notice, Gallery }} />
     </div>
 
     <div class="clear-both"></div>
@@ -67,8 +91,25 @@ const d = doc.data;
     // 1) 문단 제목 클릭 → 해당 문단 접기/펼치기 (나무위키식)
     const body = document.querySelector('.wiki-body')!;
     const level = (el: Element) => { const m = /^H([2-4])$/.exec(el.tagName); return m ? Number(m[1]) : 0; };
+    const edit = (body as HTMLElement).dataset.editUrl;
     body.querySelectorAll('h2[data-num], h3[data-num], h4[data-num]').forEach((h) => {
-      h.addEventListener('click', () => {
+      // 접힘 표시 화살표와 문단별 [편집] 링크
+      const chev = document.createElement('span');
+      chev.className = 'sec-chev';
+      chev.textContent = '⌄';
+      h.prepend(chev);
+      if (edit) {
+        const a = document.createElement('a');
+        a.className = 'sec-edit';
+        a.href = edit;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = '[편집]';
+        a.addEventListener('click', (e) => e.stopPropagation());
+        h.append(a);
+      }
+      h.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('a')) return;
         const lv = level(h);
         const collapsed = h.classList.toggle('section-collapsed');
         let el = h.nextElementSibling;

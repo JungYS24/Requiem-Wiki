@@ -1,0 +1,23 @@
+# 문서 상단 '펼치기 · 접기' 내비게이션 박스.
+# 문서 프런트매터에 navboxes: ["등장인물"] 처럼 id 를 적으면 그 문서 위에 붙는다.
+# image 는 public/ 기준 경로 (예: /images/emblem.svg). 생략 가능.
+
+- id: 등장인물
+  title: 등장인물 목록
+  image: /images/emblem-placeholder.svg
+  category: 적명세계관/인물
+
+- id: 샘플 단체 A
+  title: 샘플 단체 A
+  image: /images/emblem-placeholder.svg
+  groups:
+    - label: 수장
+      items: ["[[샘플 인물 A]]"]
+    - label: 구성원
+      items: ["[[샘플 인물 C]]", "(구성원 추가)"]
+
+- id: 샘플 단체 B
+  title: 샘플 단체 B
+  groups:
+    - label: 수장
+      items: ["[[샘플 인물 B]]"]

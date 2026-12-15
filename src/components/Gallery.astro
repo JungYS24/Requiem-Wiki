@@ -1,0 +1,16 @@
+---
+// 이미지 갤러리 표. 사용법 (MDX):
+// <Gallery items={[{ src: "/images/a.webp", caption: "설정화" }, { src: "/images/b.webp", caption: "작중 모습" }]} />
+import { href } from '../lib/wiki';
+interface Props { items: { src: string; caption?: string }[]; height?: string }
+const { items, height = '22rem' } = Astro.props;
+const src = (s: string) => (/^(https?:)?\/\//.test(s) ? s : href(s));
+---
+<div class="gallery not-prose" style={`--cols:${Math.min(items.length, 4)}`}>
+  {items.map((it) => (
+    <figure>
+      <a href={src(it.src)} target="_blank" rel="noopener"><img src={src(it.src)} alt={it.caption ?? ''} style={`max-height:${height}`} loading="lazy" /></a>
+      {it.caption && <figcaption>{it.caption}</figcaption>}
+    </figure>
+  ))}
+</div>
