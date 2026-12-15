@@ -155,3 +155,11 @@ details.ib-fold > summary::-webkit-details-marker { display: none; }
 .gallery figcaption { border-top: 1px solid var(--color-slate-line); background: var(--color-slate-card); text-align: center; font-size: .85rem; font-weight: 700; padding: .4rem; }
 .wiki-body .gallery a::after { content: none; }
 @media (max-width: 640px) { .gallery { grid-template-columns: 1fr; } .gallery figure { border-right: 0; border-bottom: 1px solid var(--color-slate-line); } }
+
+/* ---------- 검수 표시 배지 (**[확정 기록]** 등) ---------- */
+.status { display: inline-block; font: 700 .72rem/1.5 var(--font-sans); padding: 0 .45rem; border-radius: 3px; border: 1px solid; vertical-align: .1em; margin-right: .2rem; white-space: nowrap; }
+.status-confirmed { color: #e8c77a; border-color: #c5a059; background: #c5a05922; }
+.status-session { color: #8fc1e8; border-color: #4c7fa8; background: #4c7fa822; }
+.status-summary { color: #b9b1c0; border-color: #5a5163; background: #5a516322; }
+.status-draft { color: #e6a06a; border-color: #a8643a; background: #a8643a22; }
+.status-unverified { color: #f07b8a; border-color: #b82952; background: #b8295222; }

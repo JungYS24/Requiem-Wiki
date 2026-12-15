@@ -3,7 +3,7 @@ import WikiLayout from '../layouts/WikiLayout.astro';
 import DocList from '../components/DocList.astro';
 import { wikiIndex, NAMESPACES, namespaceOf, docUrl, href, categoryUrl, ROOT_CATEGORY } from '../lib/wiki';
 const { docs } = await wikiIndex();
-const overview = docs.find((d) => namespaceOf(d) === 'overview');
+const overview = docs.find((d) => d.data.title === '세계관 개요') ?? docs.find((d) => namespaceOf(d) === 'overview');
 ---
 <WikiLayout title="버건디 브라이트 아카이브">
   <section class="relative mb-8 overflow-hidden rounded-lg border border-burgundy bg-gradient-to-br from-burgundy/50 via-slate-card to-obsidian px-6 py-10 text-center">

@@ -10,9 +10,10 @@ const MAP = {
   설정: ['lore', '설정·지역·사건.mdx'],
   지역: ['locations', '설정·지역·사건.mdx'],
   연표: ['timeline', '설정·지역·사건.mdx'],
+  차원: ['worlds', '설정·지역·사건.mdx'],
 };
 if (!MAP[kind] || !title) {
-  console.log('사용법: npm run new -- <인물|단체|설정|지역|연표> "문서 제목" [파일이름]');
+  console.log('사용법: npm run new -- <인물|단체|설정|지역|연표|차원> "문서 제목" [파일이름]');
   process.exit(1);
 }
 const [dir, tpl] = MAP[kind];
