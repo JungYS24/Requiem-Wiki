@@ -82,3 +82,17 @@ details.fold.spoiler > summary { border-left-color: #e0525a; }
 /* 인포박스(float) 옆에서 배경·테두리가 겹치지 않도록 */
 .wiki-body blockquote, .wiki-body table, details.fold { overflow: hidden; }
 details.fold[open] > summary::before { content: "▼"; transform: none; }
+
+/* ---------- Pagefind 검색 UI ---------- */
+#pagefind-search {
+  --pagefind-ui-primary: var(--color-burgundy-bright);
+  --pagefind-ui-text: var(--color-parchment);
+  --pagefind-ui-background: var(--color-slate-card);
+  --pagefind-ui-border: var(--color-slate-line);
+  --pagefind-ui-tag: #2a2330;
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 6px;
+  --pagefind-ui-font: var(--font-sans);
+}
+#pagefind-search .pagefind-ui__result-link { color: var(--color-burgundy-bright); }
+#pagefind-search mark { background: color-mix(in srgb, var(--color-gold) 35%, transparent); color: #fff; }

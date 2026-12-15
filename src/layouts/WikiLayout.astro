@@ -6,7 +6,7 @@ interface Props { title: string; description?: string }
 const { title, description } = Astro.props;
 const siteName = '버건디 브라이트 아카이브';
 const { docs } = await wikiIndex();
-// 제목 검색용 데이터 (본문 검색은 4단계 Pagefind 에서)
+// 헤더 검색창용 제목·별칭 데이터 (본문 검색은 /검색/ 페이지의 Pagefind)
 const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases, u: docUrl(d.data.title) }));
 ---
 <!doctype html>
@@ -34,6 +34,7 @@ const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases, u: doc
           <a class="hover:text-parchment" href={href('모든문서/')}>모든 문서</a>
           <a class="hover:text-parchment" href={href('분류/')}>분류</a>
           <a class="hover:text-parchment" href={href('작성필요/')}>작성 필요</a>
+          <a class="hover:text-parchment" href={href('검색/')}>본문 검색</a>
           <a class="hover:text-parchment" id="random-link" href="#">무작위</a>
         </nav>
         <div class="relative w-44 sm:w-60">
@@ -46,6 +47,7 @@ const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases, u: doc
         <a href={href('모든문서/')}>모든 문서</a>
         <a href={href('분류/')}>분류</a>
         <a href={href('작성필요/')}>작성 필요</a>
+        <a href={href('검색/')}>본문 검색</a>
       </nav>
     </header>
 
@@ -57,11 +59,13 @@ const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases, u: doc
       버건디 브라이트 · 적명세계관 아카이브 — 문서 수정 이력은 Git 커밋 기록으로 관리됩니다.
     </footer>
 
-    <script is:inline define:vars={{ searchData }}>
+    <script is:inline define:vars={{ searchData, searchPage: href('검색/') }}>
       window.__WIKI_SEARCH__ = searchData;
+      window.__WIKI_SEARCH_PAGE__ = searchPage;
     </script>
     <script>
       const data: { t: string; a: string[]; u: string }[] = (window as any).__WIKI_SEARCH__ ?? [];
+      const searchPage: string = (window as any).__WIKI_SEARCH_PAGE__;
       const input = document.getElementById('wiki-search') as HTMLInputElement;
       const list = document.getElementById('wiki-search-results') as HTMLUListElement;
       const norm = (s: string) => s.toLowerCase().replace(/\s+/g, '');
@@ -78,7 +82,8 @@ const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases, u: doc
         const hits = data.filter((d) => [d.t, ...d.a].some((x) => norm(x).includes(n) || chosung(norm(x)).includes(n))).slice(0, 10);
         list.innerHTML = hits.length
           ? hits.map((h, i) => `<li><a class="block px-3 py-1.5 hover:bg-burgundy/40 ${i === selected ? 'bg-burgundy/40' : ''}" href="${h.u}">${h.t}</a></li>`).join('')
-          : `<li class="px-3 py-1.5 text-mist">일치하는 문서가 없습니다</li>`;
+          : `<li class="px-3 py-1.5 text-mist">제목이 일치하는 문서가 없습니다</li>`;
+        list.innerHTML += `<li class="border-t border-slate-line"><a class="block px-3 py-1.5 text-gold hover:bg-burgundy/40" href="${searchPage}?q=${encodeURIComponent(q)}">본문에서 '${q.replace(/[<>&"]/g, '')}' 검색 ›</a></li>`;
         list.classList.remove('hidden');
       }
       input.addEventListener('input', () => { selected = -1; render(input.value); });

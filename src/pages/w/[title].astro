@@ -19,9 +19,9 @@ const categories = categoriesOf(doc);
 const d = doc.data;
 ---
 <WikiLayout title={d.title} description={d.summary}>
-  <article>
+  <article data-pagefind-body>
     <div class="mb-3 flex flex-wrap items-end gap-3 border-b-2 border-burgundy pb-2">
-      <h1 class="font-serif text-3xl font-black text-white">{d.title}</h1>
+      <h1 class="font-serif text-3xl font-black text-white" data-pagefind-meta="title">{d.title}</h1>
       <span class="mb-1 text-xs text-mist">{NAMESPACES[namespaceOf(doc)] ?? ''} 문서</span>
     </div>
     {d.aliases.length > 0 && (
@@ -53,7 +53,7 @@ const d = doc.data;
     </div>
 
     <div class="clear-both"></div>
-    <section class="mt-10 rounded-md border border-slate-line bg-slate-card px-5 py-4 text-sm">
+    <section data-pagefind-ignore class="mt-10 rounded-md border border-slate-line bg-slate-card px-5 py-4 text-sm">
       <h2 class="mb-2 font-serif text-base font-bold text-gold">이 문서를 링크한 문서 ({backlinks.length})</h2>
       {backlinks.length ? (
         <ul class="columns-2 gap-6 sm:columns-3">

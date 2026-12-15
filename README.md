@@ -10,7 +10,13 @@ npm run dev        # http://localhost:4321 에서 미리보기 (문서 저장 �
 npm run build      # dist/ 에 정적 사이트 생성
 ```
 
-GitHub Pages 프로젝트 페이지(`https://아이디.github.io/저장소/`)로 올릴 때는 `BASE_PATH=/저장소/ npm run build`.
+`npm run build` 는 Astro 빌드 후 Pagefind 로 본문 검색 색인(`dist/pagefind/`)까지 만듭니다. 본문 검색은 `npm run dev` 에서는 동작하지 않고, 빌드 후 `npm run preview` 나 배포본에서 확인할 수 있습니다.
+
+## 배포 (GitHub Pages)
+
+`main` 브랜치에 푸시하면 `.github/workflows/deploy.yml` 이 자동으로 빌드·배포합니다.
+처음 한 번만 저장소 **Settings → Pages → Build and deployment → Source** 를 **GitHub Actions** 로 바꿔 주세요.
+하위 경로(`/저장소이름/`)는 워크플로가 자동으로 맞춥니다. 직접 빌드할 때는 `BASE_PATH=/저장소이름/ npm run build`.
 
 ## 문서 쓰기
 
@@ -67,7 +73,7 @@ placeholder: true           # 샘플 문서 표시. 실제 설정을 채우면 �
 
 - `/` 대문, `/모든문서/`, `/분류/`(분류 트리), `/작성필요/`(링크는 있는데 아직 없는 문서)
 - 각 문서 하단에 '이 문서를 링크한 문서'(역링크)가 본문과 인포박스 링크 기준으로 자동 생성됩니다.
-- 상단 검색창은 문서 제목·별칭 검색(초성 검색 지원). 본문 검색은 4단계에서 Pagefind 로 붙일 예정입니다.
+- 상단 검색창은 문서 제목·별칭 검색(초성 검색 지원). 결과 맨 아래 '본문에서 검색'이나 `/검색/` 페이지에서 Pagefind 본문 검색을 할 수 있습니다.
 
 ## 구조
 
