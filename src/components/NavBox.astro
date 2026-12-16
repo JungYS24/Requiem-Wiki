@@ -18,10 +18,10 @@ const style = t
   : undefined;
 ---
 {entry ? (
-  <details class:list={["navbox", { "navbox-themed": t }]} style={style}>
+  <details class:list={["navbox", { "navbox-themed": t, "navbox-arcana": id === "21 아르카나" }]} style={style}>
     <summary>
       <div class="navbox-head">
-        {entry.data.symbol ? <div class="navbox-symbol">{entry.data.symbol}</div> : entry.data.image && <img src={href(entry.data.image)} alt="" class="mx-auto mb-1 h-12 w-auto" />}
+        {entry.data.symbol ? <div class="navbox-symbol">{entry.data.symbol}</div> : entry.data.image && <img src={href(entry.data.image)} alt="" class="navbox-emblem mx-auto mb-1 h-12 w-auto" />}
         <div class="navbox-title">{entry.data.title}</div>
       </div>
       <div class="navbox-toggle">[ 펼치기 · 접기 ]</div>

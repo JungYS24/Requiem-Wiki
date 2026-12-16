@@ -161,6 +161,95 @@ details.navbox.navbox-themed { border-color: var(--nb-border); background: var(-
 .navbox-items { padding: .45rem .8rem; display: flex; flex-wrap: wrap; gap: .2rem .4rem; }
 .navbox-items > * + *::before { content: "·"; color: var(--color-mist); margin-right: .4rem; }
 
+/* 21 아르카나 — 보라 단청의 꽃살·연화 문양과 얇은 금색 띠 */
+details.navbox.navbox-arcana {
+  --arcana-gold: #cbb082;
+  --arcana-ink: #22132e;
+  border: 2px solid #9c7cb8;
+  box-shadow: inset 0 0 0 1px #cbb08255;
+  overflow: hidden;
+}
+.navbox-arcana .navbox-head {
+  position: relative;
+  isolation: isolate;
+  padding: 1.15rem 1rem .95rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, #9767bc55, transparent 70%),
+    linear-gradient(180deg, #3d2154, #281735);
+  border-block: 1px solid #cbb082;
+}
+.navbox-arcana .navbox-head::before,
+.navbox-arcana .navbox-head::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 9px;
+  background:
+    radial-gradient(ellipse at 50% 100%, #cbb082 0 13%, #70508b 15% 30%, #ad8ac6 32% 39%, #362344 41% 48%, transparent 50%) 0 0 / 24px 9px repeat-x,
+    linear-gradient(#5c3978, #27172f);
+  border-block: 1px solid #9c7cb8;
+  pointer-events: none;
+}
+.navbox-arcana .navbox-head::before { top: 0; transform: rotate(180deg); }
+.navbox-arcana .navbox-head::after { bottom: 0; }
+.navbox-arcana .navbox-emblem {
+  width: 5.2rem;
+  height: 5.2rem;
+  object-fit: contain;
+  margin-bottom: .3rem;
+  filter: drop-shadow(0 2px 5px #10081b99);
+}
+.navbox-arcana .navbox-title {
+  font-size: 1.05rem;
+  letter-spacing: .045em;
+}
+.navbox-arcana .navbox-toggle {
+  color: #eadcf6;
+  background: #301b42;
+  border-color: #8865a3;
+}
+.navbox-arcana .navbox-toggle:hover { background: #45265e; }
+.navbox-arcana .navbox-body { border-top-color: #8865a3; }
+.navbox-arcana .navbox-row { border-color: #6a4a80; }
+.navbox-arcana .navbox-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 6.6rem;
+  background: linear-gradient(135deg, #4b2a61, #30203d);
+  border-right: 1px solid #6a4a80;
+  color: #e8d3fa;
+  font-variant-numeric: tabular-nums;
+}
+.navbox-arcana .navbox-items {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  padding: 0;
+  background: #4c325e;
+}
+.navbox-arcana .navbox-items > span {
+  display: block;
+  min-width: 0;
+  padding: .48rem .65rem;
+  background: var(--arcana-ink);
+  color: #cdb8dd;
+  overflow-wrap: anywhere;
+}
+.navbox-arcana .navbox-items > span:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.navbox-arcana .navbox-items > * + *::before { content: none; }
+.navbox-arcana .navbox-items a.wikilink { color: #efdbff; font-weight: 700; }
+.navbox-arcana .navbox-items a.wikilink:hover { color: #ffebbf; text-decoration: underline; }
+.navbox-arcana summary:focus-visible { outline: 2px solid #e9caff; outline-offset: -3px; }
+@media (max-width: 600px) {
+  .navbox-arcana .navbox-row { flex-direction: column; }
+  .navbox-arcana .navbox-label { flex: 0 0 auto; border-right: 0; border-bottom: 1px solid #6a4a80; padding: .32rem .55rem; }
+  .navbox-arcana .navbox-items { grid-template-columns: 1fr; }
+  .navbox-arcana .navbox-items > span { padding: .42rem .65rem; }
+}
+
 /* ---------- 인포박스 표 ---------- */
 .ib-table th {
   width: 6.5rem; background: #2a0f1a; color: #fff; font-weight: 700; text-align: center; vertical-align: middle;
