@@ -102,7 +102,7 @@
 
 - id: 폰 바르한
   title: 폰 바르한
-  image: /images/emblem-placeholder.svg
+  image: /images/icons/ponbarhan.png
   groups:
     - label: 근거지
       items: ["[[바르한 왕도]]"]
@@ -194,3 +194,19 @@
       items: ["제1석 우미츠키", "2위 녹슨 영감 (사망)", "3위 [[스칼렛]]", "6위 쿠사리키 (토벌)"]
     - label: 기타
       items: ["« 사슬 »", "발할라에서 온 자객", "피의 군주(血主)"]
+
+- id: 백색나침반
+  title: 백색나침반
+  image: /images/icons/whitecompass.png
+  groups:
+    - label: 설립자
+      items: ["카카루치 입센"]
+    - label: 소속
+      items: ["[[플러리쉬 입센]] (설립자의 수양딸)", "[[로제트]] (체인 메이드, 본명 로제트라)"]
+
+- id: 뇌의 일족
+  title: 뇌의 일족
+  image: /images/icons/noe-clan.png
+  groups:
+    - label: 헌터협회 ⚡ 표식
+      items: ["[[장의사 하트|하트]]", "염왕 아스란", "[[뇌왕]]", "역병 전도사 게로", "빙결 여제 밀리오레", "워록 다니엘"]
