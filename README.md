@@ -104,3 +104,7 @@ src/components/                    Infobox, Toc, Fold, Notice
 src/pages/w/[title].astro          문서 페이지
 templates/                         새 문서 템플릿
 ```
+
+## 인수인계
+
+새 집필자는 [HANDOFF.md](HANDOFF.md)를 먼저 읽는다.
