@@ -10,11 +10,12 @@ export const ROOT_CATEGORY = '적명세계관';
 /** 폴더(네임스페이스) → 기본 분류 이름 */
 export const NAMESPACES: Record<string, string> = {
   overview: '개요',
+  worlds: '차원',
   characters: '인물',
   organizations: '단체',
   lore: '설정',
   locations: '지역',
-  timeline: '연표',
+  timeline: '연표·사건',
 };
 
 export const base = import.meta.env.BASE_URL;

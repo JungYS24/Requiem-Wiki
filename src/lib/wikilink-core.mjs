@@ -10,8 +10,9 @@ export function parseWikiLinks(text) {
     out.push({
       raw: m[0],
       index: m.index,
-      target: m[1].trim(),
-      anchor: m[2]?.trim() || null,
+      // 표 안에서는 [[문서\|표시]] 처럼 | 를 이스케이프하므로 끝의 \ 를 뗀다
+      target: m[1].replace(/\\$/, '').trim(),
+      anchor: m[2]?.replace(/\\$/, '').trim() || null,
       label: m[3]?.trim() || null,
     });
   }
