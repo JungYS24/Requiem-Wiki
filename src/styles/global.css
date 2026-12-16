@@ -126,6 +126,7 @@ details.navbox { border: 2px solid var(--color-burgundy); background: var(--colo
 details.navbox > summary { list-style: none; cursor: pointer; }
 details.navbox > summary::-webkit-details-marker { display: none; }
 .navbox-head { background: #2a0f1a; color: #fff; text-align: center; font-weight: 700; font-size: .92rem; padding: .6rem; }
+.navbox-symbol { font-family: var(--font-serif, serif); font-size: 1.6rem; font-weight: 900; letter-spacing: .3em; color: var(--color-gold); margin-bottom: .2rem; }
 .navbox-toggle { text-align: center; font-size: .82rem; font-weight: 700; padding: .35rem; border-top: 1px solid var(--color-burgundy); color: var(--color-parchment); }
 .navbox-toggle:hover { background: color-mix(in srgb, var(--color-burgundy) 25%, transparent); }
 .navbox-body { border-top: 1px solid var(--color-burgundy); font-size: .88rem; }

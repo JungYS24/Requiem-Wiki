@@ -12,10 +12,22 @@ import { wikiIndex, backlinksOf, categoriesOf, categoryUrl, docUrl, NAMESPACES, 
 
 export async function getStaticPaths() {
   const { docs } = await wikiIndex();
-  return docs.map((doc) => ({ params: { title: doc.data.title }, props: { doc } }));
+  const pages = docs.map((doc) => ({ params: { title: doc.data.title }, props: { doc } as { doc: Doc; to?: string } }));
+  // "이름#문단" 별칭은 /w/이름/ 에 그 문단으로 넘겨주는 페이지를 만든다
+  const taken = new Set(docs.map((d) => d.data.title));
+  for (const doc of docs) for (const a of doc.data.aliases) {
+    const i = a.indexOf('#');
+    if (i < 0) continue;
+    const name = a.slice(0, i).trim();
+    if (taken.has(name)) continue;
+    taken.add(name);
+    pages.push({ params: { title: name }, props: { doc, to: docUrl(doc.data.title, a.slice(i + 1).trim()) } });
+  }
+  return pages;
 }
 
-const { doc } = Astro.props as { doc: Doc };
+const { doc, to } = Astro.props as { doc: Doc; to?: string };
+if (to) return new Response(`<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><title>넘겨주기</title><p><a href="${to}">${doc.data.title}</a> 문서로 넘어갑니다.</p>`, { headers: { 'content-type': 'text/html; charset=utf-8' } });
 const { Content, headings } = await render(doc);
 const backlinks = await backlinksOf(doc.data.title);
 const categories = categoriesOf(doc);
@@ -42,7 +54,7 @@ const images = d.images.length ? d.images : d.image ? [{ src: d.image, caption: 
       )}
     </div>
     {d.aliases.length > 0 && (
-      <p class="mb-2 text-sm text-mist">다른 이름: {d.aliases.join(', ')}</p>
+      <p class="mb-2 text-sm text-mist">다른 이름: {d.aliases.map((a) => a.split('#')[0]).join(', ')}</p>
     )}
     <div class="mb-4 rounded border border-slate-line bg-slate-card/60 px-3 py-1.5 text-sm" data-pagefind-ignore>
       <span class="font-bold text-parchment">분류:</span>

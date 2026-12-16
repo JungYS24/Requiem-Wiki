@@ -4,10 +4,10 @@ import { href, docUrl, wikiIndex } from '../lib/wiki';
 
 interface Props { title: string; description?: string }
 const { title, description } = Astro.props;
-const siteName = '버건디 브라이트 아카이브';
+const siteName = '레퀴엠 위키';
 const { docs } = await wikiIndex();
 // 헤더 검색창용 제목·별칭 데이터 (본문 검색은 /검색/ 페이지의 Pagefind)
-const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases, u: docUrl(d.data.title) }));
+const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases.map((x) => x.split('#')[0]), u: docUrl(d.data.title) }));
 ---
 <!doctype html>
 <html lang="ko">
@@ -27,7 +27,7 @@ const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases, u: doc
       <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5">
         <a href={href()} class="flex items-center gap-2 font-serif text-lg font-black tracking-wide text-parchment no-underline">
           <span class="inline-block h-5 w-5 rotate-45 border-2 border-gold bg-burgundy"></span>
-          <span>버건디 브라이트</span>
+          <span>레퀴엠 위키</span>
           <span class="hidden text-xs font-medium text-gold sm:inline">적명세계관 아카이브</span>
         </a>
         <nav class="ml-auto hidden gap-4 text-sm text-mist md:flex">
@@ -56,7 +56,7 @@ const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases, u: doc
     </main>
 
     <footer class="mt-16 border-t border-slate-line py-6 text-center text-xs text-mist">
-      버건디 브라이트 · 적명세계관 아카이브 — 문서 수정 이력은 Git 커밋 기록으로 관리됩니다.
+      레퀴엠 위키 · 적명세계관 아카이브 — 문서 수정 이력은 Git 커밋 기록으로 관리됩니다.
     </footer>
 
     <script is:inline define:vars={{ searchData, searchPage: href('검색/') }}>

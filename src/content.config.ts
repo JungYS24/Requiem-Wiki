@@ -41,6 +41,8 @@ const navboxes = defineCollection({
   schema: z.object({
     title: z.string(),
     image: z.string().optional(),
+    // 이미지 대신 상단에 크게 쓸 글자 심볼 (예: 六甲惡魔)
+    symbol: z.string().optional(),
     // 분류를 지정하면 그 분류 문서가 자동으로 목록에 들어간다
     category: z.string().optional(),
     groups: z.array(z.object({ label: z.string(), items: z.array(z.string()) })).default([]),

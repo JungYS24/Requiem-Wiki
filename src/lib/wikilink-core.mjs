@@ -23,17 +23,34 @@ export function normalizeTitle(t) {
   return String(t).trim().replace(/\s+/g, ' ');
 }
 
-/** 문서 목록({title, aliases})으로 제목·별칭 → 정식 제목 맵을 만든다. */
+/** 별칭 "이름#문단" 을 { name, anchor } 로 나눈다. 문단이 있으면 그 문단으로 넘겨주는 넘겨주기 별칭이다. */
+export function splitAlias(a) {
+  const i = String(a).indexOf('#');
+  return i < 0 ? { name: String(a), anchor: null } : { name: String(a).slice(0, i), anchor: String(a).slice(i + 1).trim() || null };
+}
+
+/** 문서 목록({title, aliases})으로 제목·별칭 → 정식 제목 맵을 만든다.
+ *  "이름#문단" 별칭은 map.anchors 에 문단을 기록해, [[이름]] 링크가 그 문단으로 가게 한다. */
 export function buildTitleMap(docs) {
   const map = new Map();
+  map.anchors = new Map();
   for (const d of docs) map.set(normalizeTitle(d.title), d.title);
   for (const d of docs) {
     for (const a of d.aliases ?? []) {
-      const k = normalizeTitle(a);
-      if (!map.has(k)) map.set(k, d.title);
+      const { name, anchor } = splitAlias(a);
+      const k = normalizeTitle(name);
+      if (!map.has(k)) {
+        map.set(k, d.title);
+        if (anchor) map.anchors.set(k, anchor);
+      }
     }
   }
   return map;
+}
+
+/** 링크의 문단: 직접 쓴 #문단이 우선, 없으면 넘겨주기 별칭의 문단. */
+export function linkAnchor(titleMap, l) {
+  return l.anchor ?? titleMap.anchors?.get(normalizeTitle(l.target)) ?? null;
 }
 
 export function joinBase(base, path) {
@@ -60,7 +77,7 @@ export function wikiTextToHtml(text, titleMap, base) {
     const label = l.label ?? l.target;
     const cls = resolved ? 'wikilink' : 'wikilink wikilink-missing';
     const tip = resolved ? title : `${title} (아직 없는 문서)`;
-    html += `<a class="${cls}" href="${esc(docHref(base, title, l.anchor))}" title="${esc(tip)}">${esc(label)}</a>`;
+    html += `<a class="${cls}" href="${esc(docHref(base, title, linkAnchor(titleMap, l)))}" title="${esc(tip)}">${esc(label)}</a>`;
     last = l.index + l.raw.length;
   }
   return html + esc(s.slice(last));

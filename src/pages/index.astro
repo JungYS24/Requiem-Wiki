@@ -5,11 +5,11 @@ import { wikiIndex, NAMESPACES, namespaceOf, docUrl, href, categoryUrl, ROOT_CAT
 const { docs } = await wikiIndex();
 const overview = docs.find((d) => d.data.title === '세계관 개요') ?? docs.find((d) => namespaceOf(d) === 'overview');
 ---
-<WikiLayout title="버건디 브라이트 아카이브">
+<WikiLayout title="레퀴엠 위키">
   <section class="relative mb-8 overflow-hidden rounded-lg border border-burgundy bg-gradient-to-br from-burgundy/50 via-slate-card to-obsidian px-6 py-10 text-center">
     <p class="mb-2 text-xs tracking-[0.4em] text-gold">ARCHIVE</p>
-    <h1 class="font-serif text-4xl font-black text-white sm:text-5xl">버건디 브라이트</h1>
-    <p class="mt-3 text-mist">적명세계관 아카이브 위키</p>
+    <h1 class="font-serif text-4xl font-black text-white sm:text-5xl">레퀴엠 위키</h1>
+    <p class="mt-3 text-mist">적명세계관 아카이브</p>
     {overview && (
       <a href={docUrl(overview.data.title)} class="mt-6 inline-block rounded border border-gold px-5 py-2 text-sm text-gold hover:bg-gold hover:text-obsidian">
         세계관 개요 읽기
