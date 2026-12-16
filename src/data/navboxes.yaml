@@ -146,3 +146,26 @@
   groups:
     - label: 단장
       items: ["공식 단장 [[쿠이바]]", "실질적 리더 사신 (아홉 신인 서열 2위)"]
+
+- id: 엘루나스 귀인들
+  title: 엘루나스 귀인들
+  theme:
+    border: "#7f9cc9"
+    head: "linear-gradient(180deg, #1d2a4a, #0d1428)"
+    body: "#0b1020"
+    title: "linear-gradient(180deg, #ffffff 0%, #dfe8ff 50%, #9fb4e0 100%)"
+    accent: "#c9d6f2"
+  sections:
+    - label: 3명의 영웅
+      cards:
+        - { epithet: "은방울의 검희", name: "[[신율]]", sub: "목속성 · 헤루툼" }
+        - { epithet: "역왕", name: "[[얄다바오트]]", sub: "혈속성 · 베레스" }
+        - { epithet: "번뇌룡제", name: "[[라피스 아퀼라]]", sub: "뇌속성 · 헤루툼" }
+    - label: 사신봉옥 여정자들
+      cards:
+        - { epithet: "사슬의 처단자", name: "[[로제트]]", sub: "타임 호텔" }
+        - { epithet: "월도인", name: "[[도란]]", sub: "동방국 카가리령" }
+        - { epithet: "우체부", name: "[[로테]]", sub: "아르카이아" }
+        - { epithet: "소유 마도사", name: "[[포엘리아|포엘라]]", sub: "엘루나스의 하얀땅" }
+        - { epithet: "월야객", name: "[[카구야]]", sub: "달" }
+        - { epithet: "스트롱홀드 조종사", name: "[[헤르메스]]", sub: "도미니아 제국" }
