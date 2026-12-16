@@ -77,3 +77,19 @@
       items: ["1 정복왕 [[바르한 폰 알렉서스]]", "2 [[뇌왕]]", "3 염왕 아스란", "4 천왕 치히로", "5 운왕 오조로치", "6 개척왕 자르굴", "7 빙결 여제 히노우"]
     - label: 관련
       items: ["[[칠황]]", "[[월드 오브 그란디스]]", "[[바르한 왕도]]"]
+
+- id: 폰 바르한
+  title: 폰 바르한
+  image: /images/emblem-placeholder.svg
+  groups:
+    - label: 근거지
+      items: ["[[바르한 왕도]]"]
+    - label: 군주
+      items: ["정복왕 [[바르한 폰 알렉서스]]"]
+
+- id: 파블리옹
+  title: 파블리옹 🎪
+  image: /images/emblem-placeholder.svg
+  groups:
+    - label: 소속 인물
+      items: ["[[루나틱 토실토트 주니어]] (추가 소속)"]
