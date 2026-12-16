@@ -7,7 +7,7 @@ const { title, description } = Astro.props;
 const siteName = '버건디 브라이트 아카이브';
 const { docs } = await wikiIndex();
 // 헤더 검색창용 제목·별칭 데이터 (본문 검색은 /검색/ 페이지의 Pagefind)
-const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases, u: docUrl(d.data.title) }));
+const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases.map((x) => x.split('#')[0]), u: docUrl(d.data.title) }));
 ---
 <!doctype html>
 <html lang="ko">

@@ -93,3 +93,12 @@
   groups:
     - label: 소속 인물
       items: ["[[루나틱 토실토트 주니어]] (추가 소속)"]
+
+- id: 육갑의 악마
+  title: 육갑의 악마
+  image: /images/emblem-placeholder.svg
+  groups:
+    - label: 구성원
+      items: ["거울의 악마 [[코사키]]"]
+    - label: 다른 모습
+      items: ["사형수 [[디엘 카르마]]"]

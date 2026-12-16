@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { visit, SKIP } from 'unist-util-visit';
-import { parseWikiLinks, buildTitleMap, normalizeTitle, docHref } from '../src/lib/wikilink-core.mjs';
+import { parseWikiLinks, buildTitleMap, normalizeTitle, docHref, linkAnchor } from '../src/lib/wikilink-core.mjs';
 
 function walk(dir) {
   if (!fs.existsSync(dir)) return [];
@@ -38,7 +38,7 @@ export default function remarkWikiLink({ contentDir, base = '/' }) {
         const title = resolved ?? l.target;
         nodes.push({
           type: 'link',
-          url: docHref(base, title, l.anchor),
+          url: docHref(base, title, linkAnchor(titleMap, l)),
           title: resolved ? title : `${title} (아직 없는 문서)`,
           data: { hProperties: { className: resolved ? ['wikilink'] : ['wikilink', 'wikilink-missing'] } },
           children: [{ type: 'text', value: l.label ?? l.target }],
