@@ -10,13 +10,19 @@ const entry = await getEntry('navboxes', id);
 const { titleMap } = await wikiIndex();
 const auto = entry?.data.category ? ((await categoryIndex()).get(entry.data.category) ?? []) : [];
 const link = (s: string) => wikiTextToHtml(s, titleMap, base);
+const t = entry?.data.theme;
+const isGrad = (c?: string) => !!c && c.includes('gradient(');
+const style = t
+  ? [`--nb-border:${t.border}`, `--nb-head:${t.head}`, `--nb-body:${t.body ?? 'var(--color-slate-card)'}`, `--nb-accent:${t.accent ?? 'var(--color-parchment)'}`,
+     isGrad(t.title) ? `--nb-title-bg:${t.title};--nb-title:transparent` : `--nb-title:${t.title};--nb-title-bg:none`].join(';')
+  : undefined;
 ---
 {entry ? (
-  <details class="navbox">
+  <details class:list={["navbox", { "navbox-themed": t }]} style={style}>
     <summary>
       <div class="navbox-head">
         {entry.data.symbol ? <div class="navbox-symbol">{entry.data.symbol}</div> : entry.data.image && <img src={href(entry.data.image)} alt="" class="mx-auto mb-1 h-12 w-auto" />}
-        <div>{entry.data.title}</div>
+        <div class="navbox-title">{entry.data.title}</div>
       </div>
       <div class="navbox-toggle">[ 펼치기 · 접기 ]</div>
     </summary>
@@ -31,6 +37,25 @@ const link = (s: string) => wikiTextToHtml(s, titleMap, base);
           </div>
         </div>
       )}
+      {entry.data.sections.map((sec) => (
+        <div class="navbox-section">
+          <div class="navbox-section-head"><span class="navbox-title">{sec.label}</span></div>
+          <div class="navbox-cards" style={`--nb-cols:${sec.cards.length <= 4 ? sec.cards.length : sec.cards.length % 3 === 0 ? 3 : 4}`}>
+            {sec.cards.map((c) => (
+              <div class="navbox-card">
+                <div class="navbox-card-img">
+                  <img src={href(c.image ?? '/images/portrait-placeholder.svg')} alt="" loading="lazy" style={`object-position:${c.focus ?? '50% 20%'}`} />
+                </div>
+                <div class="navbox-card-text">
+                  {c.epithet && <div class="navbox-card-epithet">'{c.epithet}'</div>}
+                  <div class="navbox-card-name" set:html={link(c.name)} />
+                  {c.sub && <div class="navbox-card-sub" set:html={link(c.sub)} />}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
       {entry.data.groups.map((g) => (
         <div class="navbox-row">
           <div class="navbox-label">{g.label}</div>

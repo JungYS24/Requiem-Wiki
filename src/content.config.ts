@@ -46,6 +46,25 @@ const navboxes = defineCollection({
     // 분류를 지정하면 그 분류 문서가 자동으로 목록에 들어간다
     category: z.string().optional(),
     groups: z.array(z.object({ label: z.string(), items: z.array(z.string()) })).default([]),
+    // 대표 세력용 색 테마 (CSS 색 값). 비우면 기본 버건디 테마
+    theme: z.object({
+      border: z.string(),          // 테두리·구분선
+      head: z.string(),            // 머리·소제목 배경
+      body: z.string().optional(), // 카드 배경
+      title: z.string(),           // 제목·이름 글자색 (linear-gradient(...) 이면 그라데이션 글자)
+      accent: z.string().optional(), // 이명·부가 글자색
+    }).optional(),
+    // 인물 카드 단 (나무위키 세력 틀처럼 일러스트를 잘라 보여 줌)
+    sections: z.array(z.object({
+      label: z.string(),
+      cards: z.array(z.object({
+        name: z.string(),              // [[문서]] 링크 가능
+        epithet: z.string().optional(), // '거울의 악마' 처럼 위에 붙는 이명
+        sub: z.string().optional(),     // 아래 줄 (서열·소속 등)
+        image: z.string().optional(),   // 없으면 빈 초상
+        focus: z.string().optional(),   // 자르는 위치 (object-position), 기본 '50% 20%'
+      })),
+    })).default([]),
   }),
 });
 

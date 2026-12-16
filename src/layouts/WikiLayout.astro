@@ -16,7 +16,9 @@ const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases.map((x)
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title === siteName ? siteName : `${title} - ${siteName}`}</title>
     {description && <meta name="description" content={description} />}
-    <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={href('favicon-64.png')} type="image/png" sizes="64x64" />
+    <link rel="icon" href={href('favicon-32.png')} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={href('apple-touch-icon.png')} />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,7 +28,7 @@ const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases.map((x)
     <header class="sticky top-0 z-40 border-b border-burgundy/60 bg-obsidian/95 backdrop-blur">
       <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5">
         <a href={href()} class="flex items-center gap-2 font-serif text-lg font-black tracking-wide text-parchment no-underline">
-          <span class="inline-block h-5 w-5 rotate-45 border-2 border-gold bg-burgundy"></span>
+          <img src={href('images/icons/requiem-violin.png')} alt="" class="h-7 w-auto" />
           <span>레퀴엠 위키</span>
           <span class="hidden text-xs font-medium text-gold sm:inline">적명세계관 아카이브</span>
         </a>

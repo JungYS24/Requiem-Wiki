@@ -127,6 +127,31 @@ details.navbox > summary { list-style: none; cursor: pointer; }
 details.navbox > summary::-webkit-details-marker { display: none; }
 .navbox-head { background: #2a0f1a; color: #fff; text-align: center; font-weight: 700; font-size: .92rem; padding: .6rem; }
 .navbox-symbol { font-family: var(--font-serif, serif); font-size: 1.6rem; font-weight: 900; letter-spacing: .3em; color: var(--color-gold); margin-bottom: .2rem; }
+/* 대표 세력 테마·인물 카드 */
+details.navbox.navbox-themed { border-color: var(--nb-border); background: var(--nb-body); }
+.navbox-themed .navbox-head, .navbox-themed .navbox-section-head { background: var(--nb-head); }
+.navbox-themed .navbox-toggle, .navbox-themed .navbox-body, .navbox-themed .navbox-section, .navbox-themed .navbox-card { border-color: var(--nb-border); }
+.navbox-themed .navbox-title, .navbox-themed .navbox-symbol {
+  color: var(--nb-title); background-image: var(--nb-title-bg); -webkit-background-clip: text; background-clip: text;
+}
+.navbox-themed .navbox-label { background: color-mix(in srgb, var(--nb-head) 70%, transparent); color: var(--nb-accent); }
+.navbox-themed .navbox-toggle:hover { background: color-mix(in srgb, var(--nb-border) 25%, transparent); }
+.navbox-themed .navbox-row { border-color: color-mix(in srgb, var(--nb-border) 40%, transparent); }
+.navbox-section { border-bottom: 2px solid var(--color-burgundy); }
+.navbox-section-head { text-align: center; font-weight: 800; font-size: 1rem; padding: .45rem; background: #2a0f1a; color: #fff; }
+.navbox-cards { display: grid; grid-template-columns: repeat(var(--nb-cols, 4), minmax(0, 1fr)); }
+@media (max-width: 640px) { .navbox-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.navbox-card { border-right: 1px solid var(--color-burgundy); border-top: 1px solid var(--color-burgundy); display: flex; flex-direction: column; }
+.navbox-card:last-child { border-right: 0; }
+.navbox-card-img { aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.navbox-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.navbox-card-text { padding: .55rem .4rem .7rem; text-align: center; line-height: 1.55; font-size: .9rem; }
+.navbox-card-epithet { color: var(--nb-accent, var(--color-parchment)); }
+.navbox-card-name { font-weight: 800; font-size: 1.02rem; }
+.navbox-card-name a.wikilink { color: inherit; }
+.navbox-themed .navbox-card-name { color: var(--nb-title); background-image: var(--nb-title-bg); -webkit-background-clip: text; background-clip: text; }
+.navbox-themed .navbox-card-name a.wikilink { color: inherit; }
+.navbox-card-sub { color: var(--color-gold); font-weight: 700; font-size: .85rem; }
 .navbox-toggle { text-align: center; font-size: .82rem; font-weight: 700; padding: .35rem; border-top: 1px solid var(--color-burgundy); color: var(--color-parchment); }
 .navbox-toggle:hover { background: color-mix(in srgb, var(--color-burgundy) 25%, transparent); }
 .navbox-body { border-top: 1px solid var(--color-burgundy); font-size: .88rem; }
