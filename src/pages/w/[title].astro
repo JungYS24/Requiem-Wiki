@@ -7,7 +7,7 @@ import Fold from '../../components/Fold.astro';
 import Notice from '../../components/Notice.astro';
 import NavBox from '../../components/NavBox.astro';
 import Gallery from '../../components/Gallery.astro';
-import { editUrl, historyUrl, lastModified, formatKST } from '../../lib/site';
+import { editUrl, historyUrl } from '../../lib/site';
 import { wikiIndex, backlinksOf, categoriesOf, categoryUrl, docUrl, NAMESPACES, namespaceOf, type Doc } from '../../lib/wiki';
 
 export async function getStaticPaths() {
@@ -33,7 +33,6 @@ const backlinks = await backlinksOf(doc.data.title);
 const categories = categoriesOf(doc);
 const d = doc.data;
 const filePath = doc.filePath ?? '';
-const modified = filePath ? lastModified(filePath) : null;
 const images = d.images.length ? d.images : d.image ? [{ src: d.image, caption: d.imageCaption }] : [];
 ---
 <WikiLayout title={d.title} description={d.summary}>
@@ -42,8 +41,7 @@ const images = d.images.length ? d.images : d.image ? [{ src: d.image, caption: 
       <div>
         <h1 class="font-serif text-3xl font-black text-white" data-pagefind-meta="title">{d.title}</h1>
         <p class="mt-1 text-xs text-mist" data-pagefind-ignore>
-          {modified ? <>최근 수정 시각: <time datetime={modified.toISOString()}>{formatKST(modified)}</time></> : '아직 커밋되지 않은 문서'}
-          <span class="ml-2">· {NAMESPACES[namespaceOf(doc)] ?? ''} 문서</span>
+          <span>{NAMESPACES[namespaceOf(doc)] ?? ''} 문서</span>
         </p>
       </div>
       {filePath && (

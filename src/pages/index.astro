@@ -1,35 +1,85 @@
 ---
 import WikiLayout from '../layouts/WikiLayout.astro';
-import DocList from '../components/DocList.astro';
-import { wikiIndex, NAMESPACES, namespaceOf, docUrl, href, categoryUrl, ROOT_CATEGORY } from '../lib/wiki';
+import { wikiIndex, docUrl, href, categoryUrl, ROOT_CATEGORY, NAMESPACES } from '../lib/wiki';
 const { docs } = await wikiIndex();
-const overview = docs.find((d) => d.data.title === '세계관 개요') ?? docs.find((d) => namespaceOf(d) === 'overview');
+const worlds = [
+  { title: '월드 오브 그란디스', name: '그란디스', desc: '칠황의 시대', icon: '♔' },
+  { title: '적명', name: '적명', desc: '붉은 석양의 대륙', icon: '☀' },
+  { title: '언더왈츠', name: '언더왈츠', desc: '점복과 아르카나', icon: '☾' },
+  { title: '진혼', name: '진혼', desc: '융합된 세계', icon: '♫' },
+  { title: '엘루나스', name: '엘루나스', desc: '여신과 계승자', icon: '✧' },
+];
+const entries = [
+  { label: '인물', namespace: 'characters', detail: '귀인·신격·계승자', icon: '♙' },
+  { label: '세력', namespace: 'organizations', detail: '국가·조직·아르카나', icon: '⚑' },
+  { label: '지역', namespace: 'locations', detail: '도시·영지·탐험지', icon: '◇' },
+  { label: '설정', namespace: 'lore', detail: '권능·계약·법칙', icon: '✦' },
+];
 ---
 <WikiLayout title="레퀴엠 위키">
-  <section class="relative mb-8 overflow-hidden rounded-lg border border-burgundy bg-gradient-to-br from-burgundy/50 via-slate-card to-obsidian px-6 py-10 text-center">
-    <p class="mb-2 text-xs tracking-[0.4em] text-gold">ARCHIVE</p>
-    <h1 class="font-serif text-4xl font-black text-white sm:text-5xl">레퀴엠 위키</h1>
-    <p class="mt-3 text-mist">적명세계관 아카이브</p>
-    {overview && (
-      <a href={docUrl(overview.data.title)} class="mt-6 inline-block rounded border border-gold px-5 py-2 text-sm text-gold hover:bg-gold hover:text-obsidian">
-        세계관 개요 읽기
-      </a>
-    )}
-  </section>
-
-  <div class="grid gap-5 md:grid-cols-2">
-    {Object.entries(NAMESPACES).map(([ns, label]) => {
-      const list = docs.filter((d) => namespaceOf(d) === ns);
-      return (
-        <section class="rounded-md border border-slate-line bg-slate-card p-4">
-          <h2 class="mb-2 flex items-baseline justify-between border-b border-slate-line pb-1.5 font-serif text-lg font-bold text-gold">
-            {label}
-            {list.length > 0 && <a class="font-sans text-xs font-normal text-mist hover:underline" href={categoryUrl(`${ROOT_CATEGORY}/${label}`)}>분류 보기 ›</a>}
-          </h2>
-          {list.length ? <DocList docs={list} cols={false} /> : <p class="text-sm text-mist">아직 문서가 없습니다.</p>}
-        </section>
-      );
-    })}
-  </div>
-  <p class="mt-6 text-center text-xs text-mist">총 {docs.length}개 문서 · <a class="hover:underline" href={href('작성필요/')}>작성이 필요한 문서</a></p>
+  <main class="home">
+    <section class="home-hero">
+      <div class="hero-content">
+        <img class="herald" src={href('images/icons/requiem-violin.png')} alt="" aria-hidden="true" />
+        <h1>레퀴엠 위키</h1>
+        <p>한없이 이어지는 차원, 그 안에 남겨진 이야기.</p>
+        <form class="home-search" action={href('검색/')} method="get" role="search">
+          <label for="home-q" class="sr-only">세계관 검색</label>
+          <input id="home-q" name="q" type="search" placeholder="인물, 세력, 사건 검색" required />
+          <button type="submit">검색</button>
+        </form>
+        <div class="hero-links">
+          <a href={docUrl('세계관 개요')}>세계관 개요</a>
+          <span aria-hidden="true">·</span>
+          <a href={docUrl('연표')}>여신력 연대기</a>
+        </div>
+      </div>
+    </section>
+    <section class="home-section">
+      <div class="section-heading"><h2>차원</h2><a href={categoryUrl(`${ROOT_CATEGORY}/차원`)}>차원 전체 ›</a></div>
+      <div class="world-grid">
+        {worlds.map(w => <a class="world-link" href={docUrl(w.title)}>
+          <span class="world-icon" aria-hidden="true">{w.icon}</span><strong>{w.name}</strong><small>{w.desc}</small>
+        </a>)}
+      </div>
+    </section>
+    <section class="home-section">
+      <h2>기록 탐색</h2>
+      <div class="entry-grid">
+        {entries.map(e => <a class="entry" href={categoryUrl(`${ROOT_CATEGORY}/${NAMESPACES[e.namespace]}`)}>
+          <span aria-hidden="true" class="entry-icon">{e.icon}</span><div><strong>{e.label}</strong><small>{e.detail}</small></div><span class="arrow">›</span>
+        </a>)}
+      </div>
+    </section>
+    <footer class="home-footer"><a href={href('모든문서/')}>모든 기록 보기</a><span aria-hidden="true">·</span><span>{docs.length}개 문서</span></footer>
+  </main>
 </WikiLayout>
+<style>
+  .home{max-width:1020px;margin:0 auto 3rem;display:grid;gap:2.3rem}
+  .home-hero{position:relative;isolation:isolate;overflow:hidden;min-height:370px;border:1px solid #65454e;border-radius:10px;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 5%,#47262e80,transparent 69%),linear-gradient(150deg,#231a21,#101015 68%)}
+  .home-hero::before{content:"";position:absolute;inset:13px;border:1px solid #b28b6c32;border-radius:6px;z-index:-1;pointer-events:none}
+  .hero-content{width:min(100%,640px);padding:2.5rem 1.8rem}
+  .herald{width:68px;height:68px;object-fit:contain;display:block;margin:0 auto 1rem;opacity:.9}
+  h1{font-family:serif;font-size:clamp(2.6rem,7vw,4.7rem);font-weight:900;letter-spacing:-.05em;color:#f5efe5;line-height:1.05}
+  .hero-content>p{color:#c5b4b4;margin-top:.8rem;font-size:.95rem}
+  .home-search{display:flex;margin:1.8rem auto 1.15rem;max-width:500px;gap:0;border:1px solid #967566;border-radius:7px;overflow:hidden;background:#161319;text-align:left}
+  .home-search input{min-width:0;flex:1;padding:.9rem 1rem;background:transparent;color:#f2ebe1;outline:none}
+  .home-search:focus-within{outline:2px solid #c5aa7d;outline-offset:3px}
+  .home-search button{padding:0 1.15rem;background:#a48663;color:#161319;font-weight:700}
+  .home-search button:hover{background:#d0b88f}
+  .hero-links{display:flex;justify-content:center;align-items:center;gap:.8rem;color:#c6af8c;font-size:.9rem}
+  .hero-links a:hover,.section-heading>a:hover,.home-footer a:hover{text-decoration:underline;color:#f0d8b2}
+  .home-section h2{font-family:serif;font-size:1.3rem;font-weight:700;color:#ecdfcc;margin-bottom:.75rem}
+  .section-heading{display:flex;align-items:baseline;justify-content:space-between}
+  .section-heading>a{font-size:.8rem;color:#a79c9b}
+  .world-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+  .world-link{min-height:122px;padding:1.15rem .6rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;text-align:center;background:#201b21;border:1px solid #443942;border-radius:7px}
+  .world-link:hover,.entry:hover{background:#2f242b;border-color:#9a796a;transform:translateY(-2px)}
+  .world-icon{color:#bf9e79;font-size:1.65rem;line-height:1.2}.world-link strong,.entry strong{color:#f1e7d8;font-size:1rem}.world-link small,.entry small{color:#a99da0;font-size:.76rem}
+  .entry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+  .entry{display:flex;align-items:center;gap:.65rem;padding:.9rem .75rem;background:#1d1920;border:1px solid #443942;border-radius:7px;transition:background .15s,transform .15s}
+  .entry-icon{font-size:1.4rem;color:#bf9e79}.entry div{flex:1;min-width:0}.entry small{display:block;margin-top:.14rem}.arrow{color:#9b8190;font-size:1.2rem}
+  .home-footer{display:flex;justify-content:center;gap:.8rem;color:#9e9396;font-size:.8rem}
+  @media(max-width:700px){.home{gap:1.65rem}.home-hero{min-height:310px}.world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.world-link:last-child{grid-column:1/-1;min-height:90px}.entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-content{padding:2rem 1.15rem}.herald{height:50px;width:50px}}
+  @media(prefers-reduced-motion:reduce){.world-link:hover,.entry:hover{transform:none}}
+</style>
