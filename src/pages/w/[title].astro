@@ -32,6 +32,7 @@ const { Content, headings } = await render(doc);
 const backlinks = await backlinksOf(doc.data.title);
 const categories = categoriesOf(doc);
 const d = doc.data;
+const visibleAliases = d.aliases.filter((a) => !a.endsWith('#'));
 const filePath = doc.filePath ?? '';
 const images = d.images.length ? d.images : d.image ? [{ src: d.image, caption: d.imageCaption }] : [];
 ---
@@ -51,8 +52,8 @@ const images = d.images.length ? d.images : d.image ? [{ src: d.image, caption: 
         </div>
       )}
     </div>
-    {d.aliases.length > 0 && (
-      <p class="mb-2 text-sm text-mist">다른 이름: {d.aliases.map((a) => a.split('#')[0]).join(', ')}</p>
+    {visibleAliases.length > 0 && (
+      <p class="mb-2 text-sm text-mist">다른 이름: {visibleAliases.map((a) => a.split('#')[0]).join(', ')}</p>
     )}
     <div class="mb-4 rounded border border-slate-line bg-slate-card/60 px-3 py-1.5 text-sm" data-pagefind-ignore>
       <span class="font-bold text-parchment">분류:</span>
