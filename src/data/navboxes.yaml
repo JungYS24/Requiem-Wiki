@@ -16,6 +16,48 @@
   - label: 융합
     items:
     - '[[진혼]]'
+- id: GM
+  title: GM
+  theme:
+    border: '#b69a62'
+    head: 'linear-gradient(180deg, #3a3028, #211b1c)'
+    body: '#17161b'
+    title: 'linear-gradient(180deg, #fff1c8 0%, #e6c48c 55%, #bd9562 100%)'
+    accent: '#dcc9a4'
+  sections:
+  - label: 세계 및 시리즈별 게임 마스터
+    cards:
+    - epithet: 그란디스
+      name: '[[자르굴 토실토트|조커]]'
+      sub: '[[월드 오브 그란디스]]'
+      image: /images/characters/zargul-tosiltot.jpg
+      focus: 50% 22%
+    - epithet: 적명
+      name: '[[자르굴 토실토트|조커]]'
+      sub: '[[적명]]'
+      image: /images/characters/zargul-tosiltot.jpg
+      focus: 50% 22%
+    - epithet: 언더왈츠
+      name: '[[루나틱 토실토트 주니어|루나틱]]'
+      sub: '[[언더왈츠]]'
+      image: /images/characters/lunatic-jr.png
+    - epithet: 엘루나스
+      name: '[[클락와이즈 넘버잭]]'
+      sub: '[[엘루나스]]'
+    - epithet: 사신봉옥 여정
+      name: '[[자르굴 토실토트|조커]]'
+      sub: '[[사신봉옥의 여정]]'
+      image: /images/characters/zargul-tosiltot.jpg
+      focus: 50% 22%
+    - epithet: 더 게임 오브 피스
+      name: '[[코사키|어릿광대]]'
+      sub: 거울의 악마
+      image: /images/characters/kosaki-1.jpg
+      focus: 50% 30%
+  groups:
+  - label: 명부
+    items:
+    - '[[GM|게임 마스터 일람]]'
 - id: 적명 아홉 세력
   title: 적명 · 아홉 세력 (여신력 705~1070년 초기 지도)
   groups:
