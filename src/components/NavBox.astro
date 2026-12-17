@@ -1,7 +1,7 @@
 ---
 // 문서 상단 '[ 펼치기 · 접기 ]' 내비게이션 박스. 정의는 src/data/navboxes.yaml
 import { getEntry } from 'astro:content';
-import { wikiTextToHtml } from '../lib/wikilink-core.mjs';
+import { wikiTextToHtml, parseWikiLinks, normalizeTitle, linkAnchor } from '../lib/wikilink-core.mjs';
 import { wikiIndex, categoryIndex, base, href, docUrl } from '../lib/wiki';
 
 interface Props { id: string; current?: string }
@@ -10,6 +10,16 @@ const entry = await getEntry('navboxes', id);
 const { titleMap } = await wikiIndex();
 const auto = entry?.data.category ? ((await categoryIndex()).get(entry.data.category) ?? []) : [];
 const link = (s: string) => wikiTextToHtml(s, titleMap, base);
+const portraitLink = (name: string) => {
+  if (id !== 'GM') return undefined;
+  const parsed = parseWikiLinks(name)[0];
+  const target = parsed && titleMap.get(normalizeTitle(parsed.target));
+  return target ? docUrl(target, linkAnchor(titleMap, parsed) ?? undefined) : undefined;
+};
+const portraitLabel = (name: string) => {
+  const parsed = parseWikiLinks(name)[0];
+  return parsed?.label ?? parsed?.target ?? name;
+};
 const t = entry?.data.theme;
 const isGrad = (c?: string) => !!c && c.includes('gradient(');
 const style = t
@@ -70,9 +80,15 @@ const style = t
           <div class="navbox-cards" style={`--nb-cols:${sec.cards.length <= 4 ? sec.cards.length : sec.cards.length % 3 === 0 ? 3 : 4}`}>
             {sec.cards.map((c) => (
               <div class="navbox-card">
-                <div class="navbox-card-img">
-                  <img src={href(c.image ?? '/images/portrait-placeholder.svg')} alt="" loading="lazy" style={`object-position:${c.focus ?? '50% 20%'}`} />
-                </div>
+                {portraitLink(c.name) ? (
+                  <a class="navbox-card-img block" href={portraitLink(c.name)} aria-label={portraitLabel(c.name) + ' 문서로 이동'}>
+                    <img src={href(c.image ?? '/images/portrait-placeholder.svg')} alt="" loading="lazy" style={`object-position:${c.focus ?? '50% 20%'}`} />
+                  </a>
+                ) : (
+                  <div class="navbox-card-img">
+                    <img src={href(c.image ?? '/images/portrait-placeholder.svg')} alt="" loading="lazy" style={`object-position:${c.focus ?? '50% 20%'}`} />
+                  </div>
+                )}
                 <div class="navbox-card-text">
                   {c.epithet && <div class="navbox-card-epithet">'{c.epithet}'</div>}
                   <div class="navbox-card-name" set:html={link(c.name)} />

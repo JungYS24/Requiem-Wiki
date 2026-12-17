@@ -52,8 +52,8 @@
     - epithet: 더 게임 오브 피스
       name: '[[코사키|어릿광대]]'
       sub: 거울의 악마
-      image: /images/characters/kosaki-1.jpg
-      focus: 50% 30%
+      image: /images/characters/harlequin.webp
+      focus: 50% 45%
   groups:
   - label: 명부
     items:
