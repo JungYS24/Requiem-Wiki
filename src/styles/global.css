@@ -278,3 +278,43 @@ details.ib-fold > summary::-webkit-details-marker { display: none; }
 .status-summary { color: #b9b1c0; border-color: #5a5163; background: #5a516322; }
 .status-draft { color: #e6a06a; border-color: #a8643a; background: #a8643a22; }
 .status-unverified { color: #f07b8a; border-color: #b82952; background: #b8295222; }
+
+
+/* 점복 카드 배열: 00번과 21번은 전폭, 사이 20개는 10열×2행. */
+.arcana-roster { padding: .55rem; background: #1b1029; }
+.arcana-roster-scroll { overflow-x: auto; padding: 2px 2px .2rem; scrollbar-color: #8466aa #21152c; }
+.arcana-roster-grid { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 5px; min-width: 730px; }
+.arcana-slot { position: relative; min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #84639e; border-radius: 3px; background: linear-gradient(180deg,#39234e,#22152f); color: #f3e7fc !important; text-decoration: none !important; }
+.arcana-slot:hover,.arcana-slot:focus-visible { border-color:#f1d8a8; outline: 1px solid #e5cda1; }
+.arcana-slot-portrait { aspect-ratio: 3/4; position: relative; overflow:hidden; background:#160c20; }
+.arcana-slot-portrait img { display:block; height:100%; width:100%; object-fit:cover; object-position:50% 23%; }
+.arcana-slot-number { position:absolute; top:.2rem; left:.2rem; background:#23152cdd; border:1px solid #ac91c1; border-radius:2px; color:#e9d1fc; font:700 .7rem/1.4 var(--font-sans); padding:0 .28rem; letter-spacing:.03em; }
+.arcana-slot-info { display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:.12rem; padding:.32rem .15rem .48rem; min-height:4.6rem; }
+.arcana-slot-role { color:#e6cba2; font-weight:800; font-size:.74rem; line-height:1.3; }
+.arcana-slot-name { font-weight:700; font-size:.68rem; line-height:1.3; overflow-wrap:anywhere; }
+.arcana-slot-note { color:#baa7cc; font-size:.62rem; }
+.arcana-slot-symbol { display:grid; place-items:center; position:absolute; inset:0; background: radial-gradient(ellipse,#51305f,#201329 70%); color:#b8a0d2; font-size:1.6rem; }
+.arcana-slot-wide { grid-column:1/-1; flex-direction:row; min-height:5.4rem; }
+.arcana-slot-wide .arcana-slot-portrait { width: 28%; aspect-ratio: 3/1; }
+.arcana-slot-wide .arcana-slot-portrait img { object-position:50% 25%; }
+.arcana-slot-wide .arcana-slot-info { min-height:0; justify-content:center; padding:.5rem 1rem; }
+.arcana-slot-wide .arcana-slot-role { font-size:1rem; }
+.arcana-slot-wide .arcana-slot-name { font-size:1.1rem; }
+.arcana-slot-wide .arcana-slot-note { font-size:.8rem; }
+.arcana-slot-wide .arcana-slot-number { font-size:.86rem; }
+.arcana-slot-crossed .arcana-slot-role,.arcana-slot-crossed .arcana-slot-name { text-decoration:line-through; text-decoration-thickness:1.5px; }
+.arcana-slot-mystery { border-color:#655b76; background:linear-gradient(#2c2536,#18151e); }
+.arcana-slot-mystery .arcana-slot-symbol { color:#8f859c; background:radial-gradient(ellipse,#39303f,#1b1520 70%); }
+.arcana-slot-teal { background:linear-gradient(#145a5c,#0a282d); border-color:#38aaa5; }
+.arcana-slot-teal .arcana-slot-role,.arcana-slot-teal .arcana-slot-name { color:#9de4df; }
+.arcana-slot-teal .arcana-slot-number { background:#123537e8; border-color:#55bcb3; color:#c4fff4; }
+.arcana-slot-teal .arcana-slot-portrait { box-shadow:inset 0 0 0 2px #34a69a; }
+.arcana-slot-world { border-color:#9fac79; background:linear-gradient(105deg,#283b2e,#223a31 50%,#192c2c); }
+.arcana-slot-world .arcana-slot-role,.arcana-slot-world .arcana-slot-name { color:#e3efbd; }
+.arcana-slot-world .arcana-slot-symbol { background:radial-gradient(ellipse,#557258,#203729 70%); color:#dfedb5; }
+@media (max-width: 800px) {
+  .arcana-roster-grid { min-width: 740px; }
+  .arcana-roster-scroll:focus-visible { outline:2px solid #c9aaf1; outline-offset:0; }
+}
+.status-yahwa { color:#c8b1ec; border-color:#8870af; background:#8870af22; }
+.status-chant { color:#a9deb9; border-color:#639775; background:#63977522; }

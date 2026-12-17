@@ -2,8 +2,8 @@
 // 지원: 확정 기록 / 진행 기록 / 정리 / 초안 / 미확인. 뒤에 " — 2025년 6월 1일" 처럼 날짜를 붙여도 된다.
 import { visit } from 'unist-util-visit';
 
-const KINDS = { '확정 기록': 'confirmed', '진행 기록': 'session', 정리: 'summary', '정사 보강': 'confirmed', 초안: 'draft', 미확인: 'unverified' };
-const RE = /^\[(확정 기록|진행 기록|정리|정사 보강|초안|미확인)(?:\s*[—-]\s*(.+))?\]$/;
+const KINDS = { '확정 기록': 'confirmed', '진행 기록': 'session', 정리: 'summary', '정사 보강': 'confirmed', 야화: 'yahwa', 찬편: 'chant', 초안: 'draft', 미확인: 'unverified' };
+const RE = /^\[(확정 기록|진행 기록|정리|정사 보강|야화|찬편|초안|미확인)(?:\s*[—-]\s*(.+))?\]$/;
 
 export default function remarkStatusBadge() {
   return (tree) => {

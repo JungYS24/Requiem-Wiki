@@ -1,250 +1,1370 @@
-# 문서 상단 '펼치기 · 접기' 내비게이션 박스.
-# 문서 프런트매터에 navboxes: ["차원"] 처럼 id 를 적으면 그 문서 위에 붙는다.
-# category 를 주면 그 분류의 문서가 자동으로 들어가고, groups 는 직접 나열한다.
-
+# 문서 상단 세력 및 내비게이션 박스. 과거 편제는 해당 원전 번호로 구분한다.
 - id: 차원
   title: 월드 오브 그란디스 · 차원
   image: /images/emblem-placeholder.svg
   groups:
-    - label: 기원
-      items: ["[[월드 오브 그란디스]]"]
-    - label: 세계
-      items: ["[[적명]]", "[[언더왈츠]]", "[[엘루나스]]", "[[GQ]]"]
-    - label: 융합
-      items: ["[[진혼]]"]
-
+  - label: 기원
+    items:
+    - '[[월드 오브 그란디스]]'
+  - label: 세계
+    items:
+    - '[[적명]]'
+    - '[[언더왈츠]]'
+    - '[[엘루나스]]'
+    - '[[삼천세계]]'
+    - '[[GQ]]'
+  - label: 융합
+    items:
+    - '[[진혼]]'
 - id: 적명 아홉 세력
   title: 적명 · 아홉 세력 (여신력 705~1070년 초기 지도)
   groups:
-    - label: 북
-      items: ["[[카가리의 심복]] (북서)", "[[파르티잔]] (북)", "[[우버클래스]] (북동)"]
-    - label: 중앙
-      items: ["[[데블즈 크라이]] (서)", "[[가디언즈]] (중앙)", "[[존스 워리어즈]] (동)"]
-    - label: 남
-      items: ["[[언터처블 GX]] (남서)", "[[바이오 헌터]] (남)", "[[네이처 유니온]] (남동)"]
-
+  - label: 북
+    items:
+    - '[[카가리의 심복]] (북서)'
+    - '[[파르티잔]] (북)'
+    - '[[우버클래스]] (북동)'
+  - label: 중앙
+    items:
+    - '[[데블즈 크라이]] (서)'
+    - '[[가디언즈]] (중앙)'
+    - '[[존스 워리어즈]] (동)'
+  - label: 남
+    items:
+    - '[[언터처블 GX]] (남서)'
+    - '[[바이오 헌터]] (남)'
+    - '[[네이처 유니온]] (남동)'
+  - label: 초기 명칭 및 관련
+    items:
+    - '[[여명연대]]'
+    - '[[명계 통치부]]'
+    - '[[용족관리본부]]'
 - id: 진혼 세력
   title: 진혼 · 정치 진영
   image: /images/icons/requiem-violin.png
   groups:
-    - label: 3대 세력
-      items: ["[[크라임즈]]", "[[바실리카]]", "[[신젠 코퍼레이션]]"]
-    - label: 연합·기타
-      items: ["[[리유니온]]", "[[칠흑여단]]"]
-
+  - label: 3대 세력
+    items:
+    - '[[크라임즈]]'
+    - '[[바실리카]]'
+    - '[[신젠 코퍼레이션]]'
+  - label: 연합·기타
+    items:
+    - '[[리유니온]]'
+    - '[[칠흑여단]]'
+  - label: 계승되는 기원
+    items:
+    - '[[명계 통치부]]'
+    - '[[여명연대]]'
+    - '[[온 더 RX]]'
+    - '[[폰 바르한]]'
 - id: 21 아르카나
   title: 언더왈츠 · 21 아르카나
   image: /images/icons/arcana-divination-card.png
   theme:
-    border: "#9c7cb8"
-    head: "#4b255f"
-    body: "#1c1228"
-    title: "linear-gradient(180deg, #fff0cf 0%, #e7c8ff 55%, #bfa3e8 100%)"
-    accent: "#e6d0f8"
-  groups:
-    - label: 현존 00~07
-      items:
-        - "00 광대 · [[루나틱 토실토트 주니어]]"
-        - "02 사제 · [[이시스]]"
-        - "03 마담 · [[비올라 드 레이븐키퍼]]"
-        - "04 왕 · [[칼데이만 쿠츠]]"
-        - "05 교황 · [[로만 치르네]]"
-        - "06 전령 · [[슈아]]"
-        - "07 역장 · [[제롭 샤크로우]]"
-    - label: 현존 08~14
-      items:
-        - "08 영웅 · [[크롬웰 크림슨]]"
-        - "10 차륜 · [[도멘 프리오]]"
-        - "11 대법관 · [[코돈]]"
-        - "12 사형수 · [[디엘 카르마]]"
-        - "13 사신 · [[벨]]"
-        - "14 현자 · [[꾸지 않을 꿈]]"
-    - label: 현존 15~20
-      items:
-        - "15 마왕 · [[쿤 세리아스]]"
-        - "16 탑주 · [[제오 고메하시]]"
-        - "17 푸른 별 · [[아이린 아크세이버]]"
-        - "18 만월 · [[스페이드 원 아이드 잭]]"
-        - "19 석양 · [[버건디 브라이트]]"
-        - "20 심판자 · [[카밀리아 슈나피르츠]]"
-    - label: 번호 미확인
-      items: ["[[글래시어 아크세이버]]"]
-
+    border: '#9c7cb8'
+    head: '#4b255f'
+    body: '#1c1228'
+    title: 'linear-gradient(180deg, #fff0cf 0%, #e7c8ff 55%, #bfa3e8 100%)'
+    accent: '#e6d0f8'
+  groups: []
+  arcanaSlots:
+  - number: '00'
+    role: 광대
+    name: 루나틱 토실토트 주니어
+    image: /images/characters/lunatic-jr.png
+  - number: '01'
+    role: 마술사
+    name: 플러리쉬 입센
+    image: /images/characters/flourish-ibsen.png
+  - number: '02'
+    role: 사제
+    name: 이시스
+    image: /images/characters/isis.jpg
+  - number: '03'
+    role: 마담
+    name: 비올라 드 레이븐키퍼
+    image: /images/characters/viola-ravenkeeper.png
+  - number: '04'
+    role: 왕
+    name: 칼데이만 쿠츠
+    image: /images/characters/kaldeiman-kutz.jpg
+  - number: '05'
+    role: 교황
+    name: 로만 치르네
+    image: /images/characters/roman-chirne.jpg
+  - number: '06'
+    role: 전령
+    name: 슈아
+    image: /images/characters/shua.jpg
+  - number: '07'
+    role: 역장
+    name: 제롭 샤크로우
+    image: /images/characters/zerob-shacrow.png
+  - number: '08'
+    role: 영웅
+    name: 크롬웰 크림슨
+    image: /images/characters/cromwell-crimson.jpg
+  - number: '09'
+    role: 은둔자
+    name: 은둔자의 아르카나
+    crossed: true
+    note: 신원 미공개
+  - number: '10'
+    role: 차륜
+    name: 도멘 프리오
+    image: /images/characters/domen-frio.png
+  - number: '11'
+    role: 대법관
+    name: 코돈
+    image: /images/characters/codon.jpg
+  - number: '12'
+    role: 사형수
+    name: 디엘 카르마
+    image: /images/characters/diel-karma-2.jpg
+    crossed: true
+    tone: teal
+  - number: '13'
+    role: 사신
+    name: 벨
+    image: /images/characters/bell.png
+  - number: '14'
+    role: 현자
+    name: 꾸지 않을 꿈
+    image: /images/characters/unfulfilled-dream.jpg
+  - number: '15'
+    role: 마왕
+    name: 쿤 세리아스
+    image: /images/characters/kun-serias.png
+  - number: '16'
+    role: 탑주
+    name: 제오 고메하시
+    image: /images/characters/zeo-gomehashi.jpg
+  - number: '17'
+    role: 푸른 별
+    name: 아이린 아크세이버
+    image: /images/characters/glacier-axsaber.jpg
+  - number: '18'
+    role: 만월
+    name: 스페이드 원 아이드 잭
+    image: /images/characters/spade-jack.png
+  - number: '19'
+    role: 석양
+    name: 버건디 브라이트
+    image: /images/characters/burgundy-bright.png
+  - number: '20'
+    role: 심판자
+    name: 카밀리아 슈나피르츠
+    image: /images/characters/camilia-schnapirtz.png
+  - number: '21'
+    role: 세계수
+    name: 여신
+    note: 자애의 여신
 - id: 아홉 신인
   title: 적명 · 아홉 신인
   groups:
-    - label: 신인
-      items: ["환신 [[쿠링 쿠르르]]", "사신 [[장의사 하트]]", "마신 [[쿤 갤럭투스]]", "화신 [[번트헤드]]", "투신 [[솔리안 솔저]]", "검신 [[카가리 쇼군]]", "악신 [[캐피탈 존]]", "목신 [[비건]]", "기신 [[자르굴 토실토트|토실토트]]"]
-
+  - label: 신인
+    items:
+    - 환신 [[쿠링 쿠르르]]
+    - 사신 [[장의사 하트]]
+    - 마신 [[쿤 갤럭투스]]
+    - 화신 [[번트헤드]]
+    - 투신 [[솔리안 솔저]]
+    - 검신 [[카가리 쇼군]]
+    - 악신 [[캐피탈 존]]
+    - 목신 [[비건]]
+    - 기신 [[자르굴 토실토트|토실토트]]
 - id: 엘루나스
   title: 엘루나스
   groups:
-    - label: 여신
-      items: ["[[엘루나스 트리아]]"]
-    - label: 지역
-      items: ["[[아르카이아]]", "[[키르나]]", "[[헤루툼]]", "[[베레스]]", "[[세이클란]]", "[[잿빛 공국]]"]
-    - label: 4대 신관
-      items: ["죽음 [[바란사가 반 프라임 닷치|바란사가]]", "전쟁 [[노먼 프리드]]", "역병 [[필레나]]", "기근 [[요한 요네스|요한]]"]
-    - label: 계승자
-      items: ["[[신율]]", "[[라피스 아퀼라]]", "[[얄다바오트]]", "[[렐 프리드]]"]
-
+  - label: 여신
+    items:
+    - '[[여신]]'
+  - label: 지역
+    items:
+    - '[[아르카이아]]'
+    - '[[키르나]]'
+    - '[[헤루툼]]'
+    - '[[베레스]]'
+    - '[[세이클란]]'
+    - '[[잿빛 공국]]'
+  - label: 4대 신관
+    items:
+    - 죽음 [[바란사가 반 프라임 닷치|바란사가]]
+    - 전쟁 [[노먼 프리드]]
+    - 역병 [[필레나]]
+    - 기근 [[요한 요네스|요한]]
+  - label: 계승자
+    items:
+    - '[[신율]]'
+    - '[[라피스 아퀼라]]'
+    - '[[얄다바오트]]'
+    - '[[렐 프리드]]'
 - id: 사신봉옥
   title: 사신봉옥의 여정
   groups:
-    - label: 시나리오
-      items: ["[[사신봉옥의 여정]]", "[[사신봉옥]]", "[[사신마]]"]
-    - label: 사신마
-      items: ["주신 [[만라]]", "[[역마 프란치]]", "[[바르한 폰 알렉서스]]", "[[오돈]]", "[[벨페굽]]", "[[복왕]] (관련 인물)"]
-    - label: 일행
-      items: ["[[스즈란]]", "[[얄다바오트]]", "[[로제트]]", "[[도란]]", "[[로테]]", "[[라파엘라]]", "[[카구야]]", "[[헤르메스]]", "[[포엘리아]]"]
-
+  - label: 시나리오
+    items:
+    - '[[사신봉옥의 여정]]'
+    - '[[사신봉옥]]'
+    - '[[사신마]]'
+  - label: 사신마
+    items:
+    - 주신 [[만라]]
+    - '[[역마 프란치]]'
+    - '[[바르한 폰 알렉서스]]'
+    - '[[오돈]]'
+    - '[[벨페굽]]'
+    - '[[복왕]] (관련 인물)'
+  - label: 일행
+    items:
+    - '[[스즈란]]'
+    - '[[얄다바오트]]'
+    - '[[로제트]]'
+    - '[[도란]]'
+    - '[[로테]]'
+    - '[[라파엘라]]'
+    - '[[카구야]]'
+    - '[[헤르메스]]'
+    - '[[포엘리아]]'
 - id: 칠황
   title: 월드 오브 그란디스 · 칠황
   symbol: 七皇
   theme:
-    border: "#b8892f"
-    head: "linear-gradient(180deg, #4a1019, #1d0609)"
-    body: "#140709"
-    title: "linear-gradient(180deg, #fff8e1 0%, #f0c75e 55%, #b0802a 100%)"
-    accent: "#e8c9a0"
+    border: '#b8892f'
+    head: 'linear-gradient(180deg, #4a1019, #1d0609)'
+    body: '#140709'
+    title: 'linear-gradient(180deg, #fff8e1 0%, #f0c75e 55%, #b0802a 100%)'
+    accent: '#e8c9a0'
   sections:
-    - label: 그란디스 초기
-      cards:
-        - { epithet: "정복왕", name: "[[바르한 폰 알렉서스]]", sub: "서열 1위" }
-        - { epithet: "뇌왕", name: "[[뇌왕]]", sub: "서열 2위" }
-        - { epithet: "운왕", name: "오조로치", sub: "서열 3위" }
-        - { epithet: "빙결 여제", name: "히노우", sub: "서열 4위" }
-        - { epithet: "개척왕", name: "[[자르굴 토실토트|자르굴]]", sub: "서열 5위", image: "/images/characters/zargul-tosiltot.jpg", focus: "50% 22%" }
-        - { epithet: "천왕", name: "파파우", sub: "서열 6위" }
-        - { epithet: "갱도왕", name: "디컴벨", sub: "서열 7위" }
-    - label: 그란디스 후기
-      cards:
-        - { epithet: "정복왕", name: "[[바르한 폰 알렉서스]]", sub: "서열 1위" }
-        - { epithet: "뇌왕", name: "[[뇌왕]]", sub: "서열 2위" }
-        - { epithet: "염왕", name: "아스란", sub: "서열 3위" }
-        - { epithet: "천왕", name: "[[페인트 치히로|치히로]]", sub: "서열 4위", image: "/images/characters/paint-chihiro.jpg", focus: "50% 18%" }
-        - { epithet: "운왕", name: "오조로치", sub: "서열 5위" }
-        - { epithet: "개척왕", name: "[[자르굴 토실토트|자르굴]]", sub: "서열 6위", image: "/images/characters/zargul-tosiltot.jpg", focus: "50% 22%" }
-        - { epithet: "빙결 여제", name: "히노우", sub: "서열 7위" }
+  - label: 그란디스 초기
+    cards:
+    - epithet: 정복왕
+      name: '[[바르한 폰 알렉서스]]'
+      sub: 서열 1위
+    - epithet: 뇌왕
+      name: '[[뇌왕]]'
+      sub: 서열 2위
+    - epithet: 운왕
+      name: 오조로치
+      sub: 서열 3위
+    - epithet: 빙결 여제
+      name: 히노우
+      sub: 서열 4위
+    - epithet: 개척왕
+      name: '[[자르굴 토실토트|자르굴]]'
+      sub: 서열 5위
+      image: /images/characters/zargul-tosiltot.jpg
+      focus: 50% 22%
+    - epithet: 천왕
+      name: 파파우
+      sub: 서열 6위
+    - epithet: 갱도왕
+      name: 디컴벨
+      sub: 서열 7위
+  - label: 그란디스 후기
+    cards:
+    - epithet: 정복왕
+      name: '[[바르한 폰 알렉서스]]'
+      sub: 서열 1위
+    - epithet: 뇌왕
+      name: '[[뇌왕]]'
+      sub: 서열 2위
+    - epithet: 염왕
+      name: 아스란
+      sub: 서열 3위
+    - epithet: 천왕
+      name: '[[페인트 치히로|치히로]]'
+      sub: 서열 4위
+      image: /images/characters/paint-chihiro.jpg
+      focus: 50% 18%
+    - epithet: 운왕
+      name: 오조로치
+      sub: 서열 5위
+    - epithet: 개척왕
+      name: '[[자르굴 토실토트|자르굴]]'
+      sub: 서열 6위
+      image: /images/characters/zargul-tosiltot.jpg
+      focus: 50% 22%
+    - epithet: 빙결 여제
+      name: 히노우
+      sub: 서열 7위
   groups:
-    - label: 관련
-      items: ["[[칠황]]", "[[월드 오브 그란디스]]", "[[바르한 왕도]]"]
-
+  - label: 관련
+    items:
+    - '[[칠황]]'
+    - '[[월드 오브 그란디스]]'
+    - '[[바르한 왕도]]'
 - id: 폰 바르한
-  title: 폰 바르한
+  title: 폰 바르한 · 증축의 왕도
+  theme: &id002
+    border: '#b88949'
+    head: 'linear-gradient(180deg, #4b3219, #201408)'
+    body: '#201408'
+    title: '#f3dfbc'
+    accent: '#f3d2a1'
+  groups:
+  - label: 세력·근거지
+    items:
+    - '[[폰 바르한]]'
+    - '[[바르한 왕도]]'
+  - label: R125 옛 3~6위
+    items:
+    - 3 흡마검성 바르한 폰 크루타
+    - 4 길드마스터 돈
+    - 5 대승상 시나몬 잭
+    - 6 석양왕 디컴벨 벤 루이스
+  - label: R125 옛 7~10위
+    items:
+    - 7 검귀 리데온
+    - 8 결계술사 자르쿰
+    - 9 조공 타르한
+    - 10 백묘 오르페오
+  - label: 후대
+    items:
+    - '[[크라임즈]]'
   image: /images/icons/ponbarhan.png
-  groups:
-    - label: 근거지
-      items: ["[[바르한 왕도]]"]
-    - label: 군주
-      items: ["정복왕 [[바르한 폰 알렉서스]]"]
-    - label: 서열
-      items: ["2위 대성 [[페인트 치히로]]"]
-
+  sections:
+  - label: 옛 1·2위
+    cards:
+    - epithet: 정복왕
+      name: '[[바르한 폰 알렉서스]]'
+      sub: 1위
+    - epithet: 제천대성
+      name: '[[페인트 치히로]]'
+      sub: 2위
+      image: /images/characters/paint-chihiro.jpg
 - id: 파블리옹
-  title: 파블리옹 🎪
-  image: /images/emblem-placeholder.svg
+  title: 파블리옹 · 밤을 비추는 누각
+  theme: &id003
+    border: '#9674ba'
+    head: 'linear-gradient(180deg, #43235b, #1b102b)'
+    body: '#1b102b'
+    title: '#fae8ff'
+    accent: '#e3c8f9'
   groups:
-    - label: 소속 인물
-      items: ["[[루나틱 토실토트 주니어]] (추가 소속)"]
-
+  - label: 세력
+    items:
+    - '[[파블리옹]]'
+    - '[[구왕국]]'
+  - label: 미확인 은둔자
+    items:
+    - 09 스스로 감춘 자 (이름 미공개)
+  - label: 이레귤러 기록
+    items:
+    - 갈까마귀 크로우
+    - 체커맨
+    - 추기경 로베르토
+  symbol: ☾
+  sections:
+  - label: R041 · 누각의 네 카드
+    cards:
+    - epithet: 모든 것을 보는 자
+      name: '[[스페이드 원 아이드 잭]]'
+      sub: 만월 · 단장
+      image: /images/characters/spade-jack.png
+    - epithet: 미소 짓는 자
+      name: '[[루나틱 토실토트 주니어]]'
+      sub: 광대
+      image: /images/characters/lunatic-jr.png
+    - epithet: 속삭이는 자
+      name: '[[비올라 드 레이븐키퍼]]'
+      sub: 마담
+      image: /images/characters/viola-ravenkeeper.png
+    - epithet: 운명을 거스른 자
+      name: '[[도멘 프리오]]'
+      sub: 차륜
+      image: /images/characters/domen-frio.png
 - id: 육갑의 악마
   title: 육갑악마 · 차원을 건너는 악마들
   symbol: 六甲惡魔
   theme:
-    border: "#2a9d8f"
-    head: "linear-gradient(180deg, #0f5a54, #07302d)"
-    body: "#061e1c"
-    title: "linear-gradient(180deg, #fff3c4 0%, #e6bb4a 50%, #a8741c 100%)"
-    accent: "#8fe3d6"
+    border: '#2a9d8f'
+    head: 'linear-gradient(180deg, #0f5a54, #07302d)'
+    body: '#061e1c'
+    title: 'linear-gradient(180deg, #fff3c4 0%, #e6bb4a 50%, #a8741c 100%)'
+    accent: '#8fe3d6'
   sections:
-    - label: 육갑
-      cards:
-        - { epithet: "거울의 악마", name: "[[코사키]]", sub: "No. 01 · 육갑 최강", image: "/images/characters/kosaki-1.jpg", focus: "50% 30%" }
-        - { epithet: "게임의 악마", name: "[[자르굴 토실토트]]", sub: "No. 02 · 상위권", image: "/images/characters/zargul-tosiltot.jpg", focus: "50% 22%" }
-        - { epithet: "광월의 악마", name: "[[오펠 사사라키|주사사]]", sub: "No. 03 · 하위권", image: "/images/characters/opel-1.jpg", focus: "50% 25%" }
-        - { epithet: "계약의 악마", name: "[[메제펠리스]]", sub: "No. 04", image: "/images/characters/mezefelis.jpg", focus: "50% 20%" }
-        - { epithet: "?", name: "?", sub: "미확인" }
-        - { epithet: "기원의 악마", name: "캐스모스", sub: "체인3 악마" }
+  - label: 육갑
+    cards:
+    - epithet: 거울의 악마
+      name: '[[코사키]]'
+      sub: No. 01 · 육갑 최강
+      image: /images/characters/kosaki-1.jpg
+      focus: 50% 30%
+    - epithet: 게임의 악마
+      name: '[[자르굴 토실토트]]'
+      sub: No. 02 · 상위권
+      image: /images/characters/zargul-tosiltot.jpg
+      focus: 50% 22%
+    - epithet: 광월의 악마
+      name: '[[오펠 사사라키|주사사]]'
+      sub: No. 03 · 하위권
+      image: /images/characters/opel-1.jpg
+      focus: 50% 25%
+    - epithet: 계약의 악마
+      name: '[[메제펠리스]]'
+      sub: No. 04
+      image: /images/characters/mezefelis.jpg
+      focus: 50% 20%
+    - epithet: '?'
+      name: '?'
+      sub: 미확인
+    - epithet: 기원의 악마
+      name: 캐스모스
+      sub: 체인3 악마
   groups:
-    - label: 다른 모습
-      items: ["사형수 [[디엘 카르마]] (코사키)"]
-
+  - label: 다른 모습
+    items:
+    - 사형수 [[디엘 카르마]] (코사키)
 - id: 칠흑여단
   title: 칠흑여단
   image: /images/icons/chilheuk-spider.png
   groups:
-    - label: 단장
-      items: ["공식 단장 [[쿠이바]]", "실질적 리더 사신 (아홉 신인 서열 2위)"]
-
+  - label: 단장
+    items:
+    - 공식 단장 [[쿠이바]]
+    - 실질적 리더 사신 (아홉 신인 서열 2위)
+  - label: 전승
+    items:
+    - '[[이야사]] (후기 용사 전승)'
+    - '[[이카투스]] (혈룡 전승)'
+    - '[[장의사 하트]] (관련 기록)'
+  - label: 세력
+    items:
+    - '[[칠흑여단]]'
+    - '[[진혼]]'
 - id: 엘루나스 귀인들
   title: 엘루나스 귀인들
   theme:
-    border: "#7f9cc9"
-    head: "linear-gradient(180deg, #1d2a4a, #0d1428)"
-    body: "#0b1020"
-    title: "linear-gradient(180deg, #ffffff 0%, #dfe8ff 50%, #9fb4e0 100%)"
-    accent: "#c9d6f2"
+    border: '#7f9cc9'
+    head: 'linear-gradient(180deg, #1d2a4a, #0d1428)'
+    body: '#0b1020'
+    title: 'linear-gradient(180deg, #ffffff 0%, #dfe8ff 50%, #9fb4e0 100%)'
+    accent: '#c9d6f2'
   sections:
-    - label: 3명의 영웅
-      cards:
-        - { epithet: "은방울의 검희", name: "[[신율]]", sub: "목속성 · 헤루툼" }
-        - { epithet: "역왕", name: "[[얄다바오트]]", sub: "혈속성 · 베레스" }
-        - { epithet: "번뇌룡제", name: "[[라피스 아퀼라]]", sub: "뇌속성 · 헤루툼" }
-    - label: 사신봉옥 여정자들
-      cards:
-        - { epithet: "사슬의 처단자", name: "[[로제트]]", sub: "타임 호텔" }
-        - { epithet: "월도인", name: "[[도란]]", sub: "동방국 카가리령" }
-        - { epithet: "우체부", name: "[[로테]]", sub: "아르카이아" }
-        - { epithet: "소유 마도사", name: "[[포엘리아|포엘라]]", sub: "엘루나스의 하얀땅" }
-        - { epithet: "월야객", name: "[[카구야]]", sub: "달" }
-        - { epithet: "스트롱홀드 조종사", name: "[[헤르메스]]", sub: "도미니아 제국" }
-
+  - label: 3명의 영웅
+    cards:
+    - epithet: 은방울의 검희
+      name: '[[신율]]'
+      sub: 목속성 · 헤루툼
+    - epithet: 역왕
+      name: '[[얄다바오트]]'
+      sub: 혈속성 · 베레스
+    - epithet: 번뇌룡제
+      name: '[[라피스 아퀼라]]'
+      sub: 뇌속성 · 헤루툼
+  - label: 사신봉옥 여정자들
+    cards:
+    - epithet: 사슬의 처단자
+      name: '[[로제트]]'
+      sub: 타임 호텔
+    - epithet: 월도인
+      name: '[[도란]]'
+      sub: 동방국 카가리령
+    - epithet: 우체부
+      name: '[[로테]]'
+      sub: 아르카이아
+    - epithet: 소유 마도사
+      name: '[[포엘리아|포엘라]]'
+      sub: 엘루나스의 하얀땅
+    - epithet: 월야객
+      name: '[[카구야]]'
+      sub: 달
+    - epithet: 스트롱홀드 조종사
+      name: '[[헤르메스]]'
+      sub: 도미니아 제국
 - id: 피의 하수인
   title: 피의 하수인 · 혈계(血界)
   symbol: 血界
   theme:
-    border: "#8a1020"
-    head: "linear-gradient(180deg, #3a0008, #120003)"
-    body: "#0e0204"
-    title: "linear-gradient(180deg, #ffd6d6 0%, #e0394a 55%, #7a0c18 100%)"
-    accent: "#e8a0a8"
+    border: '#8a1020'
+    head: 'linear-gradient(180deg, #3a0008, #120003)'
+    body: '#0e0204'
+    title: 'linear-gradient(180deg, #ffd6d6 0%, #e0394a 55%, #7a0c18 100%)'
+    accent: '#e8a0a8'
   sections:
-    - label: 신관
-      cards:
-        - { epithet: "기근의 신관", name: "[[요한 요네스]]", sub: "피의 하수인 지휘", image: "/images/characters/johan-johannes.jpg", focus: "50% 25%" }
-        - { epithet: "죽음의 신관", name: "[[바란사가 반 프라임 닷치|바란사가]]", sub: "지고의 존재", image: "/images/characters/baransaga.jpg", focus: "60% 30%" }
-    - label: 하수인
-      cards:
-        - { epithet: "선혈의 처단자", name: "[[스칼렛]]", sub: "서열 3위", image: "/images/characters/scarlet-2.jpg", focus: "50% 25%" }
-        - { epithet: "노승", name: "[[만복 스님]]", sub: "비서", image: "/images/characters/manbok.jpg", focus: "50% 30%" }
-        - { epithet: "외눈의 거상", name: "[[일목 거상]]", sub: "베레스 재정 장악", image: "/images/characters/ilmok-geosang.jpg", focus: "50% 20%" }
+  - label: 신관
+    cards:
+    - epithet: 기근의 신관
+      name: '[[요한 요네스]]'
+      sub: 피의 하수인 지휘
+      image: /images/characters/johan-johannes.jpg
+      focus: 50% 25%
+    - epithet: 죽음의 신관
+      name: '[[바란사가 반 프라임 닷치|바란사가]]'
+      sub: 지고의 존재
+      image: /images/characters/baransaga.jpg
+      focus: 60% 30%
+  - label: 하수인
+    cards:
+    - epithet: 선혈의 처단자
+      name: '[[스칼렛]]'
+      sub: 서열 3위
+      image: /images/characters/scarlet-2.jpg
+      focus: 50% 25%
+    - epithet: 노승
+      name: '[[만복 스님]]'
+      sub: 비서
+      image: /images/characters/manbok.jpg
+      focus: 50% 30%
+    - epithet: 외눈의 거상
+      name: '[[일목 거상]]'
+      sub: 베레스 재정 장악
+      image: /images/characters/ilmok-geosang.jpg
+      focus: 50% 20%
   groups:
-    - label: 서열
-      items: ["제1석 우미츠키", "2위 녹슨 영감 (사망)", "3위 [[스칼렛]]", "6위 쿠사리키 (토벌)"]
-    - label: 기타
-      items: ["« 사슬 »", "발할라에서 온 자객", "피의 군주(血主)"]
-
+  - label: 서열
+    items:
+    - 제1석 우미츠키
+    - 2위 녹슨 영감 (사망)
+    - 3위 [[스칼렛]]
+    - 6위 쿠사리키 (토벌)
+  - label: 기타
+    items:
+    - « 사슬 »
+    - 발할라에서 온 자객
+    - 피의 군주(血主)
+  - label: R077 옛 0~4위
+    items:
+    - 만목스님
+    - 우미츠키
+    - 녹슨 영감
+    - 적산범
+    - 살육의 대변인
+  - label: R077 옛 5~8위
+    items:
+    - '[[일목 거상]]'
+    - 사슬귀
+    - 오기노 마이
+    - 키쿠라게
+  - label: R077 옛 9~12위
+    items:
+    - 대부
+    - 지네왕
+    - 누룩
+    - 백골나방
+  - label: 네 신관
+    items:
+    - '[[바란사가 반 프라임 닷치]]'
+    - '[[노먼 프리드]]'
+    - '[[필레나]]'
+    - '[[요한 요네스]]'
 - id: 백색나침반
-  title: 백색나침반
+  title: 백색나침반 · 기억의 방향
+  theme: &id001
+    border: '#a6b8dc'
+    head: 'linear-gradient(180deg, #344c70, #101c30)'
+    body: '#101c30'
+    title: '#f8faff'
+    accent: '#dbe8ff'
+  groups:
+  - label: 설립자
+    items:
+    - 1 지배인 카카루치 입센
+  - label: 옛 2~5위
+    items:
+    - 2 황주검성 류가 류스케
+    - 3 무공 카르발
+    - 4 귀살마 히벤
+    - 5 백랑 레오릭스
+  - label: 옛 6~10위
+    items:
+    - 6 적검 샤일록
+    - 7 괴도 아인조
+    - 8 인형술사 레믹
+    - 9 안개총사 루블
+    - 10 감시자 우소비
+  - label: 후대 관계
+    items:
+    - '[[플러리쉬 입센]] (수양딸·역사적 기록)'
+    - '[[로제트]] (특명자)'
+  - label: 세력
+    items:
+    - '[[백색나침반]]'
   image: /images/icons/whitecompass.png
-  groups:
-    - label: 설립자
-      items: ["카카루치 입센"]
-    - label: 소속
-      items: ["[[플러리쉬 입센]] (설립자의 수양딸)", "[[로제트]] (체인 메이드, 본명 로제트라)"]
-
 - id: 뇌의 일족
-  title: 뇌의 일족
-  image: /images/icons/noe-clan.png
+  title: 뇌의 일족 · 우레의 서열
+  theme: &id007
+    border: '#c78f51'
+    head: 'linear-gradient(180deg, #583819, #28180a)'
+    body: '#28180a'
+    title: '#fff3dc'
+    accent: '#ffcf94'
   groups:
-    - label: 헌터협회 ⚡ 표식
-      items: ["[[장의사 하트|하트]]", "염왕 아스란", "[[뇌왕]]", "역병 전도사 게로", "빙결 여제 밀리오레", "워록 다니엘"]
-
+  - label: 세력
+    items:
+    - '[[뇌의 일족]]'
+  - label: R125 옛 1~5위
+    items:
+    - '[[뇌왕]]'
+    - 초뇌검성 겐륜사이
+    - 17번뇌의 주인 아크
+    - 역병의 모스
+    - 여우불 키츠
+  - label: R125 옛 6~10위
+    items:
+    - 흑뇌 데인
+    - '[[아스란 (언더리치 기록)]]'
+    - 문지기 켈로스
+    - 쿠노이치 란
+    - 역병전도사 게로
+  - label: 후대 헌터협회 ⚡
+    items:
+    - '[[장의사 하트]]'
+    - 염왕 아스란
+    - '[[뇌왕]]'
+    - 게로
+    - 밀리오레
+    - 워록 다니엘
+  image: /images/icons/noe-clan.png
 - id: 아스트론
   title: 적명 · 아스트론 (별빛들의 성화)
   groups:
-    - label: 세력
-      items: ["[[아스트론]]", "[[적명 시즌 1]]"]
-    - label: 여신력 887~917년의 세 주축
-      items: ["[[이야사]]", "[[주빈]]", "[[제프리]]"]
+  - label: 세력
+    items:
+    - '[[아스트론]]'
+    - '[[적명 시즌 1]]'
+  - label: 여신력 887~917년의 세 주축
+    items:
+    - '[[이야사]]'
+    - '[[주빈]]'
+    - '[[제프리]]'
+  - label: 동행 · 전승
+    items:
+    - '[[크리스티나]]'
+    - '[[클로비스]]'
+    - '[[힛비 프리오]] (동행 기록)'
+  - label: 관련 여정
+    items:
+    - '[[헤이븐 마크]]'
+    - '[[칠흑여단]]'
+  theme: *id001
+  symbol: ✧
+- id: 귀족 가문
+  title: 귀족 및 가계 · 원전의 명부
+  theme: *id002
+  groups:
+  - label: 가문
+    items:
+    - '[[귀족 가문]]'
+    - '[[프리오 가문]]'
+    - '[[폰 바르한]]'
+  - label: 다른 가계 기록
+    items:
+    - 아크세이버
+    - 쿤
+    - 토실토트
+    - 사사라키
+    - 카쿠라
+    - 캐피탈
+    - 디오
+    - 라쿨러스
+    - 크루일
+    - 솔리안
+    - 시나몬
+    - 디컴벨
+    - 스사노오
+    - 바이엑서
+    - 류가
+    - 제오
+    - 입센 (관계 기록)
+  - label: 편집 원칙
+    items:
+    - 명부에 있는 성씨와 개별 혈연을 구분한다.
+  symbol: 家譜
+- id: 프리오 가문
+  title: 프리오 가문 · 차원을 건너는 기록
+  theme: *id003
+  groups:
+  - label: 가문
+    items:
+    - '[[프리오 가문]]'
+    - '[[귀족 가문]]'
+  - label: 학문 · 점복
+    items:
+    - '[[실링 프리오]] · 초대 은둔자'
+    - '[[도멘 프리오]] · 차륜'
+  - label: 귀인
+    items:
+    - '[[힛비 프리오]] · 정령검객'
+    - '[[리케디 프리오]] · 신탁'
+  - label: 제단의 서사
+    items:
+    - '[[필립스 프리오]]'
+    - 피니티 프리오 (아들)
+  - label: 삼천세계
+    items:
+    - 너겟 프리오 · 제4번대 보좌
+    - '[[팔부신군]]'
+  - label: 후보 기록
+    items:
+    - 서든데스 프리오 (R027 후보군)
+  symbol: FRIO
+- id: 팔부신군
+  title: 삼천세계 · 팔부신군(八部神軍)
+  theme: &id004
+    border: '#ccad68'
+    head: 'linear-gradient(180deg, #5a421b, #241c0b)'
+    body: '#241c0b'
+    title: '#fff4ce'
+    accent: '#f5df9d'
+  groups:
+  - label: 세계와 편제
+    items:
+    - '[[삼천세계]]'
+    - '[[팔부신군]]'
+  - label: 天 · 데바 중앙
+    items:
+    - 상왕 파르바티 살사
+    - 천투천갑 아이테르 풀쉬멧
+    - '[[라파엘라]] (1군 요정 · 임무)'
+  - label: 龍 · 나가 바다
+    items:
+    - 뱀신 비연 살무사
+    - 비연 무자치
+    - 3석 비연 비바리
+    - 4석 너불메기
+    - 9석 카르카르쥬
+  - label: 夜叉 · 야차 북부
+    items:
+    - 흑왕 파이몬
+    - 보좌 알페
+  - label: 乾闥婆 · 간다르 남부
+    items:
+    - 뇌신 쿠지야 아쿠사베
+    - 호권왕 너겟 프리오
+  - label: 阿修羅 · 아수라 나락
+    items:
+    - 명왕 슈가 요시히로
+    - 그림자 공주 라크네시온
+    - 3석 슈나이더 슬렉
+    - 4석 스콜피온
+  - label: 迦樓羅 · 가루다 상공
+    items:
+    - 임시 신장 대리 오이란토 아즈
+    - 보좌 오이란토 코카에시
+    - 전 신장 오이란토 마비키
+  - label: 緊那羅 · 카르빈 서부
+    items:
+    - 갑골왕 [[바란사가 반 프라임 닷치]]
+    - 청사신 알고르 펫사
+    - 3석 이노스 커터
+  - label: 摩睺羅迦 · 마허라 동부
+    items:
+    - 식신 호인 레이바라
+    - 보좌 샹그리아 사사라키
+    - 3석 데모닉 카이저
+  - label: 관련 여정
+    items:
+    - '[[라피스 아퀼라]]'
+    - '[[사신봉옥의 여정]]'
+  symbol: 八部神軍
+- id: 언더왈츠 정치권
+  title: 언더왈츠 · 다섯 정치권
+  theme: *id003
+  groups:
+  - label: 왕국·사국
+    items:
+    - '[[왕의 날개]]'
+    - '[[순례자의 길]]'
+  - label: 마국·누각
+    items:
+    - '[[좀먹는 자들]]'
+    - '[[파블리옹]]'
+  - label: 동방
+    items:
+    - '[[동방 무법항]]'
+  - label: 점복 질서
+    items:
+    - '[[21 아르카나]]'
+    - '[[언더왈츠]]'
+    - '[[디엘 카르마]] (중립 기록)'
+  symbol: 五方
+- id: 왕의 날개
+  title: 왕의 날개 · 왕립기사단
+  theme: *id001
+  groups:
+  - label: 세력
+    items:
+    - '[[왕의 날개]]'
+    - '[[구왕국]]'
+  - label: 다른 명부
+    items:
+    - 푸른 별 [[아이린 아크세이버]]
+    - 글라시엘 (이본)
+    - 심판자 캐서린 슈나피르츠
+    - '[[카밀리아 슈나피르츠]] (이본 대조)'
+  - label: 역사적 구성
+    items:
+    - 마술사 [[플러리쉬 입센]] (사후 현존 명단 제외)
+  symbol: 王翼
+  sections:
+  - label: 제왕과 기사단장
+    cards:
+    - epithet: 제왕
+      name: '[[칼데이만 쿠츠]]'
+      sub: '04'
+      image: /images/characters/kaldeiman-kutz.jpg
+    - epithet: 영웅
+      name: '[[크롬웰 크림슨]]'
+      sub: 08 · 기사단장
+      image: /images/characters/cromwell-crimson.jpg
+- id: 순례자의 길
+  title: 순례자의 길 · 사국평의회
+  theme: *id004
+  groups:
+  - label: 세력
+    items:
+    - '[[순례자의 길]]'
+    - '[[언더왈츠]]'
+  - label: 교권 기록
+    items:
+    - 로만 → 로웰 표기 (R110 이본)
+    - '[[로윌 치르네]]'
+  - label: 후대 비교
+    items:
+    - '[[바실리카]]'
+    - '[[여명연대]]'
+  symbol: ☀
+  sections:
+  - label: R041 · 사국의 네 카드
+    cards:
+    - epithet: 교황
+      name: '[[로만 치르네]]'
+      sub: '05'
+      image: /images/characters/roman-chirne.jpg
+    - epithet: 사제
+      name: '[[이시스]]'
+      sub: '02'
+      image: /images/characters/isis.jpg
+    - epithet: 대법관
+      name: '[[코돈]]'
+      sub: '11'
+      image: /images/characters/codon.jpg
+    - epithet: 석양
+      name: '[[버건디 브라이트]]'
+      sub: '19'
+      image: /images/characters/burgundy-bright.png
+- id: 좀먹는 자들
+  title: 좀먹는 자들 · 마국의 네 카드
+  theme: &id005
+    border: '#aa465b'
+    head: 'linear-gradient(180deg, #581626, #24070e)'
+    body: '#24070e'
+    title: '#ffe0d9'
+    accent: '#e8a0b0'
+  groups:
+  - label: 세력
+    items:
+    - '[[좀먹는 자들]]'
+    - '[[마국]]'
+    - '[[마왕수탐]]'
+  - label: 융합 이후
+    items:
+    - '[[크라임즈]]'
+  symbol: 蝕
+  sections:
+  - label: R041 · 조직도
+    cards:
+    - epithet: 마왕
+      name: '[[쿤 세리아스]]'
+      sub: '15'
+      image: /images/characters/kun-serias.png
+    - epithet: 탑주
+      name: '[[제오 고메하시]]'
+      sub: '16'
+      image: /images/characters/zeo-gomehashi.jpg
+    - epithet: 사신
+      name: '[[벨]]'
+      sub: '13'
+      image: /images/characters/bell.png
+    - epithet: 현자
+      name: '[[꾸지 않을 꿈]]'
+      sub: '14'
+      image: /images/characters/unfulfilled-dream.jpg
+- id: 동방 무법항
+  title: 동방 무법항 · 루토스에서 자갑치리까지
+  theme: &id006
+    border: '#258d8a'
+    head: 'linear-gradient(180deg, #13545c, #081f25)'
+    body: '#081f25'
+    title: '#d8fff6'
+    accent: '#a1e5db'
+  groups:
+  - label: 세력
+    items:
+    - '[[동방 무법항]]'
+    - '[[언더왈츠]]'
+  - label: 미공개 슬롯
+    items:
+    - 21 세계사 (R041 이본, 이름 미공개)
+  symbol: ⚓
+  sections:
+  - label: 동방의 두 카드
+    cards:
+    - epithet: 역장
+      name: '[[제롭 샤크로우]]'
+      sub: '07'
+      image: /images/characters/zerob-shacrow.png
+    - epithet: 중매사 · 전령
+      name: '[[슈아]]'
+      sub: '06'
+      image: /images/characters/shua.jpg
+- id: 여명연대
+  title: 여명연대 · 북방의 첫 빛
+  theme: *id004
+  groups:
+  - label: 세력
+    items:
+    - '[[여명연대]]'
+    - '[[파르티잔]]'
+    - '[[미스하벤그라드]]'
+  - label: 원전 직위
+    items:
+    - 여명총장 (당시 행방불명)
+    - 2번 여단장 [[쿠링 쿠르르]]
+    - 3번 여단장 밀리오네
+    - 대리 [[이미스]]
+  - label: 창설·협력
+    items:
+    - 북왕
+    - 우룡 아이저스
+    - 르네
+    - '[[장의사 하트]]'
+    - 게로
+  - label: 융합
+    items:
+    - '[[바실리카]]'
+  symbol: 暁
+- id: 명계 통치부
+  title: 명계 통치부 · 일곱 권좌
+  theme: *id005
+  groups:
+  - label: 편제
+    items:
+    - '[[명계 통치부]]'
+    - '[[마국]]'
+  - label: R209 초기 대표
+    items:
+    - '[[쿤 갤럭투스]]'
+  - label: 1~3권좌
+    items:
+    - 마국제 [[쿤 갤럭투스]]
+    - 고대신 [[만라]]
+    - 마룡 [[크루일 크림슨]]
+  - label: 4~7권좌
+    items:
+    - '[[역마 프란치]]'
+    - 적왕 [[벨페굽]]
+    - '[[오펠 사사라키]]'
+    - 천공투과 견골
+  - label: 관련
+    items:
+    - '[[데블즈 크라이]]'
+    - '[[크라임즈]]'
+  symbol: 冥界
+- id: 데블즈 크라이
+  title: 데블즈 크라이 · 여섯 군단
+  theme: *id005
+  groups:
+  - label: 세력
+    items:
+    - '[[데블즈 크라이]]'
+    - '[[명계 통치부]]'
+    - '[[마국]]'
+  - label: R209 초기 대표
+    items:
+    - '[[쿤 갤럭투스]]'
+  - label: R092 제1~3군단
+    items:
+    - '[[쿤 갤럭투스]]'
+    - '[[역마 프란치]]'
+    - '[[벨페굽]]'
+  - label: R092 제4~6군단
+    items:
+    - '[[오펠 사사라키]]'
+    - 괴마왕 오도리카
+    - 기악종 푸르
+  - label: R207 옛 편제
+    items:
+    - 벨제굽
+    - 프란치
+    - 블루맨
+    - '[[오돈]]'
+    - 푸르
+    - 6번대 미기록
+  symbol: 魔
+- id: 온 더 RX
+  title: 온 더 RX · 독립 수리학 연구소
+  theme: &id009
+    border: '#788fa3'
+    head: 'linear-gradient(180deg, #344d5e, #111b27)'
+    body: '#111b27'
+    title: '#ebf5ff'
+    accent: '#c4dae8'
+  groups:
+  - label: 연구시설
+    items:
+    - '[[온 더 RX]]'
+    - '[[우버클래스]]'
+  - label: 연구진
+    items:
+    - 로던 (설립자)
+    - 미커스 교수
+    - 조교 언더루져
+  - label: R140 명부
+    items:
+    - 갑룡 페이기가스
+    - 천칭 쿤 모스틱스
+    - 청마 블루맨
+  - label: 관련 전력·기관
+    items:
+    - '[[번트헤드]]'
+    - '[[신젠 코퍼레이션]]'
+    - '[[용족관리본부]]'
+  symbol: RX
+- id: 용족관리본부
+  title: 용족관리본부 · 관리종 승계
+  theme: *id006
+  groups:
+  - label: 기관
+    items:
+    - '[[용족관리본부]]'
+    - '[[용종]]'
+  - label: R179 1~6
+    items:
+    - 1 [[크루일 크림슨]]
+    - 2 페이기가스
+    - 3 제프 그란챠
+    - 4 잔인무도
+    - 5 [[이미스]]
+    - 6 크샬라디오스
+  - label: R179 7~12
+    items:
+    - 7 [[이카투스]]
+    - 8 아이저스
+    - 9 주갑
+    - 10 플라스 사이가
+    - 11 소총
+    - 12 젠
+  - label: R179 13~17
+    items:
+    - 13 시나몬 잭
+    - 14 리노 사우로스
+    - 15 비스마르크
+    - 16 천공투과
+    - 17 자이콥스터
+  - label: 인력·연구
+    items:
+    - 이터널 (전 부사)
+    - '[[온 더 RX]]'
+    - '[[네이처 유니온]]'
+  symbol: 龍
+- id: 미식가 협회
+  title: 미식가 협회 · 8대 거성
+  theme: *id007
+  groups:
+  - label: 협회
+    items:
+    - '[[미식가 협회]]'
+  - label: 거성 1~4
+    items:
+    - 장로 크롬 카쿠라
+    - 사장 카부카츠 제노
+    - 재의 마술사 주파
+    - 드림이터 [[캐피탈 존]]
+  - label: 거성 5~8
+    items:
+    - 타천사 테그논
+    - 파멸의 비파 악사
+    - 그레이트 헌터 돈
+    - 해웅 그랑 프루아
+  - label: 관련 세력
+    items:
+    - '[[바이오 헌터]]'
+    - '[[존스 워리어즈]]'
+    - '[[네이처 유니온]]'
+    - '[[칠흑여단]]'
+    - '[[신젠 코퍼레이션]]'
+  symbol: 八星
+- id: 바실리카
+  title: 바실리카 · 여명의 성당
+  theme: *id004
+  groups:
+  - label: 세력
+    items:
+    - '[[바실리카]]'
+  - label: 총명·기반
+    items:
+    - '[[파르티잔]]'
+    - '[[여명연대]]'
+  - label: 협력·열거
+    items:
+    - '[[리유니온]]'
+    - '[[선호대]]'
+    - '[[우버클래스]]'
+    - 하벤그라드 공국
+    - 나자렛 교황청
+  - label: 다른 시대
+    items:
+    - '[[순례자의 길]]'
+  symbol: ✦
+- id: 바이오 헌터
+  title: 바이오 헌터 · 헌터 협회
+  theme: &id008
+    border: '#73955a'
+    head: 'linear-gradient(180deg, #304e2c, #122114)'
+    body: '#122114'
+    title: '#e7f7d8'
+    accent: '#c0e4ac'
+  groups:
+  - label: 세력
+    items:
+    - '[[바이오 헌터]]'
+  - label: R209 초기 대표
+    items:
+    - 돈
+  - label: 거점·의뢰
+    items:
+    - '[[헤이븐 마크]]'
+    - '[[귀인]]'
+    - '[[Dice13]]'
+  - label: 교류
+    items:
+    - '[[미식가 협회]]'
+    - '[[네이처 유니온]]'
+    - '[[신젠 코퍼레이션]]'
+  symbol: BH
+- id: 크라임즈
+  title: 크라임즈 · 마국과 권좌의 연합
+  theme: *id005
+  groups:
+  - label: 세력
+    items:
+    - '[[크라임즈]]'
+  - label: 구성
+    items:
+    - '[[명계 통치부]]'
+    - '[[데블즈 크라이]]'
+    - '[[폰 바르한]]'
+    - '[[언터처블 GX]]'
+    - '[[좀먹는 자들]]'
+    - 부두교단
+  - label: 고대신·마국
+    items:
+    - '[[만라]]'
+    - '[[마국]]'
+  symbol: CRIMES
+- id: 가디언즈
+  title: 가디언즈 · 제국의 방패
+  theme: *id001
+  groups:
+  - label: 세력
+    items:
+    - '[[가디언즈]]'
+  - label: R209 초기 대표
+    items:
+    - '[[솔리안 솔저]]'
+  - label: 근거
+    items:
+    - '[[라쿨러스 제국]]'
+    - 남부 지역군
+  - label: 재편
+    items:
+    - '[[리유니온]]'
+    - '[[솔리안 솔저]] (연합군 관련)'
+  symbol: GE
+- id: 언터처블 GX
+  title: 언터처블 GX · 길로틴 엑스 · 단두대
+  theme: *id005
+  groups:
+  - label: 세력
+    items:
+    - '[[언터처블 GX]]'
+  - label: R209 초기 대표
+    items:
+    - '[[장의사 하트]]'
+  - label: 영역
+    items:
+    - 남서 GX · 유성가
+  - label: 원정
+    items:
+    - '[[적명 시즌 1]]'
+    - '[[사신봉옥의 여정]]'
+  - label: 후대
+    items:
+    - '[[크라임즈]]'
+  symbol: GX
+- id: 존스 워리어즈
+  title: 존스 워리어즈 · 용병 주식회사
+  theme: *id007
+  groups:
+  - label: 세력
+    items:
+    - '[[존스 워리어즈]]'
+  - label: R209 초기 대표
+    items:
+    - '[[캐피탈 존]]'
+  - label: 대표·부대표
+    items:
+    - '[[캐피탈 존]]'
+    - 캐피탈 루치
+  - label: 원전 전력
+    items:
+    - 크샬라디오스
+    - 디오 카르만
+    - 제오류가
+    - 야드
+    - 셈파
+  - label: 사업
+    items:
+    - 존스 컴퍼니
+    - 존스 컴퍼스
+  - label: 근거·후대
+    items:
+    - '[[아르칸달]]'
+    - '[[리유니온]]'
+  symbol: JW
+- id: 카가리의 심복
+  title: 카가리의 심복 · 선호대 · 검의 길
+  theme:
+    border: '#796a93'
+    head: 'linear-gradient(180deg, #30213b, #100c17)'
+    body: '#100c17'
+    title: '#efddff'
+    accent: '#c6b5d9'
+  groups:
+  - label: 세력
+    items:
+    - '[[카가리의 심복]]'
+  - label: R209 초기 대표
+    items:
+    - '[[카가리 쇼군]]'
+  - label: 검신
+    items:
+    - '[[카가리 쇼군]]'
+    - '[[도란]]'
+  - label: 대주역 옛 명부
+    items:
+    - 키카게
+    - 각룡
+    - 겐륜사이
+    - 효
+    - 소총
+    - 토왕
+  - label: 거점·협력
+    items:
+    - '[[선호대]]'
+    - '[[바실리카]]'
+  symbol: 刀
+- id: 네이처 유니온
+  title: 네이처 유니온 · 세계수와 생태의 연합
+  theme: *id008
+  groups:
+  - label: 세력
+    items:
+    - '[[네이처 유니온]]'
+  - label: R209 초기 대표
+    items:
+    - '[[비건]]'
+  - label: 환경·신앙
+    items:
+    - '[[비건]]'
+    - '[[용종]]'
+    - '[[렌]]'
+  - label: 교류
+    items:
+    - '[[바이오 헌터]]'
+    - '[[용족관리본부]]'
+    - '[[미식가 협회]]'
+  symbol: NU
+- id: 파르티잔
+  title: 파르티잔 · 북방 성기사의 결집
+  theme: *id004
+  groups:
+  - label: 세력
+    items:
+    - '[[파르티잔]]'
+  - label: R209 초기 대표
+    items:
+    - '[[쿠링 쿠르르]]'
+  - label: 편제와 거점
+    items:
+    - '[[여명연대]]'
+    - '[[미스하벤그라드]]'
+  - label: R140 협력
+    items:
+    - '[[쿠링 쿠르르]]'
+    - '[[장의사 하트]]'
+    - '[[이미스]]'
+    - 르네
+    - 아이저스
+    - 게로
+  - label: 후대
+    items:
+    - '[[바실리카]]'
+  symbol: DR
+- id: 리유니온
+  title: 리유니온 · 융합의 연합국
+  theme: *id009
+  groups:
+  - label: 세력
+    items:
+    - '[[리유니온]]'
+  - label: 구성
+    items:
+    - '[[라쿨러스 제국]]'
+    - 칼데이만 왕국
+    - '[[아르칸달]] 군국'
+    - '[[가디언즈]]'
+  - label: 전력과 지지
+    items:
+    - '[[솔리안 솔저]]'
+    - '[[바실리카]]'
+  symbol: RE
+- id: 우버클래스
+  title: 우버클래스 · 해협과 과학도시
+  theme: *id006
+  groups:
+  - label: 세력
+    items:
+    - '[[우버클래스]]'
+  - label: R209 초기 대표
+    items:
+    - '[[칼]]'
+  - label: 항해
+    items:
+    - '[[칼]]'
+    - '[[헤르메스]] (체류 기록)'
+  - label: 연구
+    items:
+    - '[[온 더 RX]]'
+    - '[[번트헤드]]'
+    - 미커스 교수
+    - 로던
+  - label: 후대
+    items:
+    - '[[신젠 코퍼레이션]]'
+    - '[[바실리카]]'
+  symbol: OC
+- id: 신젠 코퍼레이션
+  title: 신젠 코퍼레이션 · 기업국 · 기술과 자원
+  theme: *id006
+  groups:
+  - label: 세력
+    items:
+    - '[[신젠 코퍼레이션]]'
+  - label: 형성
+    items:
+    - '[[우버클래스]]'
+    - '[[바이오 헌터]]'
+  - label: 연구 전통
+    items:
+    - '[[온 더 RX]]'
+    - '[[성흔 도감]]'
+  - label: 원전 관계
+    items:
+    - 카부카츠 제노 (옛 그룹 사장)
+    - '[[이미스]] (은행 설립 전승)'
+  symbol: XINZeN

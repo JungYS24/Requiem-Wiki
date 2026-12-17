@@ -37,6 +37,33 @@ const style = t
           </div>
         </div>
       )}
+      {entry.data.arcanaSlots.length > 0 && (
+        <div class="arcana-roster" aria-label="아르카나 00번부터 21번까지">
+          <div class="arcana-roster-scroll" tabindex="0" aria-label="아르카나 카드 목록">
+            <div class="arcana-roster-grid">
+              {entry.data.arcanaSlots.map((slot) => (
+                <a href={docUrl(titleMap.get(slot.name) ?? slot.name)}
+                  class:list={['arcana-slot', { 'arcana-slot-wide': slot.number === '00' || slot.number === '21',
+                    'arcana-slot-crossed': slot.crossed, 'arcana-slot-teal': slot.tone === 'teal',
+                    'arcana-slot-mystery': slot.number === '09',
+                    'arcana-slot-world': slot.number === '21' }]}
+                  aria-label={slot.number + ' ' + slot.role + ' · ' + slot.name + (slot.note ? ' · ' + slot.note : '')}>
+                  <div class="arcana-slot-portrait">
+                    {slot.image ? <img src={href(slot.image)} alt="" loading="lazy" />
+                      : <span class="arcana-slot-symbol" aria-hidden="true">{slot.number === '09' ? '？' : '✦'}</span>}
+                    <span class="arcana-slot-number">{slot.number}</span>
+                  </div>
+                  <div class="arcana-slot-info">
+                    <span class="arcana-slot-role">{slot.role}</span>
+                    <span class="arcana-slot-name">{slot.name}</span>
+                    {slot.note && <span class="arcana-slot-note">{slot.note}</span>}
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
       {entry.data.sections.map((sec) => (
         <div class="navbox-section">
           <div class="navbox-section-head"><span class="navbox-title">{sec.label}</span></div>
