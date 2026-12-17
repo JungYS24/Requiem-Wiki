@@ -1074,6 +1074,9 @@
 - id: 용족관리본부
   title: 용족관리본부 · 관리종 승계
   theme: *id006
+  illustration:
+    src: /images/factions/dragon-bureau.webp
+    caption: '상단: 우룡 / 아래 우측부터: 이미스 · 코비코 · 크샬라디오스 · 이카투스 · 페이기가스'
   groups:
   - label: 기관
     items:

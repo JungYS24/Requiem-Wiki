@@ -37,6 +37,12 @@ const style = t
       <div class="navbox-toggle">[ 펼치기 · 접기 ]</div>
     </summary>
     <div class="navbox-body">
+      {entry.data.illustration && (
+        <figure class="navbox-illustration">
+          <img src={href(entry.data.illustration.src)} alt={entry.data.illustration.caption ?? entry.data.title} loading="lazy" decoding="async" />
+          {entry.data.illustration.caption && <figcaption>{entry.data.illustration.caption}</figcaption>}
+        </figure>
+      )}
       {auto.length > 0 && (
         <div class="navbox-row">
           <div class="navbox-label">문서</div>

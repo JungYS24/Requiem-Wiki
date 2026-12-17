@@ -318,3 +318,9 @@ details.ib-fold > summary::-webkit-details-marker { display: none; }
 }
 .status-yahwa { color:#c8b1ec; border-color:#8870af; background:#8870af22; }
 .status-chant { color:#a9deb9; border-color:#639775; background:#63977522; }
+
+
+/* 세력 전용 단체 삽화: 인물 배치가 잘리지 않도록 원본 비율 유지. */
+.navbox-illustration { margin: 0; padding: .8rem .65rem; border-bottom: 1px solid var(--nb-border, var(--color-slate-line)); background: var(--nb-body, var(--color-slate-card)); text-align: center; }
+.navbox-illustration img { display: block; width: auto; max-width: 100%; max-height: 500px; height: auto; object-fit: contain; margin-inline: auto; border-radius: 3px; }
+.navbox-illustration figcaption { margin: .55rem auto 0; color: var(--nb-accent, var(--color-parchment)); font-size: .82rem; line-height: 1.5; overflow-wrap: anywhere; }
