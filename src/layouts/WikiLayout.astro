@@ -26,26 +26,26 @@ const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases.map((x)
   </head>
   <body class="min-h-screen">
     <header class="sticky top-0 z-40 border-b border-burgundy/60 bg-obsidian/95 backdrop-blur">
-      <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5">
-        <a href={href()} class="flex items-center gap-2 font-serif text-lg font-black tracking-wide text-parchment no-underline">
+      <div class="mx-auto flex min-w-0 max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 lg:flex-nowrap lg:gap-4">
+        <a href={href()} class="flex shrink-0 items-center gap-2 whitespace-nowrap font-serif text-lg font-black tracking-wide text-parchment no-underline">
           <img src={href('images/icons/requiem-violin.png')} alt="" class="h-7 w-auto" />
           <span>레퀴엠 위키</span>
           <span class="hidden text-xs font-medium text-gold sm:inline">적명세계관 아카이브</span>
         </a>
-        <nav class="ml-auto hidden gap-4 text-sm text-mist md:flex">
+        <nav class="ml-auto hidden gap-4 text-sm text-mist lg:flex">
           <a class="hover:text-parchment" href={href('모든문서/')}>모든 문서</a>
           <a class="hover:text-parchment" href={href('분류/')}>분류</a>
           <a class="hover:text-parchment" href={href('작성필요/')}>작성 필요</a>
           <a class="hover:text-parchment" href={href('검색/')}>본문 검색</a>
           <a class="hover:text-parchment" id="random-link" href="#">무작위</a>
         </nav>
-        <div class="relative w-44 sm:w-60">
+        <div class="relative ml-auto min-w-0 flex-1 basis-28 sm:max-w-60 lg:ml-0 lg:w-60 lg:flex-none">
           <input id="wiki-search" type="search" placeholder="문서 제목 검색" autocomplete="off"
             class="w-full rounded border border-slate-line bg-slate-card px-3 py-1.5 text-sm text-parchment placeholder:text-mist/70 focus:border-burgundy-bright focus:outline-none" />
           <ul id="wiki-search-results" class="absolute right-0 left-0 mt-1 hidden max-h-80 overflow-auto rounded border border-slate-line bg-slate-card text-sm shadow-xl"></ul>
         </div>
       </div>
-      <nav class="flex justify-center gap-5 border-t border-slate-line py-1.5 text-xs text-mist md:hidden">
+      <nav class="flex flex-wrap justify-center gap-x-4 gap-y-1 border-t border-slate-line px-3 py-1.5 text-xs text-mist lg:hidden">
         <a href={href('모든문서/')}>모든 문서</a>
         <a href={href('분류/')}>분류</a>
         <a href={href('작성필요/')}>작성 필요</a>
@@ -53,7 +53,7 @@ const searchData = docs.map((d) => ({ t: d.data.title, a: d.data.aliases.map((x)
       </nav>
     </header>
 
-    <main class="mx-auto max-w-6xl px-4 py-6">
+    <main class="mx-auto min-w-0 max-w-6xl px-4 py-6">
       <slot />
     </main>
 

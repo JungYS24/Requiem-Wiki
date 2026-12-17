@@ -17,7 +17,7 @@ const entries = [
 ];
 ---
 <WikiLayout title="레퀴엠 위키">
-  <main class="home">
+  <div class="home">
     <section class="home-hero">
       <div class="hero-content">
         <img class="herald" src={href('images/icons/requiem-violin.png')} alt="" aria-hidden="true" />
@@ -52,22 +52,22 @@ const entries = [
       </div>
     </section>
     <footer class="home-footer"><a href={href('모든문서/')}>모든 기록 보기</a><span aria-hidden="true">·</span><span>{docs.length}개 문서</span></footer>
-  </main>
+  </div>
 </WikiLayout>
 <style>
-  .home{max-width:1020px;margin:0 auto 3rem;display:grid;gap:2.3rem}
-  .home-hero{position:relative;isolation:isolate;overflow:hidden;min-height:370px;border:1px solid #65454e;border-radius:10px;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 5%,#47262e80,transparent 69%),linear-gradient(150deg,#231a21,#101015 68%)}
+  .home{width:100%;min-width:0;max-width:1020px;margin:0 auto 3rem;display:grid;grid-template-columns:minmax(0,1fr);gap:2.3rem}
+  .home-hero{position:relative;isolation:isolate;overflow:hidden;min-height:370px;border:1px solid #65454e;border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 5%,#47262e80,transparent 69%),linear-gradient(150deg,#231a21,#101015 68%)}
   .home-hero::before{content:"";position:absolute;inset:13px;border:1px solid #b28b6c32;border-radius:6px;z-index:-1;pointer-events:none}
-  .hero-content{width:min(100%,640px);padding:2.5rem 1.8rem}
+  .hero-content{box-sizing:border-box;width:100%;min-width:0;max-width:640px;padding:2.5rem 1.8rem}
   .herald{width:68px;height:68px;object-fit:contain;display:block;margin:0 auto 1rem;opacity:.9}
   h1{font-family:serif;font-size:clamp(2.6rem,7vw,4.7rem);font-weight:900;letter-spacing:-.05em;color:#f5efe5;line-height:1.05}
   .hero-content>p{color:#c5b4b4;margin-top:.8rem;font-size:.95rem}
-  .home-search{display:flex;margin:1.8rem auto 1.15rem;max-width:500px;gap:0;border:1px solid #967566;border-radius:7px;overflow:hidden;background:#161319;text-align:left}
-  .home-search input{min-width:0;flex:1;padding:.9rem 1rem;background:transparent;color:#f2ebe1;outline:none}
+  .home-search{display:flex;margin:1.8rem auto 1.15rem;width:100%;min-width:0;max-width:500px;gap:0;border:1px solid #967566;border-radius:7px;overflow:hidden;background:#161319;text-align:left}
+  .home-search input{width:0;min-width:0;flex:1 1 0%;padding:.9rem 1rem;background:transparent;color:#f2ebe1;outline:none}
   .home-search:focus-within{outline:2px solid #c5aa7d;outline-offset:3px}
-  .home-search button{padding:0 1.15rem;background:#a48663;color:#161319;font-weight:700}
+  .home-search button{flex:0 0 auto;white-space:nowrap;min-height:44px;padding:0 1.15rem;background:#a48663;color:#161319;font-weight:700}
   .home-search button:hover{background:#d0b88f}
-  .hero-links{display:flex;justify-content:center;align-items:center;gap:.8rem;color:#c6af8c;font-size:.9rem}
+  .hero-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.8rem;color:#c6af8c;font-size:.9rem}
   .hero-links a:hover,.section-heading>a:hover,.home-footer a:hover{text-decoration:underline;color:#f0d8b2}
   .home-section h2{font-family:serif;font-size:1.3rem;font-weight:700;color:#ecdfcc;margin-bottom:.75rem}
   .section-heading{display:flex;align-items:baseline;justify-content:space-between}
@@ -81,5 +81,6 @@ const entries = [
   .entry-icon{font-size:1.4rem;color:#bf9e79}.entry div{flex:1;min-width:0}.entry small{display:block;margin-top:.14rem}.arrow{color:#9b8190;font-size:1.2rem}
   .home-footer{display:flex;justify-content:center;gap:.8rem;color:#9e9396;font-size:.8rem}
   @media(max-width:700px){.home{gap:1.65rem}.home-hero{min-height:310px}.world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.world-link:last-child{grid-column:1/-1;min-height:90px}.entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-content{padding:2rem 1.15rem}.herald{height:50px;width:50px}}
+  @media(max-width:420px){.home-hero::before{inset:8px}.hero-content{padding:1.75rem .9rem}.hero-content h1{font-size:clamp(1.85rem,7.8vw,2.6rem);line-height:1.15}.hero-content>p{font-size:.87rem;line-height:1.55}.home-search{margin-top:1.3rem}.home-search input{padding:.75rem .7rem;font-size:1rem}.home-search button{padding:0 .85rem}.hero-links{gap:.55rem;font-size:.85rem}.entry{min-width:0;gap:.45rem;padding:.8rem .6rem}.home-footer{flex-wrap:wrap}}
   @media(prefers-reduced-motion:reduce){.world-link:hover,.entry:hover{transform:none}}
 </style>
