@@ -12,6 +12,7 @@
     - '[[언더왈츠]]'
     - '[[엘루나스]]'
     - '[[삼천세계]]'
+    - '[[레전드리]]'
     - '[[GQ]]'
   - label: 융합
     items:
@@ -285,7 +286,7 @@
       image: /images/characters/yaldabaoth-portrait.webp
     - epithet: 은방울의 검희
       name: '[[신율]]'
-      image: /images/characters/sinyul-portrait.webp
+      image: /images/characters/sinyul-blueroeje.webp
   groups:
   - label: 설계자
     items:
@@ -543,7 +544,7 @@
     - epithet: 은방울의 검희
       name: '[[신율]]'
       sub: 목속성 · 헤루툼
-      image: /images/characters/sinyul-portrait.webp
+      image: /images/characters/sinyul-blueroeje.webp
     - epithet: 역왕
       name: '[[얄다바오트]]'
       sub: 혈속성 · 베레스
