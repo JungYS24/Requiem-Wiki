@@ -463,6 +463,9 @@
   - label: 후대 서열
     items:
     - 6 검귀 [[리데온]]
+  - label: 구성원
+    items:
+    - '[[성 가브리엘]]'
   - label: 후대
     items:
     - '[[크라임즈]]'
@@ -849,14 +852,20 @@
       focus: 50% 50%
     - epithet: 성기사
       name: '[[오스틴]]'
+      image: /images/characters/austin-portrait.webp
+      focus: 50% 25%
     - epithet: 마법사
       name: '[[솔로몬]]'
+      image: /images/characters/solomon-portrait.webp
+      focus: 50% 25%
     - epithet: 마룡
       name: '[[코비코 크림슨|코비코]]'
       image: /images/characters/kobiko-crimson-portrait.webp
       focus: 50% 50%
     - epithet: 드루이드
       name: '[[메리 (초기 적명 기록)|메리]]'
+      image: /images/characters/mary-portrait.webp
+      focus: 50% 25%
   groups:
   - label: 세력
     items:
@@ -1277,6 +1286,9 @@
     - '[[오펠 사사라키]]'
     - '괴마왕 [[오도리카]]'
     - 기악종 푸르
+  - label: 구성원
+    items:
+    - '[[코비코 크림슨]]'
   - label: R207 옛 편제
     items:
     - 벨제굽
@@ -1616,6 +1628,9 @@
   - label: 상임고문
     items:
     - 대문호 [[실링 프리오]]
+  - label: 초신성 궁전
+    items:
+    - 초신 [[무링 쿠르르]] (전 아홉신인)
   - label: 환경·신앙
     items:
     - '[[비건]]'
@@ -1637,6 +1652,9 @@
   - label: R209 초기 대표
     items:
     - '[[쿠링 쿠르르]]'
+  - label: 구성원
+    items:
+    - '[[제프리]] (스승 [[이미스]])'
   - label: 편제와 거점
     items:
     - '[[여명연대]]'
@@ -1681,6 +1699,9 @@
   - label: R209 초기 대표
     items:
     - '[[칼]]'
+  - label: 구성원
+    items:
+    - '[[오스틴]]'
   - label: 항해
     items:
     - '[[칼]]'
@@ -1905,3 +1926,36 @@
     - 교황 [[라파엘라]]
     - 마룡 [[크루일 크림슨]]
     - '[[크샬라디오스]]'
+- id: 신의 자리에 오른 자
+  title: 신의 자리에 오른 자
+  symbol: 神座
+  theme:
+    border: '#c9a24a'
+    head: 'linear-gradient(180deg, #3a2c12, #120d05)'
+    body: '#0f0c07'
+    title: 'linear-gradient(180deg, #fff6d8 0%, #f0cf78 55%, #a87a22 100%)'
+    accent: '#ecd9a6'
+  sections:
+  - label: 신의 자리에 오른 자
+    cards:
+    - epithet: 부두교 제1숭배대상
+      name: '[[만라|고대신 만라]]'
+      image: /images/characters/manra-portrait.webp
+      focus: 50% 25%
+    - epithet: 신성교
+      name: '[[쿠링 쿠르르|환신 쿠링 쿠르르]]'
+      image: /images/characters/kuring-kururu-portrait.webp
+      focus: 50% 25%
+    - epithet: 민간신앙
+      name: '[[여신|자애의 여신 샤리아]]'
+      image: /images/characters/goddess-elunas-tria-portrait.webp
+      focus: 50% 25%
+    - epithet: XY
+      name: 레전드리의 신
+      sub: '[[레전드리]]'
+  - label: 하위 · 아지랑이의 신
+    cards:
+    - epithet: 아지랑이의 신
+      name: '[[라그니스 그니실라 라그송|그니실라]]'
+      image: /images/characters/gnisila-portrait.webp
+      focus: 50% 30%
