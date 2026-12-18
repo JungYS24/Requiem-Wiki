@@ -5,7 +5,7 @@
 interface Props { title?: string; open?: boolean; spoiler?: boolean }
 const { title = '펼치기 · 접기', open = false, spoiler = false } = Astro.props;
 ---
-<details class:list={['fold', { spoiler }]} open={open}>
+<details class:list={['fold', { spoiler }]} open={open} data-pagefind-ignore={spoiler ? 'all' : undefined}>
   <summary>{spoiler && <span class="text-xs text-[#e0525a]">스포일러</span>}{title}</summary>
   <div class="fold-body"><slot /></div>
 </details>
