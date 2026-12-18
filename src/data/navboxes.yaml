@@ -1926,3 +1926,36 @@
     - 교황 [[라파엘라]]
     - 마룡 [[크루일 크림슨]]
     - '[[크샬라디오스]]'
+- id: 신의 자리에 오른 자
+  title: 신의 자리에 오른 자
+  symbol: 神座
+  theme:
+    border: '#c9a24a'
+    head: 'linear-gradient(180deg, #3a2c12, #120d05)'
+    body: '#0f0c07'
+    title: 'linear-gradient(180deg, #fff6d8 0%, #f0cf78 55%, #a87a22 100%)'
+    accent: '#ecd9a6'
+  sections:
+  - label: 신의 자리에 오른 자
+    cards:
+    - epithet: 부두교 제1숭배대상
+      name: '[[만라|고대신 만라]]'
+      image: /images/characters/manra-portrait.webp
+      focus: 50% 25%
+    - epithet: 신성교
+      name: '[[쿠링 쿠르르|환신 쿠링 쿠르르]]'
+      image: /images/characters/kuring-kururu-portrait.webp
+      focus: 50% 25%
+    - epithet: 민간신앙
+      name: '[[여신|자애의 여신 샤리아]]'
+      image: /images/characters/goddess-elunas-tria-portrait.webp
+      focus: 50% 25%
+    - epithet: XY
+      name: 레전드리의 신
+      sub: '[[레전드리]]'
+  - label: 하위 · 아지랑이의 신
+    cards:
+    - epithet: 아지랑이의 신
+      name: '[[라그니스 그니실라 라그송|그니실라]]'
+      image: /images/characters/gnisila-portrait.webp
+      focus: 50% 30%
