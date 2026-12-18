@@ -37,6 +37,11 @@ const style = t
       <div class="navbox-toggle">[ 펼치기 · 접기 ]</div>
     </summary>
     <div class="navbox-body">
+      {entry.data.banner && (
+        <div class="navbox-banner" style={[entry.data.banner.color && `--banner-fg:${entry.data.banner.color}`, entry.data.banner.bg && `--banner-bg:${entry.data.banner.bg}`].filter(Boolean).join(';')}>
+          {entry.data.banner.link ? <a href={docUrl(titleMap.get(normalizeTitle(entry.data.banner.link)) ?? entry.data.banner.link)}>{entry.data.banner.text}</a> : <span>{entry.data.banner.text}</span>}
+        </div>
+      )}
       {entry.data.illustration && (
         <figure class="navbox-illustration">
           <img src={href(entry.data.illustration.src)} alt={entry.data.illustration.caption ?? entry.data.title} loading="lazy" decoding="async" />
@@ -93,7 +98,7 @@ const style = t
                         <span class="rank-member-no">{m.rank}위</span>
                         <strong>{m.role}</strong>
                       </div>
-                      <div class="rank-seal-field"><span class="rank-seal" aria-hidden="true">{m.seal}</span></div>
+                      <div class="rank-seal-field"><span class="rank-seal" aria-hidden="true" style={m.color ? `--seal:${m.color}` : undefined}>{m.seal}</span></div>
                       <div class="rank-member-name" set:html={link(m.name)} />
                     </li>
                   ))}
@@ -106,7 +111,7 @@ const style = t
       {entry.data.sections.map((sec) => (
         <div class="navbox-section">
           <div class="navbox-section-head"><span class="navbox-title">{sec.label}</span></div>
-          <div class="navbox-cards" style={`--nb-cols:${sec.cards.length <= 4 ? sec.cards.length : sec.cards.length % 3 === 0 ? 3 : 4}`}>
+          <div class="navbox-cards" style={`--nb-cols:${sec.cards.length <= 4 ? sec.cards.length : sec.cards.length % 4 === 0 ? 4 : sec.cards.length % 3 === 0 ? 3 : 4}`}>
             {sec.cards.map((c) => (
               <div class="navbox-card">
                 {portraitLink(c.name) ? (

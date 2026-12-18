@@ -47,6 +47,8 @@ const navboxes = defineCollection({
     illustration: imageItem.optional(),
     // 이미지 대신 상단에 크게 쓸 글자 심볼 (예: 六甲惡魔)
     symbol: z.string().optional(),
+    // 펼친 세력표 맨 위 한 줄 (예: 검은 줄에 청록색 ??? → 메제펠리스)
+    banner: z.object({ text: z.string(), link: z.string().optional(), color: z.string().optional(), bg: z.string().optional() }).optional(),
     // 분류를 지정하면 그 분류 문서가 자동으로 목록에 들어간다
     category: z.string().optional(),
     groups: z.array(z.object({ label: z.string(), items: z.array(z.string()) })).default([]),
@@ -57,6 +59,7 @@ const navboxes = defineCollection({
         rank: z.number().int().positive(),
         role: z.string(),
         seal: z.string(),
+        color: z.string().optional(), // 문자 문장의 퍼스널 컬러
         name: z.string(),
       })).min(1),
     })).default([]),

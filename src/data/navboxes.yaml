@@ -236,38 +236,47 @@
     - rank: 1
       role: 환신
       seal: 幻神
+      color: '#c9a7ff'
       name: '[[쿠링 쿠르르]]'
     - rank: 2
       role: 사신
       seal: 死神
+      color: '#ff3b3b'
       name: '[[장의사 하트]]'
     - rank: 3
       role: 마신
       seal: 魔神
+      color: '#a35cff'
       name: '[[쿤 갤럭투스]]'
     - rank: 4
       role: 화신
       seal: 火神
+      color: '#ff8a2a'
       name: '[[번트헤드]]'
     - rank: 5
       role: 목신
       seal: 木神
+      color: '#a6e35f'
       name: '[[비건]]'
     - rank: 6
       role: 악신
       seal: 惡神
+      color: '#a3a3ab'
       name: '[[캐피탈 존]]'
     - rank: 7
       role: 검신
       seal: 劍神
+      color: '#2ec4b6'
       name: '[[카가리 쇼군|카가리]]'
     - rank: 8
       role: 투신
       seal: 鬪神
+      color: '#ff8a2a'
       name: '[[솔리안 솔저]]'
     - rank: 9
       role: 기신
       seal: 技神
+      color: '#2f9e5a'
       name: '[[던전주 토실토트]]'
 - id: 엘루나스
   title: 엘루나스
@@ -640,19 +649,32 @@
     body: '#0e0204'
     title: 'linear-gradient(180deg, #ffd6d6 0%, #e0394a 55%, #7a0c18 100%)'
     accent: '#e8a0a8'
+  banner:
+    text: '???'
+    link: 메제펠리스
+    color: '#2ec4b6'
+    bg: '#000'
   sections:
   - label: 신관
     cards:
-    - epithet: 기근의 신관
-      name: '[[요한 요네스]]'
-      sub: 피의 하수인 지휘
-      image: /images/characters/johan-johannes.jpg
-      focus: 50% 25%
+    - epithet: 전쟁의 신관
+      name: '[[노먼 프리드]]'
+      image: /images/characters/norman-frid-portrait.webp
+      focus: 50% 20%
     - epithet: 죽음의 신관
       name: '[[바란사가 반 프라임 닷치|바란사가]]'
       sub: 지고의 존재
       image: /images/characters/baransaga-normal-portrait.webp
       focus: 50% 30%
+    - epithet: 역병의 신관
+      name: '[[필레나]]'
+      image: /images/characters/filena-portrait.webp
+      focus: 50% 25%
+    - epithet: 기근의 신관
+      name: '[[요한 요네스]]'
+      sub: 피의 하수인 지휘
+      image: /images/characters/johan-johannes.jpg
+      focus: 50% 25%
   - label: 하수인
     cards:
     - epithet: 선혈의 처단자
@@ -774,7 +796,7 @@
     - 여우불 키츠
   - label: R125 옛 6~10위
     items:
-    - 흑뇌 데인
+    - 흑뇌 [[데인 에릭손|데인]]
     - '[[염왕 아스란#언더리치|아스란 (언더리치)]]'
     - 문지기 켈로스
     - 쿠노이치 란
@@ -791,63 +813,55 @@
 - id: 아스트론
   title: 적명 · 아스트론 (별빛들의 성화)
   sections:
-  - label: 세 주축의 초상
+  - label: 아스트론 12인
     cards:
-    - epithet: 검은나비
-      name: '[[이야사]]'
-      sub: 세 주축
-      image: /images/characters/isaya-portrait.webp
-      focus: 50% 50%
     - epithet: 신풍
       name: '[[제프리]]'
-      sub: 세 주축
       image: /images/characters/jeffrey-portrait.webp
       focus: 50% 50%
-  - label: 동료와 전승
-    cards:
+    - epithet: 검은나비
+      name: '[[이야사]]'
+      image: /images/characters/isaya-portrait.webp
+      focus: 50% 50%
     - epithet: 화룡
       name: '[[클로비스]]'
-      sub: 화룡의 전승
       image: /images/characters/clovis-portrait.webp
+      focus: 50% 50%
+    - epithet: 정령검객
+      name: '[[힛비 프리오]]'
+      image: /images/characters/hitbi-frio-portrait.webp
+      focus: 50% 50%
+    - epithet: 적왕
+      name: '[[주빈]]'
+      image: /images/characters/jubin-portrait.webp
       focus: 50% 50%
     - epithet: 사냥꾼
       name: '[[크리스티나]]'
-      sub: 귀인
       image: /images/characters/christina-portrait.webp
       focus: 50% 50%
-    - epithet: 코비코
-      name: '[[코비코 크림슨]]'
-      sub: 귀인 · 이후 마룡화
+    - epithet: 캐피탈 가문
+      name: '[[캐피탈 레일라|레일라]]'
+      image: /images/characters/capital-layla-portrait.webp
+      focus: 50% 50%
+    - epithet: 수도원장 · 사제
+      name: '[[성 가브리엘|가브리엘]]'
+      image: /images/characters/saint-gabriel-portrait.webp
+      focus: 50% 50%
+    - epithet: 성기사
+      name: '[[오스틴]]'
+    - epithet: 마법사
+      name: '[[솔로몬]]'
+    - epithet: 마룡
+      name: '[[코비코 크림슨|코비코]]'
       image: /images/characters/kobiko-crimson-portrait.webp
       focus: 50% 50%
-  - label: 다른 귀인
-    cards:
-    - epithet: 수도원장 · 사제
-      name: '[[성 가브리엘]]'
-      sub: 귀인
-      image: /images/characters/saint-gabriel-portrait.webp
-    - epithet: 사냥꾼
-      name: '[[후루베 유라]]'
-      sub: 귀인
-      image: /images/characters/furube-yura-portrait.webp
+    - epithet: 드루이드
+      name: '[[메리 (초기 적명 기록)|메리]]'
   groups:
   - label: 세력
     items:
     - '[[아스트론]]'
     - '[[적명 시즌 1]]'
-  - label: 여신력 887~917년의 세 주축
-    items:
-    - '[[이야사]]'
-    - '[[주빈]]'
-    - '[[제프리]]'
-  - label: 귀인 · 동행 · 전승
-    items:
-    - '[[성 가브리엘]]'
-    - '[[후루베 유라]]'
-    - '[[크리스티나]]'
-    - '[[코비코 크림슨]]'
-    - '[[클로비스]]'
-    - '[[힛비 프리오]] (동행 기록)'
   - label: 관련 여정
     items:
     - '[[헤이븐 마크]]'

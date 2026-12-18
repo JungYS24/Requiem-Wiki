@@ -362,6 +362,10 @@ details.ib-fold > summary::-webkit-details-marker { display: none; }
 .rank-seal-field { display: grid; place-items: center; background: linear-gradient(135deg, color-mix(in srgb, var(--nb-border) 27%, var(--nb-body)), var(--nb-body)); border-block: 1px solid color-mix(in srgb, var(--nb-border) 52%, transparent); }
 .rank-seal { display: grid; place-items: center; width: 3.15rem; height: 3.15rem; border: 1px solid var(--nb-border); outline: 1px solid color-mix(in srgb, var(--nb-border) 45%, transparent); outline-offset: -5px; border-radius: 19% 19% 35% 35%; color: var(--nb-accent); background: color-mix(in srgb, var(--nb-body) 88%, var(--nb-border)); font-family: "Noto Serif CJK KR", "Noto Serif KR", "Batang", serif; font-weight: 900; font-size: 1.13rem; line-height: 1; }
 .rank-member-first .rank-seal { color: #ffe0a0; border-color: #e0b66a; }
+.rank-seal[style*="--seal"] { color: var(--seal); border-color: var(--seal); outline-color: color-mix(in srgb, var(--seal) 45%, transparent); text-shadow: 0 0 10px color-mix(in srgb, var(--seal) 55%, transparent); }
+.navbox-banner { background: var(--banner-bg, #000); border-bottom: 1px solid var(--nb-border, #444); text-align: center; padding: .55rem .5rem; font-weight: 900; font-size: 1.05rem; letter-spacing: .25em; }
+.navbox-banner a, .navbox-banner span { color: var(--banner-fg, #2ec4b6); text-decoration: none; }
+.navbox-banner a:hover { text-decoration: underline; }
 .rank-member-name { display: flex; align-items: center; justify-content: center; min-width: 0; padding: .4rem .2rem; line-height: 1.35; font-size: .77rem; font-weight: 700; overflow-wrap: anywhere; color: var(--nb-accent); }
 .rank-member-name a.wikilink { color: inherit; }
 .rank-member-name a.wikilink:hover { color: #fff5d9; text-decoration: underline; }
