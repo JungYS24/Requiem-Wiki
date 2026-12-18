@@ -566,8 +566,8 @@
     - epithet: 죽음의 신관
       name: '[[바란사가 반 프라임 닷치|바란사가]]'
       sub: 지고의 존재
-      image: /images/characters/baransaga.jpg
-      focus: 60% 30%
+      image: /images/characters/baransaga-normal-portrait.webp
+      focus: 50% 30%
   - label: 하수인
     cards:
     - epithet: 선혈의 처단자
@@ -692,6 +692,36 @@
   image: /images/icons/noe-clan.png
 - id: 아스트론
   title: 적명 · 아스트론 (별빛들의 성화)
+  sections:
+  - label: 세 주축의 초상
+    cards:
+    - epithet: 검은나비
+      name: '[[이야사]]'
+      sub: 세 주축
+      image: /images/characters/isaya-portrait.webp
+      focus: 50% 50%
+    - epithet: 신풍
+      name: '[[제프리]]'
+      sub: 세 주축
+      image: /images/characters/jeffrey-portrait.webp
+      focus: 50% 50%
+  - label: 동료와 전승
+    cards:
+    - epithet: 화룡
+      name: '[[클로비스]]'
+      sub: 화룡의 전승
+      image: /images/characters/clovis-portrait.webp
+      focus: 50% 50%
+    - epithet: 사냥꾼
+      name: '[[크리스티나]]'
+      sub: 귀인
+      image: /images/characters/christina-portrait.webp
+      focus: 50% 50%
+    - epithet: 코비코
+      name: '[[코비코 크림슨]]'
+      sub: 귀인 · 이후 마룡화
+      image: /images/characters/kobiko-crimson-portrait.webp
+      focus: 50% 50%
   groups:
   - label: 세력
     items:
@@ -702,9 +732,10 @@
     - '[[이야사]]'
     - '[[주빈]]'
     - '[[제프리]]'
-  - label: 동행 · 전승
+  - label: 귀인 · 동행 · 전승
     items:
     - '[[크리스티나]]'
+    - '[[코비코 크림슨]]'
     - '[[클로비스]]'
     - '[[힛비 프리오]] (동행 기록)'
   - label: 관련 여정
@@ -722,6 +753,15 @@
     - '[[귀족 가문]]'
     - '[[프리오 가문]]'
     - '[[폰 바르한]]'
+  - label: 캐피탈 가계
+    items:
+    - '[[캐피탈 존]]'
+    - '[[캐피탈 루치]]'
+    - '[[캐피탈 레일라]]'
+  - label: 아크세이버
+    items:
+    - '[[아이린 아크세이버]]'
+    - '[[로넌 아크세이버]]'
   - label: 다른 가계 기록
     items:
     - 아크세이버
@@ -804,6 +844,10 @@
       name: '[[스가 요시히로]]'
       sub: 제5번대 · 아수라
       image: /images/characters/suga-yoshihiro-portrait.webp
+    - epithet: 갑골왕
+      name: '[[바란사가 반 프라임 닷치]]'
+      sub: 제7번대 · 카르빈
+      image: /images/characters/baransaga-normal-portrait.webp
     - epithet: 식신
       name: '[[호인 레이바라]]'
       sub: 제8번대 · 마허라
@@ -1143,6 +1187,9 @@
     items:
     - '[[용족관리본부]]'
     - '[[용종]]'
+  - label: 관련 인물
+    items:
+    - '[[코비코 크림슨]]'
   - label: 본부장
     items:
     - 갑룡왕 [[페이기가스]]
@@ -1327,7 +1374,10 @@
   - label: 대표·부대표
     items:
     - '[[캐피탈 존]]'
-    - 캐피탈 루치
+    - '[[캐피탈 루치]]'
+  - label: 캐피탈 가계
+    items:
+    - '[[캐피탈 레일라]] (대표의 딸)'
   - label: 원전 전력
     items:
     - 크샬라디오스

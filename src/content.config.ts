@@ -6,7 +6,7 @@ const scalar = z.union([z.string(), z.number()]);
 const cellValue = z.union([scalar, z.array(scalar)]);
 // 값에 객체를 주면 하위 행이 된다. 예) 성우: { 한국어: "...", 일본어: "..." }
 const infoValue = z.union([cellValue, z.record(z.string(), cellValue)]);
-const imageItem = z.object({ src: z.string(), caption: z.string().optional() });
+const imageItem = z.object({ src: z.string(), caption: z.string().optional(), cropSquare: z.boolean().optional() });
 
 const wiki = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content' }),

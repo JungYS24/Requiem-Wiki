@@ -10,7 +10,7 @@ interface Props {
   title: string;
   subtitles?: string[];
   data: Record<string, Value>;
-  images?: { src: string; caption?: string }[];
+  images?: { src: string; caption?: string; cropSquare?: boolean }[];
   fold?: { title: string; rows: Record<string, Value> };
   kind?: string;
 }
@@ -39,7 +39,7 @@ const uid = `ib-${Math.random().toString(36).slice(2, 8)}`;
       )}
       {images.map((im, i) => (
         <figure data-panel={i} class:list={['bg-obsidian', { hidden: i !== 0 }]}>
-          <img src={src(im.src)} alt={im.caption ?? title} class="mx-auto max-h-[30rem] w-full object-contain" loading="lazy" />
+          <img src={src(im.src)} alt={im.caption ?? title} class:list={["mx-auto max-h-[30rem] w-full", im.cropSquare ? "aspect-square object-cover object-center" : "object-contain"]} loading="lazy" />
           {im.caption && <figcaption class="bg-[#2a0f1a] px-3 py-1.5 text-center text-xs font-bold text-white">{im.caption}</figcaption>}
         </figure>
       ))}
