@@ -288,6 +288,7 @@
     - '[[잿빛 공국]]'
   - label: 4대 신관
     items:
+    - '[[엘루나스 신관]]'
     - 죽음 [[바란사가 반 프라임 닷치|바란사가]]
     - 전쟁 [[노먼 프리드]]
     - 역병 [[필레나]]
@@ -562,12 +563,17 @@
   - label: 전승
     items:
     - '[[이야사]] (후기 용사 전승)'
-    - '[[이카투스]] (혈룡 전승)'
     - '[[장의사 하트]] (관련 기록)'
+  - label: 조력자
+    items:
+    - 혈룡 [[이카투스]] ([[언터처블 GX]])
   - label: 세력
     items:
     - '[[칠흑여단]]'
     - '[[진혼]]'
+  - label: 설립자
+    items:
+    - '[[쿠링 쿠르르]]'
 - id: 엘루나스 귀인들
   title: 엘루나스 귀인들
   theme:
@@ -614,6 +620,10 @@
       name: '[[헤르메스]]'
       sub: 도미니아 제국
       image: /images/characters/hermes-portrait.webp
+  groups:
+  - label: 초기 귀인
+    items:
+    - '[[파비안 베르세르크]] (피의 하수인)'
 - id: 피의 하수인
   title: 피의 하수인 · 혈계(血界)
   symbol: 血界
@@ -653,11 +663,22 @@
       sub: 베레스 재정 장악
       image: /images/characters/ilmok-geosang.jpg
       focus: 50% 20%
+    - epithet: 제1석
+      name: '[[우미츠키]]'
+      sub: 연체류의 촉수
+      image: /images/characters/umitsuki-portrait.webp
+      focus: 50% 70%
+    - epithet: 자리를 갈취한 자
+      name: '[[파비안 베르세르크]]'
+      sub: 엘루나스 초기 귀인
+      image: /images/characters/fabian-berserk-portrait.webp
+      focus: 50% 20%
   groups:
   - label: 서열
     items:
-    - 제1석 우미츠키
+    - 제1석 [[우미츠키]]
     - 2위 녹슨 영감 (사망)
+    - '[[파비안 베르세르크]] (녹슨 영감을 죽이고 자리 갈취)'
     - 3위 [[스칼렛]]
     - 6위 쿠사리키 (토벌)
   - label: 기타
@@ -686,6 +707,7 @@
     - 백골나방
   - label: 네 신관
     items:
+    - '[[엘루나스 신관]]'
     - '[[바란사가 반 프라임 닷치]]'
     - '[[노먼 프리드]]'
     - '[[필레나]]'
@@ -701,7 +723,7 @@
   groups:
   - label: 설립자
     items:
-    - 1 지배인 카카루치 입센
+    - 1 지배인 [[카카루치 입센]]
   - label: 옛 2~5위
     items:
     - 2 황주검성 류가 류스케
@@ -955,7 +977,7 @@
   - label: 龍 · 나가 바다
     items:
     - 뱀신 [[비연 살무사]]
-    - 비연 무자치
+    - '[[비연 무자치]] (살무사의 형)'
     - '3석 사희 [[비연 비바리]]'
     - 4석 너불메기
     - 9석 카르카르쥬
@@ -1176,7 +1198,7 @@
   - label: 창설·협력
     items:
     - 북왕
-    - 우룡 아이저스
+    - '[[우룡 아이저스]]'
     - 르네
     - '[[장의사 하트]]'
     - 게로
@@ -1298,7 +1320,7 @@
   - label: R179 7~12
     items:
     - 7 [[이카투스]]
-    - 8 아이저스
+    - 8 [[우룡 아이저스|아이저스]]
     - 9 주갑
     - 10 플라스 사이가
     - 11 소총
@@ -1429,6 +1451,12 @@
   - label: R209 초기 대표
     items:
     - '[[솔리안 솔저]]'
+  - label: 태총통
+    items:
+    - '[[솔리안 솔저]] (라쿨러스 제국 전군 총사령관 · 투신)'
+  - label: 라쿨러스 제국
+    items:
+    - 마지막 황제 [[라쿨러스 에고]]
   - label: 근거
     items:
     - '[[라쿨러스 제국]]'
@@ -1448,6 +1476,9 @@
   - label: R209 초기 대표
     items:
     - '[[장의사 하트]]'
+  - label: 소속
+    items:
+    - 혈룡 [[이카투스]] ([[칠흑여단]] 조력자)
   - label: 영역
     items:
     - 남서 GX · 유성가
@@ -1518,6 +1549,14 @@
     body: '#100c17'
     title: '#efddff'
     accent: '#c6b5d9'
+  sections:
+  - label: 검신
+    cards:
+    - epithet: 검신
+      name: '[[카가리 쇼군]]'
+      sub: 아홉신인 7위
+      image: /images/characters/kagari-portrait.webp
+      focus: 50% 25%
   groups:
   - label: 세력
     items:
@@ -1586,7 +1625,7 @@
     - '[[장의사 하트]]'
     - '[[이미스]]'
     - 르네
-    - 아이저스
+    - '[[우룡 아이저스|아이저스]]'
     - 게로
   - label: 후대
     items:
@@ -1678,3 +1717,94 @@
     - '[[월드 오브 그란디스]]'
     - '[[칠황]]'
     - '[[운왕 오조로치]]'
+- id: 사신마
+  title: 사신마 · 고대신 만라의 네 마족
+  theme:
+    border: '#a066e0'
+    head: 'linear-gradient(180deg, #3c1162, #13041f)'
+    body: '#11051b'
+    title: 'linear-gradient(180deg, #fdf3ff 0%, #d8a6ff 50%, #8b3fd6 100%)'
+    accent: '#dcbcff'
+  sections:
+  - label: 주신
+    cards:
+    - epithet: 고대신
+      name: '[[만라]]'
+      image: /images/characters/manra-portrait.webp
+      focus: 50% 20%
+  - label: 사신마
+    cards:
+    - epithet: 적왕
+      name: '[[벨페굽]]'
+      image: /images/notion-archive/stand-belpegub-1.webp
+      focus: 50% 25%
+    - epithet: 역마
+      name: '[[역마 프란치|프란치]]'
+      image: /images/characters/franchi-true-form.webp
+      focus: 50% 20%
+    - epithet: 청마
+      name: '[[바르한 폰 알렉서스]]'
+      sub: 정복경
+      image: /images/characters/alexus-cheongma.webp
+      focus: 50% 25%
+    - epithet: 돈신
+      name: '[[오돈]]'
+      sub: 돼지들의 왕
+      image: /images/characters/odon-portrait.webp
+      focus: 50% 20%
+  groups:
+  - label: 관련
+    items:
+    - '[[사신마]]'
+    - '[[사신봉옥]]'
+- id: 엘루나스 신관
+  title: 엘루나스 신관 · 4대 신관
+  theme:
+    border: '#9c8a5a'
+    head: 'linear-gradient(180deg, #2b2418, #0e0b07)'
+    body: '#0d0b08'
+    title: 'linear-gradient(180deg, #fffbe9 0%, #e6cf8a 55%, #9a7a30 100%)'
+    accent: '#e6d6a8'
+  sections:
+  - label: 기존
+    cards:
+    - epithet: 전쟁
+      name: '[[노먼 프리드]]'
+      image: /images/characters/norman-frid-portrait.webp
+      focus: 50% 20%
+    - epithet: 죽음
+      name: '[[바란사가 반 프라임 닷치|바란사가]]'
+      image: /images/characters/baransaga-normal-portrait.webp
+      focus: 50% 25%
+    - epithet: 역병
+      name: '[[필레나]]'
+      image: /images/characters/filena-portrait.webp
+      focus: 50% 25%
+    - epithet: 기근
+      name: '[[요한 요네스|요한]]'
+      image: /images/characters/johan-johannes.jpg
+      focus: 50% 25%
+  - label: 결전 이후
+    cards:
+    - epithet: 태양
+      name: '[[신율]]'
+      image: /images/characters/sinyul-blueroeje.webp
+      focus: 50% 20%
+    - epithet: 시간
+      name: '[[클락와이즈 넘버잭|넘버잭]]'
+      image: /images/characters/clockwise-numberjack.webp
+      focus: 50% 20%
+    - epithet: 죽음
+      name: '[[얄다바오트]]'
+      image: /images/characters/yaldabaoth-portrait.webp
+      focus: 50% 20%
+    - epithet: 생명
+      name: '[[비건]]'
+      image: /images/characters/vegan-portrait.webp
+      focus: 50% 20%
+  groups:
+  - label: 관련
+    items:
+    - '[[엘루나스 신관]]'
+    - 조종 [[메제펠리스]]
+    - '[[피의 하수인]]'
