@@ -463,6 +463,9 @@
   - label: 후대 서열
     items:
     - 6 검귀 [[리데온]]
+  - label: 구성원
+    items:
+    - '[[성 가브리엘]]'
   - label: 후대
     items:
     - '[[크라임즈]]'
@@ -849,14 +852,20 @@
       focus: 50% 50%
     - epithet: 성기사
       name: '[[오스틴]]'
+      image: /images/characters/austin-portrait.webp
+      focus: 50% 25%
     - epithet: 마법사
       name: '[[솔로몬]]'
+      image: /images/characters/solomon-portrait.webp
+      focus: 50% 25%
     - epithet: 마룡
       name: '[[코비코 크림슨|코비코]]'
       image: /images/characters/kobiko-crimson-portrait.webp
       focus: 50% 50%
     - epithet: 드루이드
       name: '[[메리 (초기 적명 기록)|메리]]'
+      image: /images/characters/mary-portrait.webp
+      focus: 50% 25%
   groups:
   - label: 세력
     items:
@@ -1277,6 +1286,9 @@
     - '[[오펠 사사라키]]'
     - '괴마왕 [[오도리카]]'
     - 기악종 푸르
+  - label: 구성원
+    items:
+    - '[[코비코 크림슨]]'
   - label: R207 옛 편제
     items:
     - 벨제굽
@@ -1637,6 +1649,9 @@
   - label: R209 초기 대표
     items:
     - '[[쿠링 쿠르르]]'
+  - label: 구성원
+    items:
+    - '[[제프리]] (스승 [[이미스]])'
   - label: 편제와 거점
     items:
     - '[[여명연대]]'
@@ -1681,6 +1696,9 @@
   - label: R209 초기 대표
     items:
     - '[[칼]]'
+  - label: 구성원
+    items:
+    - '[[오스틴]]'
   - label: 항해
     items:
     - '[[칼]]'
