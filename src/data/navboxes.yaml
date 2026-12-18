@@ -554,12 +554,19 @@
     - 사형수 [[디엘 카르마]] (코사키)
 - id: 칠흑여단
   title: 칠흑여단
-  image: /images/factions/emblems/gx.webp
+  image: /images/icons/chilheuk-web.png
   groups:
   - label: 단장
     items:
     - 공식 단장 [[쿠이바]]
     - 실질적 리더 사신 (아홉 신인 서열 2위)
+  - label: 제독
+    items:
+    - '[[세르반 로웰]] (아르고스의 닻)'
+  - label: 단원
+    items:
+    - 철갑병 [[안토니오]]
+    - 인형술사 [[구루]]
   - label: 전승
     items:
     - '[[이야사]] (후기 용사 전승)'
@@ -757,6 +764,7 @@
   - label: 세력
     items:
     - '[[뇌의 일족]]'
+    - '[[데인 에릭손]] ([[데블 다이스]] 첫 번째 소지자)'
   - label: R125 옛 1~5위
     items:
     - '[[뇌왕]]'
@@ -767,14 +775,14 @@
   - label: R125 옛 6~10위
     items:
     - 흑뇌 데인
-    - '[[아스란 (언더리치 기록)]]'
+    - '[[염왕 아스란#언더리치|아스란 (언더리치)]]'
     - 문지기 켈로스
     - 쿠노이치 란
     - 역병전도사 게로
   - label: 후대 헌터협회 ⚡
     items:
     - '[[장의사 하트]]'
-    - 염왕 아스란
+    - '[[염왕 아스란]]'
     - '[[뇌왕]]'
     - 게로
     - 밀리오레
@@ -1695,15 +1703,18 @@
   symbol: XINZeN
 
 - id: 그란디스 4영웅
-  title: 월드 오브 그란디스 · 4영웅
+  title: 월드 오브 그란디스 · 최초의 귀인
   sections:
-  - label: 네 영웅
+  - label: 최초의 귀인 · 4영웅
     cards:
-    - epithet: 영웅
-      name: 아스란
-      sub: 세부 인물 기록 확인 필요
+    - epithet: 염왕
+      name: '[[염왕 아스란|아스란]]'
+      image: /images/characters/asran-flame-king-portrait.webp
+      focus: 50% 22%
     - epithet: 적왕
       name: '[[주빈]]'
+      image: /images/characters/jubin-portrait.webp
+      focus: 50% 22%
     - epithet: 선악마
       name: '[[선악마 루블|루블]]'
       image: /images/characters/ruble-portrait.webp
@@ -1711,6 +1722,10 @@
       name: '[[아젤리아 아크세이버|아젤리아]]'
       image: /images/characters/azelia-axsaber-portrait.webp
   groups:
+  - label: 사라진 귀인
+    items:
+    - '[[엘레노아]]'
+    - '[[데인 에릭손]] (뇌의 일족 · [[데블 다이스]] 첫 번째 소지자)'
   - label: 관련 문서
     items:
     - '[[그란디스 4영웅]]'
@@ -1829,7 +1844,7 @@
     - '[[아이루스 공국]]'
     - 대공 [[루이 아이루스]]
     - 국왕 [[코퀴토스 아이루스]]
-    - '[[불레사르|블뢰사르 프로스트]]'
+    - '[[블뢰사르 프로스트]]'
     - '[[이사벨]]'
     - '[[벨스고르 아퀼라]]'
     - '[[루크 아퀼라]]'
