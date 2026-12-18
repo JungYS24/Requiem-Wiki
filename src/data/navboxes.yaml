@@ -616,32 +616,12 @@
       name: '[[라피스 아퀼라]]'
       sub: 뇌속성 · 헤루툼
       image: /images/characters/lapis-aquila-portrait.webp
-  - label: 사신봉옥 여정자들
-    cards:
-    - epithet: 사슬의 처단자
-      name: '[[로제트]]'
-      sub: 타임 호텔
-      image: /images/characters/rosettra-portrait.webp
-    - epithet: 월도인
-      name: '[[도란]]'
-      sub: 동방국 카가리령
-      image: /images/characters/doran-portrait.webp
-    - epithet: 우체부
-      name: '[[로테]]'
-      sub: 아르카이아
-    - epithet: 소유 마도사
-      name: '[[포엘리아|포엘라]]'
-      sub: 엘루나스의 하얀땅
-    - epithet: 월야객
-      name: '[[카구야]]'
-      sub: 달
-    - epithet: 스트롱홀드 조종사
-      name: '[[헤르메스]]'
-      sub: 도미니아 제국
-      image: /images/characters/hermes-portrait.webp
   groups:
   - label: 초기 귀인
     items:
+    - '[[뮤스티엘]] (사망)'
+    - '[[렐 프리드]] (사망)'
+    - '[[주빈|벤식버]] (금창의 용사 · 주빈의 전생)'
     - '[[파비안 베르세르크]] (피의 하수인)'
 - id: 피의 하수인
   title: 피의 하수인 · 혈계(血界)
