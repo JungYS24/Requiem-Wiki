@@ -340,3 +340,30 @@ details.ib-fold > summary::-webkit-details-marker { display: none; }
   .navbox-faction-map .navbox-card-name { font-size: .81rem; line-height: 1.35; }
   .navbox-faction-map .navbox-card-sub { font-size: .66rem; line-height: 1.4; }
 }
+
+
+/* 칠황·아홉신인의 서열 명부 — 레퀴엠의 금속 인장과 색상으로 독립 디자인. */
+.navbox-ranked .navbox-head { padding: .85rem .6rem .75rem; }
+.navbox-ranked .navbox-symbol { letter-spacing: .16em; font-size: 1.75rem; }
+.navbox-ranked .navbox-title { font-size: 1rem; }
+.rank-roster-scroll { overflow-x: auto; padding: .55rem; scrollbar-color: var(--nb-border) var(--nb-body); }
+.rank-roster-scroll:focus-visible { outline: 2px solid var(--color-gold); outline-offset: -2px; }
+.rank-roster { min-width: calc(var(--rank-cols) * 78px); display: grid; gap: .65rem; }
+.rank-roster-section { border: 1px solid color-mix(in srgb, var(--nb-border) 75%, transparent); border-radius: 5px; overflow: hidden; }
+.rank-roster-heading { margin: 0; padding: .5rem .4rem; text-align: center; font-size: .87rem; font-weight: 800; color: var(--nb-accent); background: var(--nb-head); letter-spacing: .07em; }
+.rank-roster-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--rank-cols), minmax(0, 1fr)); }
+.rank-member { display: grid; grid-template-rows: 3.05rem 4.2rem minmax(3.15rem, auto); min-width: 0; text-align: center; border-right: 1px solid color-mix(in srgb, var(--nb-border) 50%, transparent); }
+.rank-member:last-child { border-right: 0; }
+.rank-member-head { display: flex; flex-direction: column; gap: .15rem; justify-content: center; padding: .2rem .1rem; color: var(--nb-accent); font-size: .78rem; line-height: 1.2; }
+.rank-member-no { color: var(--color-mist); font-size: .7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rank-member-first .rank-member-no { color: #f4d58a; }
+.rank-seal-field { display: grid; place-items: center; background: linear-gradient(135deg, color-mix(in srgb, var(--nb-border) 27%, var(--nb-body)), var(--nb-body)); border-block: 1px solid color-mix(in srgb, var(--nb-border) 52%, transparent); }
+.rank-seal { display: grid; place-items: center; width: 3.15rem; height: 3.15rem; border: 1px solid var(--nb-border); outline: 1px solid color-mix(in srgb, var(--nb-border) 45%, transparent); outline-offset: -5px; border-radius: 19% 19% 35% 35%; color: var(--nb-accent); background: color-mix(in srgb, var(--nb-body) 88%, var(--nb-border)); font-family: "Noto Serif CJK KR", "Noto Serif KR", "Batang", serif; font-weight: 900; font-size: 1.13rem; line-height: 1; }
+.rank-member-first .rank-seal { color: #ffe0a0; border-color: #e0b66a; }
+.rank-member-name { display: flex; align-items: center; justify-content: center; min-width: 0; padding: .4rem .2rem; line-height: 1.35; font-size: .77rem; font-weight: 700; overflow-wrap: anywhere; color: var(--nb-accent); }
+.rank-member-name a.wikilink { color: inherit; }
+.rank-member-name a.wikilink:hover { color: #fff5d9; text-decoration: underline; }
+@media (max-width: 640px) {
+  .rank-roster-scroll { padding: .35rem; }
+  .rank-roster { min-width: calc(var(--rank-cols) * 82px); gap: .4rem; }
+}
