@@ -842,15 +842,18 @@
       name: '[[코비코 크림슨|코비코]]'
       image: /images/characters/kobiko-crimson-portrait.webp
       focus: 50% 50%
-    - epithet: 드루이드
-      name: '[[메리 (초기 적명 기록)|메리]]'
-      image: /images/characters/mary-portrait.webp
-      focus: 50% 25%
+    - epithet: 사냥꾼
+      name: '[[후루베 유라]]'
+      image: /images/characters/furube-yura-portrait.webp
+      focus: 50% 50%
   groups:
   - label: 세력
     items:
     - '[[아스트론]]'
     - '[[적명 시즌 1]]'
+  - label: 하위
+    items:
+    - 드루이드 [[메리 (초기 적명 기록)|메리]]
   - label: 관련 여정
     items:
     - '[[헤이븐 마크]]'
