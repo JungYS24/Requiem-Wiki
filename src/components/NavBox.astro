@@ -106,7 +106,7 @@ const style = t
       {entry.data.sections.map((sec) => (
         <div class="navbox-section">
           <div class="navbox-section-head"><span class="navbox-title">{sec.label}</span></div>
-          <div class="navbox-cards" style={`--nb-cols:${sec.cards.length <= 4 ? sec.cards.length : sec.cards.length % 3 === 0 ? 3 : 4}`}>
+          <div class="navbox-cards" style={`--nb-cols:${sec.cards.length <= 4 ? sec.cards.length : sec.cards.length % 4 === 0 ? 4 : sec.cards.length % 3 === 0 ? 3 : 4}`}>
             {sec.cards.map((c) => (
               <div class="navbox-card">
                 {portraitLink(c.name) ? (
