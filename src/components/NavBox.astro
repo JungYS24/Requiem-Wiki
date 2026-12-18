@@ -28,7 +28,7 @@ const style = t
   : undefined;
 ---
 {entry ? (
-  <details class:list={["navbox", { "navbox-themed": t, "navbox-arcana": id === "21 아르카나", "navbox-faction-map": id === "적명 아홉 세력" }]} style={style}>
+  <details class:list={["navbox", { "navbox-themed": t, "navbox-arcana": id === "21 아르카나", "navbox-faction-map": id === "적명 아홉 세력", "navbox-ranked": entry.data.rankings.length > 0 }]} style={style} open={entry.data.rankings.length > 0 && current === id}>
     <summary>
       <div class="navbox-head">
         {entry.data.symbol ? <div class="navbox-symbol">{entry.data.symbol}</div> : entry.data.image && <img src={href(entry.data.image)} alt="" class:list={["navbox-emblem mx-auto mb-1 h-12 w-auto", { "navbox-faction-emblem": entry.data.image.startsWith("/images/factions/emblems/") }]} />}
@@ -77,6 +77,29 @@ const style = t
                 </a>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+      {entry.data.rankings.length > 0 && (
+        <div class="rank-roster-scroll" tabindex="0" aria-label={entry.data.title + ' 서열 명부'}>
+          <div class="rank-roster" style={`--rank-cols:${Math.max(...entry.data.rankings.map((r) => r.members.length))}`}>
+            {entry.data.rankings.map((r) => (
+              <section class="rank-roster-section" aria-label={r.label}>
+                <h3 class="rank-roster-heading">{r.label}</h3>
+                <ol class="rank-roster-grid">
+                  {r.members.map((m) => (
+                    <li class:list={["rank-member", { "rank-member-first": m.rank === 1 }]} value={m.rank}>
+                      <div class="rank-member-head">
+                        <span class="rank-member-no">{m.rank}위</span>
+                        <strong>{m.role}</strong>
+                      </div>
+                      <div class="rank-seal-field"><span class="rank-seal" aria-hidden="true">{m.seal}</span></div>
+                      <div class="rank-member-name" set:html={link(m.name)} />
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ))}
           </div>
         </div>
       )}

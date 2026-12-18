@@ -50,6 +50,16 @@ const navboxes = defineCollection({
     // 분류를 지정하면 그 분류 문서가 자동으로 목록에 들어간다
     category: z.string().optional(),
     groups: z.array(z.object({ label: z.string(), items: z.array(z.string()) })).default([]),
+    // 서열형 명부: 정해진 순서대로 칭호·문자 문장·인물명을 한 줄로 표시.
+    rankings: z.array(z.object({
+      label: z.string(),
+      members: z.array(z.object({
+        rank: z.number().int().positive(),
+        role: z.string(),
+        seal: z.string(),
+        name: z.string(),
+      })).min(1),
+    })).default([]),
     // 21 아르카나: 00, 01~20, 21의 카드 슬롯 (역사적 명부와 별개)
     arcanaSlots: z.array(z.object({
       number: z.string(), role: z.string(), name: z.string(),

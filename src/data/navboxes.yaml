@@ -222,19 +222,53 @@
     note: 자애의 여신
     image: /images/characters/goddess-elunas-tria-portrait.webp
 - id: 아홉 신인
-  title: 적명 · 아홉 신인
-  groups:
-  - label: 신인
-    items:
-    - 환신 [[쿠링 쿠르르]]
-    - 사신 [[장의사 하트]]
-    - 마신 [[쿤 갤럭투스]]
-    - 화신 [[번트헤드]]
-    - 투신 [[솔리안 솔저]]
-    - 검신 [[카가리 쇼군]]
-    - 악신 [[캐피탈 존]]
-    - 목신 [[비건]]
-    - 기신 [[자르굴 토실토트|토실토트]]
+  title: 아홉신인
+  symbol: 九神人
+  theme:
+    border: '#818eb7'
+    head: 'linear-gradient(150deg, #263350, #121a2c)'
+    body: '#101624'
+    title: 'linear-gradient(180deg, #f5f0df, #c4cbe0)'
+    accent: '#d9e7f6'
+  rankings:
+  - label: 오리지널 순위
+    members:
+    - rank: 1
+      role: 환신
+      seal: 幻神
+      name: '[[쿠링 쿠르르]]'
+    - rank: 2
+      role: 사신
+      seal: 死神
+      name: '[[장의사 하트]]'
+    - rank: 3
+      role: 마신
+      seal: 魔神
+      name: '[[쿤 갤럭투스]]'
+    - rank: 4
+      role: 화신
+      seal: 火神
+      name: '[[번트헤드]]'
+    - rank: 5
+      role: 목신
+      seal: 木神
+      name: '[[비건]]'
+    - rank: 6
+      role: 악신
+      seal: 惡神
+      name: '[[캐피탈 존]]'
+    - rank: 7
+      role: 검신
+      seal: 劍神
+      name: '[[카가리 쇼군|카가리]]'
+    - rank: 8
+      role: 투신
+      seal: 鬪神
+      name: '[[솔리안 솔저]]'
+    - rank: 9
+      role: 기신
+      seal: 技神
+      name: '[[던전주 토실토트]]'
 - id: 엘루나스
   title: 엘루나스
   groups:
@@ -324,63 +358,67 @@
     body: '#140709'
     title: 'linear-gradient(180deg, #fff8e1 0%, #f0c75e 55%, #b0802a 100%)'
     accent: '#e8c9a0'
-  sections:
+  rankings:
   - label: 그란디스 초기
-    cards:
-    - epithet: 정복왕
+    members:
+    - rank: 1
+      role: 정복왕
+      seal: 征
       name: '[[바르한 폰 알렉서스]]'
-      image: /images/characters/alexus-portrait.webp
-      sub: 서열 1위
-    - epithet: 뇌왕
+    - rank: 2
+      role: 뇌왕
+      seal: 雷
       name: '[[뇌왕]]'
-      image: /images/characters/noewang-portrait.webp
-      sub: 서열 2위
-    - epithet: 운왕
+    - rank: 3
+      role: 운왕
+      seal: 雲
       name: '[[운왕 오조로치|오조로치]]'
-      sub: 서열 3위
-    - epithet: 빙결 여제
+    - rank: 4
+      role: 빙결 여제
+      seal: 氷
       name: 히노우
-      sub: 서열 4위
-    - epithet: 개척왕
+    - rank: 5
+      role: 개척왕
+      seal: 拓
       name: '[[자르굴 토실토트|자르굴]]'
-      sub: 서열 5위
-      image: /images/characters/zargul-tosiltot.jpg
-      focus: 50% 22%
-    - epithet: 천왕
+    - rank: 6
+      role: 천왕
+      seal: 天
       name: 파파우
-      sub: 서열 6위
-    - epithet: 갱도왕
+    - rank: 7
+      role: 갱도왕
+      seal: 坑
       name: 디컴벨
-      sub: 서열 7위
   - label: 그란디스 후기
-    cards:
-    - epithet: 정복왕
+    members:
+    - rank: 1
+      role: 정복왕
+      seal: 征
       name: '[[바르한 폰 알렉서스]]'
-      image: /images/characters/alexus-portrait.webp
-      sub: 서열 1위
-    - epithet: 뇌왕
+    - rank: 2
+      role: 뇌왕
+      seal: 雷
       name: '[[뇌왕]]'
-      image: /images/characters/noewang-portrait.webp
-      sub: 서열 2위
-    - epithet: 염왕
+    - rank: 3
+      role: 염왕
+      seal: 炎
       name: '[[염왕 아스란|아스란]]'
-      sub: 서열 3위
-    - epithet: 천왕
+    - rank: 4
+      role: 천왕
+      seal: 天
       name: '[[페인트 치히로|치히로]]'
-      sub: 서열 4위
-      image: /images/characters/paint-chihiro.jpg
-      focus: 50% 18%
-    - epithet: 운왕
+    - rank: 5
+      role: 운왕
+      seal: 雲
       name: '[[운왕 오조로치|오조로치]]'
-      sub: 서열 5위
-    - epithet: 개척왕
+    - rank: 6
+      role: 개척왕
+      seal: 拓
       name: '[[자르굴 토실토트|자르굴]]'
-      sub: 서열 6위
-      image: /images/characters/zargul-tosiltot.jpg
-      focus: 50% 22%
-    - epithet: 빙결 여제
+    - rank: 7
+      role: 빙결 여제
+      seal: 氷
       name: 히노우
-      sub: 서열 7위
   groups:
   - label: 관련
     items:
@@ -1346,6 +1384,10 @@
   - label: R209 초기 대표
     items:
     - 돈
+  - label: 관리직
+    items:
+    - '[[던전주 토실토트]]'
+    - '[[크레이지 크랙]]'
   - label: 거점·의뢰
     items:
     - '[[헤이븐 마크]]'
