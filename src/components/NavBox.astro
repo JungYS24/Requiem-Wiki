@@ -11,7 +11,7 @@ const { titleMap } = await wikiIndex();
 const auto = entry?.data.category ? ((await categoryIndex()).get(entry.data.category) ?? []) : [];
 const link = (s: string) => wikiTextToHtml(s, titleMap, base);
 const portraitLink = (name: string) => {
-  if (id !== 'GM') return undefined;
+  if (id !== 'GM' && id !== '적명 아홉 세력') return undefined;
   const parsed = parseWikiLinks(name)[0];
   const target = parsed && titleMap.get(normalizeTitle(parsed.target));
   return target ? docUrl(target, linkAnchor(titleMap, parsed) ?? undefined) : undefined;
@@ -28,10 +28,10 @@ const style = t
   : undefined;
 ---
 {entry ? (
-  <details class:list={["navbox", { "navbox-themed": t, "navbox-arcana": id === "21 아르카나" }]} style={style}>
+  <details class:list={["navbox", { "navbox-themed": t, "navbox-arcana": id === "21 아르카나", "navbox-faction-map": id === "적명 아홉 세력" }]} style={style}>
     <summary>
       <div class="navbox-head">
-        {entry.data.symbol ? <div class="navbox-symbol">{entry.data.symbol}</div> : entry.data.image && <img src={href(entry.data.image)} alt="" class="navbox-emblem mx-auto mb-1 h-12 w-auto" />}
+        {entry.data.symbol ? <div class="navbox-symbol">{entry.data.symbol}</div> : entry.data.image && <img src={href(entry.data.image)} alt="" class:list={["navbox-emblem mx-auto mb-1 h-12 w-auto", { "navbox-faction-emblem": entry.data.image.startsWith("/images/factions/emblems/") }]} />}
         <div class="navbox-title">{entry.data.title}</div>
       </div>
       <div class="navbox-toggle">[ 펼치기 · 접기 ]</div>

@@ -62,23 +62,38 @@
     - '[[GM|게임 마스터 일람]]'
 - id: 적명 아홉 세력
   title: 적명 · 아홉 세력 (여신력 705~1070년 초기 지도)
+  sections:
+  - label: 적명 아홉 세력의 문장
+    cards:
+    - name: '[[카가리의 심복]]'
+      image: /images/factions/emblems/kagari.webp
+      sub: '북서 · 선호대'
+    - name: '[[파르티잔]]'
+      image: /images/factions/emblems/partisan.webp
+      sub: '북 · 여명연대'
+    - name: '[[우버클래스]]'
+      image: /images/factions/emblems/uberclass.webp
+      sub: '북동'
+    - name: '[[데블즈 크라이]]'
+      image: /images/factions/emblems/devils-cry.webp
+      sub: '서 · 마국 크라임'
+    - name: '[[가디언즈]]'
+      image: /images/factions/emblems/guardians.webp
+      sub: '중앙 · 라쿨러스 제국'
+    - name: '[[존스 워리어즈]]'
+      image: /images/factions/emblems/jones-warriors.webp
+      sub: '동'
+    - name: '[[언터처블 GX]]'
+      image: /images/factions/emblems/gx.webp
+      sub: '남서 · 칠흑여단'
+    - name: '[[바이오 헌터]]'
+      image: /images/factions/emblems/bio-hunter.webp
+      sub: '남'
+    - name: '[[네이처 유니온]]'
+      image: /images/factions/emblems/nature-union.webp
+      sub: '남동'
   groups:
-  - label: 북
-    items:
-    - '[[카가리의 심복]] (북서)'
-    - '[[파르티잔]] (북)'
-    - '[[우버클래스]] (북동)'
-  - label: 중앙
-    items:
-    - '[[데블즈 크라이]] (서)'
-    - '[[가디언즈]] (중앙)'
-    - '[[존스 워리어즈]] (동)'
-  - label: 남
-    items:
-    - '[[언터처블 GX]] (남서)'
-    - '[[바이오 헌터]] (남)'
-    - '[[네이처 유니온]] (남동)'
-  - label: 초기 명칭 및 관련
+  - label: 관련 세력
     items:
     - '[[여명연대]]'
     - '[[명계 통치부]]'
@@ -466,7 +481,7 @@
     - 사형수 [[디엘 카르마]] (코사키)
 - id: 칠흑여단
   title: 칠흑여단
-  image: /images/icons/chilheuk-spider.png
+  image: /images/factions/emblems/gx.webp
   groups:
   - label: 단장
     items:
@@ -959,6 +974,7 @@
       image: /images/characters/shua.jpg
 - id: 여명연대
   title: 여명연대 · 북방의 첫 빛
+  image: /images/factions/emblems/partisan.webp
   theme: *id004
   groups:
   - label: 세력
@@ -982,7 +998,6 @@
   - label: 융합
     items:
     - '[[바실리카]]'
-  symbol: 暁
 - id: 명계 통치부
   title: 명계 통치부 · 일곱 권좌
   theme: *id005
@@ -1012,6 +1027,7 @@
   symbol: 冥界
 - id: 데블즈 크라이
   title: 데블즈 크라이 · 여섯 군단
+  image: /images/factions/emblems/devils-cry.webp
   theme: *id005
   groups:
   - label: 세력
@@ -1040,7 +1056,6 @@
     - '[[오돈]]'
     - 푸르
     - 6번대 미기록
-  symbol: 魔
 - id: 온 더 RX
   title: 온 더 RX · 독립 수리학 연구소
   theme: &id009
@@ -1161,6 +1176,7 @@
   symbol: ✦
 - id: 바이오 헌터
   title: 바이오 헌터 · 헌터 협회
+  image: /images/factions/emblems/bio-hunter.webp
   theme: &id008
     border: '#73955a'
     head: 'linear-gradient(180deg, #304e2c, #122114)'
@@ -1184,7 +1200,6 @@
     - '[[미식가 협회]]'
     - '[[네이처 유니온]]'
     - '[[신젠 코퍼레이션]]'
-  symbol: BH
 - id: 크라임즈
   title: 크라임즈 · 마국과 권좌의 연합
   theme: *id005
@@ -1207,6 +1222,7 @@
   symbol: CRIMES
 - id: 가디언즈
   title: 가디언즈 · 제국의 방패
+  image: /images/factions/emblems/guardians.webp
   theme: *id001
   groups:
   - label: 세력
@@ -1223,9 +1239,9 @@
     items:
     - '[[리유니온]]'
     - '[[솔리안 솔저]] (연합군 관련)'
-  symbol: GE
 - id: 언터처블 GX
   title: 언터처블 GX · 길로틴 엑스 · 단두대
+  image: /images/factions/emblems/gx.webp
   theme: *id005
   groups:
   - label: 세력
@@ -1244,9 +1260,9 @@
   - label: 후대
     items:
     - '[[크라임즈]]'
-  symbol: GX
 - id: 존스 워리어즈
   title: 존스 워리어즈 · 용병 주식회사
+  image: /images/factions/emblems/jones-warriors.webp
   theme: *id007
   groups:
   - label: 세력
@@ -1274,9 +1290,9 @@
     items:
     - '[[아르칸달]]'
     - '[[리유니온]]'
-  symbol: JW
 - id: 카가리의 심복
   title: 카가리의 심복 · 선호대 · 검의 길
+  image: /images/factions/emblems/kagari.webp
   theme:
     border: '#796a93'
     head: 'linear-gradient(180deg, #30213b, #100c17)'
@@ -1306,9 +1322,9 @@
     items:
     - '[[선호대]]'
     - '[[바실리카]]'
-  symbol: 刀
 - id: 네이처 유니온
   title: 네이처 유니온 · 세계수와 생태의 연합
+  image: /images/factions/emblems/nature-union.webp
   theme: *id008
   groups:
   - label: 세력
@@ -1327,9 +1343,9 @@
     - '[[바이오 헌터]]'
     - '[[용족관리본부]]'
     - '[[미식가 협회]]'
-  symbol: NU
 - id: 파르티잔
   title: 파르티잔 · 북방 성기사의 결집
+  image: /images/factions/emblems/partisan.webp
   theme: *id004
   groups:
   - label: 세력
@@ -1353,7 +1369,6 @@
   - label: 후대
     items:
     - '[[바실리카]]'
-  symbol: DR
 - id: 리유니온
   title: 리유니온 · 융합의 연합국
   theme: *id009
@@ -1374,6 +1389,7 @@
   symbol: RE
 - id: 우버클래스
   title: 우버클래스 · 해협과 과학도시
+  image: /images/factions/emblems/uberclass.webp
   theme: *id006
   groups:
   - label: 세력
@@ -1396,7 +1412,6 @@
     items:
     - '[[신젠 코퍼레이션]]'
     - '[[바실리카]]'
-  symbol: OC
 - id: 신젠 코퍼레이션
   title: 신젠 코퍼레이션 · 기업국 · 기술과 자원
   theme: *id006

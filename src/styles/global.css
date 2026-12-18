@@ -324,3 +324,19 @@ details.ib-fold > summary::-webkit-details-marker { display: none; }
 .navbox-illustration { margin: 0; padding: .8rem .65rem; border-bottom: 1px solid var(--nb-border, var(--color-slate-line)); background: var(--nb-body, var(--color-slate-card)); text-align: center; }
 .navbox-illustration img { display: block; width: auto; max-width: 100%; max-height: 500px; height: auto; object-fit: contain; margin-inline: auto; border-radius: 3px; }
 .navbox-illustration figcaption { margin: .55rem auto 0; color: var(--nb-accent, var(--color-parchment)); font-size: .82rem; line-height: 1.5; overflow-wrap: anywhere; }
+
+/* 적명 아홉 세력: 방위에 맞춘 3×3 문장 지도. 원형·정사각형 문양을 자르지 않는다. */
+.navbox-faction-emblem { width: 4.25rem; height: 4.25rem; object-fit: contain; border: 1px solid #ceab7b55; border-radius: .3rem; }
+.navbox-faction-map .navbox-cards { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; padding: .55rem; }
+.navbox-faction-map .navbox-card { min-width: 0; border: 1px solid var(--color-slate-line); border-radius: .35rem; overflow: hidden; background: var(--color-slate-card); }
+.navbox-faction-map .navbox-card-img { width: 100%; aspect-ratio: 1 / 1; background: var(--color-obsidian); }
+.navbox-faction-map .navbox-card-img img { display: block; object-fit: contain; object-position: center !important; }
+.navbox-faction-map .navbox-card-img:hover img { filter: brightness(1.12); }
+.navbox-faction-map .navbox-card-name { overflow-wrap: anywhere; }
+.navbox-faction-map .navbox-card-sub { overflow-wrap: anywhere; }
+@media(max-width: 640px) {
+  .navbox-faction-map .navbox-cards { gap: .3rem; padding: .35rem; }
+  .navbox-faction-map .navbox-card-text { padding: .35rem .15rem .5rem; }
+  .navbox-faction-map .navbox-card-name { font-size: .81rem; line-height: 1.35; }
+  .navbox-faction-map .navbox-card-sub { font-size: .66rem; line-height: 1.4; }
+}
