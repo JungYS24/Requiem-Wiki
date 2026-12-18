@@ -303,6 +303,7 @@
     cards:
     - epithet: 정복왕
       name: '[[바르한 폰 알렉서스]]'
+      image: /images/characters/alexus-portrait.webp
       sub: 서열 1위
     - epithet: 뇌왕
       name: '[[뇌왕]]'
@@ -328,6 +329,7 @@
     cards:
     - epithet: 정복왕
       name: '[[바르한 폰 알렉서스]]'
+      image: /images/characters/alexus-portrait.webp
       sub: 서열 1위
     - epithet: 뇌왕
       name: '[[뇌왕]]'
@@ -391,6 +393,7 @@
     cards:
     - epithet: 정복왕
       name: '[[바르한 폰 알렉서스]]'
+      image: /images/characters/alexus-portrait.webp
       sub: 1위
     - epithet: 제천대성
       name: '[[페인트 치히로]]'
@@ -1333,9 +1336,9 @@
   - label: 세력
     items:
     - '[[네이처 유니온]]'
-  - label: R209 초기 대표
+  - label: 이사장
     items:
-    - '[[비건]]'
+    - 목신 [[비건]]
   - label: 환경·신앙
     items:
     - '[[비건]]'
