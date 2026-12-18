@@ -287,6 +287,9 @@
       name: '[[신율]]'
       image: /images/characters/sinyul-portrait.webp
   groups:
+  - label: 설계자
+    items:
+    - '[[오펠 사사라키]]'
   - label: 시나리오
     items:
     - '[[사신봉옥의 여정]]'
@@ -1105,6 +1108,18 @@
   title: 여명연대 · 북방의 첫 빛
   image: /images/factions/emblems/partisan.webp
   theme: *id004
+  sections:
+  - label: 연대 지휘부와 관련 인물
+    cards:
+    - epithet: 연대장
+      name: '[[밀리오네]]'
+      image: /images/characters/millione-portrait.webp
+    - epithet: 변경백
+      name: '[[이미스]]'
+      image: /images/characters/imis-portrait.webp
+    - epithet: 환신천하
+      name: '[[쿠링 쿠르르]]'
+      image: /images/characters/kuring-kururu-portrait.webp
   groups:
   - label: 세력
     items:
@@ -1115,8 +1130,10 @@
     items:
     - 여명총장 (당시 행방불명)
     - 2번 여단장 [[쿠링 쿠르르]]
-    - 3번 여단장 밀리오네
-    - 대리 [[이미스]]
+    - 여명연대장 [[밀리오네]]
+    - 3번 여단장 [[밀리오네]] (과거 기록)
+    - 변경백 [[이미스]]
+    - 대리 [[이미스]] (과거 기록)
   - label: 창설·협력
     items:
     - 북왕
@@ -1238,7 +1255,7 @@
     - 3 제프 그란챠
     - 4 잔인무도
     - 5 [[이미스]]
-    - 6 크샬라디오스
+    - 6 [[크샬라디오스]]
   - label: R179 7~12
     items:
     - 7 [[이카투스]]
@@ -1402,6 +1419,21 @@
   title: 존스 워리어즈 · 용병 주식회사
   image: /images/factions/emblems/jones-warriors.webp
   theme: *id007
+  sections:
+  - label: 소속 인물
+    cards:
+    - epithet: 풍운아
+      name: '[[크샬라디오스]]'
+      image: /images/characters/kshaladios-portrait.webp
+      sub: 풍룡
+    - epithet: 탄주령
+      name: '[[디오 카르만]]'
+      image: /images/characters/dio-karman-portrait.webp
+      sub: 괴짜 요술가
+    - epithet: 경매사
+      name: '[[야드]]'
+      image: /images/characters/yard-portrait.webp
+      sub: 중역
   groups:
   - label: 세력
     items:
@@ -1418,10 +1450,10 @@
     - '[[캐피탈 레일라]] (대표의 딸)'
   - label: 원전 전력
     items:
-    - 크샬라디오스
-    - 디오 카르만
+    - '[[크샬라디오스]]'
+    - '[[디오 카르만]]'
     - 제오류가
-    - 야드
+    - '[[야드]]'
     - 셈파
   - label: 말단 용병
     items:
