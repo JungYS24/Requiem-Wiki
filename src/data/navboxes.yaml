@@ -219,6 +219,7 @@
     role: 세계수
     name: 여신
     note: 자애의 여신
+    image: /images/characters/goddess-elunas-tria-portrait.webp
 - id: 아홉 신인
   title: 적명 · 아홉 신인
   groups:
@@ -524,6 +525,7 @@
     - epithet: 번뇌룡제
       name: '[[라피스 아퀼라]]'
       sub: 뇌속성 · 헤루툼
+      image: /images/characters/lapis-aquila-portrait.webp
   - label: 사신봉옥 여정자들
     cards:
     - epithet: 사슬의 처단자
@@ -779,6 +781,43 @@
     body: '#241c0b'
     title: '#fff4ce'
     accent: '#f5df9d'
+  sections:
+  - label: 신장
+    cards:
+    - epithet: 상왕
+      name: '[[파르바티 살사]]'
+      sub: 제1번대 · 데바
+      image: /images/characters/parvati-salsa-portrait.webp
+    - epithet: 뱀신
+      name: '[[비연 살무사]]'
+      sub: 제2번대 · 나가
+      image: /images/characters/biyeon-salmusa-portrait.webp
+    - epithet: 흑왕
+      name: '[[파이몬]]'
+      sub: 제3번대 · 야차
+      image: /images/characters/paimon-portrait.webp
+    - epithet: 뇌신
+      name: '[[쿠지야 아쿠사베]]'
+      sub: 제4번대 · 간다르
+      image: /images/characters/kujiya-akusabe-portrait.webp
+    - epithet: 명왕
+      name: '[[스가 요시히로]]'
+      sub: 제5번대 · 아수라
+      image: /images/characters/suga-yoshihiro-portrait.webp
+    - epithet: 식신
+      name: '[[호인 레이바라]]'
+      sub: 제8번대 · 마허라
+      image: /images/characters/hoin-reybara-portrait.webp
+  - label: 보좌 · 석차
+    cards:
+    - epithet: 천투천갑
+      name: '[[아이테르 풀쉬메트]]'
+      sub: 제1번대 · 보좌
+      image: /images/characters/aither-fullshmet-portrait.webp
+    - epithet: 사희
+      name: '[[비연 비바리]]'
+      sub: 제2번대 · 3석
+      image: /images/characters/biyeon-vibari-portrait.webp
   groups:
   - label: 세계와 편제
     items:
@@ -786,23 +825,23 @@
     - '[[팔부신군]]'
   - label: 天 · 데바 중앙
     items:
-    - 상왕 파르바티 살사
-    - 천투천갑 아이테르 풀쉬멧
+    - '상왕 [[파르바티 살사]]'
+    - '천투천갑 [[아이테르 풀쉬메트]]'
     - '[[라파엘라]] (1군 요정 · 임무)'
   - label: 龍 · 나가 바다
     items:
     - 뱀신 [[비연 살무사]]
     - 비연 무자치
-    - 3석 비연 비바리
+    - '3석 사희 [[비연 비바리]]'
     - 4석 너불메기
     - 9석 카르카르쥬
   - label: 夜叉 · 야차 북부
     items:
-    - 흑왕 파이몬
+    - '흑왕 [[파이몬]]'
     - 보좌 알페
   - label: 乾闥婆 · 간다르 남부
     items:
-    - 뇌신 쿠지야 아쿠사베
+    - '뇌신 [[쿠지야 아쿠사베]]'
     - 호권왕 너겟 프리오
   - label: 阿修羅 · 아수라 나락
     items:
@@ -822,7 +861,7 @@
     - 3석 이노스 커터
   - label: 摩睺羅迦 · 마허라 동부
     items:
-    - 식신 호인 레이바라
+    - '식신 [[호인 레이바라]]'
     - 보좌 샹그리아 사사라키
     - 3석 데모닉 카이저
   - label: 관련 여정
