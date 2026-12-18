@@ -62,6 +62,8 @@ const images = d.images.length ? d.images : d.image ? [{ src: d.image, caption: 
       ))}
     </div>
 
+    {d.leadImage && <Gallery items={[d.leadImage]} height="40rem" />}
+
     {d.navboxes.length > 0 && (
       <div class="mb-4 space-y-2.5" data-pagefind-ignore>
         {d.navboxes.map((id) => <NavBox id={id} current={d.title} />)}

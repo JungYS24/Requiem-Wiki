@@ -22,6 +22,8 @@ const wiki = defineCollection({
     infoboxSubtitles: z.array(z.string()).default([]),
     image: z.string().optional(),
     imageCaption: z.string().optional(),
+    // 세력표 바깥 문서 상단의 독립 삽화
+    leadImage: imageItem.optional(),
     // 여러 장이면 인포박스에서 탭으로 전환 (예: 원작 / 설정화)
     images: z.array(imageItem).default([]),
     // 인포박스 맨 아래 접기 행 (예: [ 공식 능력치 ])
