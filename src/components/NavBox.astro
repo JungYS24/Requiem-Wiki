@@ -114,7 +114,7 @@ const style = t
           <div class="navbox-cards" style={`--nb-cols:${sec.cards.length <= 4 ? sec.cards.length : sec.cards.length % 4 === 0 ? 4 : sec.cards.length % 3 === 0 ? 3 : 4}`}>
             {sec.cards.map((c) => (
               <div class="navbox-card">
-                {portraitLink(c.name) ? (
+                {entry.data.cardImages && (portraitLink(c.name) ? (
                   <a class="navbox-card-img block" href={portraitLink(c.name)} aria-label={portraitLabel(c.name) + ' 문서로 이동'}>
                     <img src={href(c.image ?? '/images/portrait-placeholder.svg')} alt="" loading="lazy" style={`object-position:${c.focus ?? '50% 20%'}`} />
                   </a>
@@ -122,11 +122,18 @@ const style = t
                   <div class="navbox-card-img">
                     <img src={href(c.image ?? '/images/portrait-placeholder.svg')} alt="" loading="lazy" style={`object-position:${c.focus ?? '50% 20%'}`} />
                   </div>
-                )}
+                ))}
                 <div class="navbox-card-text">
                   {c.epithet && <div class="navbox-card-epithet">'{c.epithet}'</div>}
                   <div class="navbox-card-name" set:html={link(c.name)} />
                   {c.sub && <div class="navbox-card-sub" set:html={link(c.sub)} />}
+                  {c.under.map((u) => (
+                    <div class="navbox-card-under">
+                      {u.epithet && <div class="navbox-card-epithet">'{u.epithet}'</div>}
+                      <div class="navbox-card-name" set:html={link(u.name)} />
+                      {u.sub && <div class="navbox-card-sub" set:html={link(u.sub)} />}
+                    </div>
+                  ))}
                 </div>
               </div>
             ))}

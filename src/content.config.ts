@@ -78,6 +78,7 @@ const navboxes = defineCollection({
       accent: z.string().optional(), // 이명·부가 글자색
     }).optional(),
     // 인물 카드 단 (나무위키 세력 틀처럼 일러스트를 잘라 보여 줌)
+    cardImages: z.boolean().default(true), // false 면 인물 카드에 일러스트 없이 글자만
     sections: z.array(z.object({
       label: z.string(),
       cards: z.array(z.object({
@@ -86,6 +87,11 @@ const navboxes = defineCollection({
         sub: z.string().optional(),     // 아래 줄 (서열·소속 등)
         image: z.string().optional(),   // 없으면 빈 초상
         focus: z.string().optional(),   // 자르는 위치 (object-position), 기본 '50% 20%'
+        under: z.array(z.object({       // 같은 카드 아래에 붙는 하위 줄 (예: 본좌 밑의 보좌)
+          name: z.string(),
+          epithet: z.string().optional(),
+          sub: z.string().optional(),
+        })).default([]),
       })),
     })).default([]),
   }),

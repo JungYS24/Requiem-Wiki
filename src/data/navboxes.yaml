@@ -2063,16 +2063,16 @@
     body: '#151d19'
     title: 'linear-gradient(180deg, #fff6d9 0%, #d8c291 100%)'
     accent: '#c2d2b8'
+  cardImages: false
   sections:
   - label: 본좌
     cards:
     - epithet: 본좌
       name: 퐌
-  - label: 보좌
-    cards:
-    - epithet: 보좌
-      name: 은갈까마귀
-      sub: 제9 직속신관 · 본좌 퐌 전속 보좌
+      under:
+      - epithet: 보좌
+        name: 은갈까마귀
+        sub: 제9 직속신관 · 본좌 퐌 전속 보좌
   - label: 8자좌 (八子座)
     cards:
     - epithet: 동좌 (動座)
@@ -2080,12 +2080,10 @@
       sub: '[[레전드리]] · 직속신관 감류 고사기'
     - epithet: 수좌 (獸座)
       name: 너구리
-      sub: '[[레전드리]] · 직속신관 겐륜사이'
+      sub: 사료적 존재 이전 모든 차원 · 직속신관 겐륜사이
     - epithet: 인좌 (仁座)
       name: '[[인좌 아리키|아리키]]'
       sub: Q의세계 · 직속신관 웃는얼굴
-      image: /images/characters/ariki-portrait.webp
-      focus: 50% 30%
     - epithet: 면좌 (面座)
       name: 8페이스
       sub: 직속신관 미확인
