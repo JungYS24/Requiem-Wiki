@@ -1301,6 +1301,17 @@
     body: '#111b27'
     title: '#ebf5ff'
     accent: '#c4dae8'
+  sections:
+  - label: 연구진
+    cards:
+    - epithet: 설립자 · 파괴장치
+      name: '[[로던 파괴장치|로던]]'
+      image: /images/characters/rodon-portrait.webp
+      focus: 51% 39%
+    - epithet: 기술 전승
+      name: '[[미커스 교수]]'
+      image: /images/characters/mikus-portrait.webp
+      focus: 60% 24%
   groups:
   - label: 연구시설
     items:
@@ -1308,8 +1319,8 @@
     - '[[우버클래스]]'
   - label: 연구진
     items:
-    - 로던 (설립자)
-    - 미커스 교수
+    - '[[로던 파괴장치|로던]] (설립자)'
+    - '[[미커스 교수]]'
     - 조교 언더루져
   - label: R140 명부
     items:
@@ -1364,7 +1375,7 @@
     - 17 자이콥스터
   - label: 인력·연구
     items:
-    - 이터널 (전 부사)
+    - '[[토왕 이터널|이터널]] (전 부사)'
     - '[[온 더 RX]]'
     - '[[네이처 유니온]]'
   symbol: 龍
@@ -1595,6 +1606,19 @@
       sub: 아홉신인 7위
       image: /images/characters/kagari-portrait.webp
       focus: 50% 25%
+  - label: 대주역
+    cards:
+    - epithet: 월백풍청
+      name: '[[키카게]]'
+      image: /images/characters/kikage-portrait.webp
+    - epithet: 달의 도인
+      name: '[[도란]]'
+      image: /images/characters/doran-portrait.webp
+    - epithet: 토왕
+      name: '[[토왕 이터널|이터널]]'
+      sub: 토검성
+      image: /images/characters/eternal-portrait.webp
+      focus: 56% 23%
   - label: 선호대 관련 인물
     cards:
     - epithet: 북왕
@@ -1612,7 +1636,10 @@
   - label: 검신
     items:
     - '[[카가리 쇼군]]'
+  - label: 대주역
+    items:
     - '[[도란]]'
+    - '[[토왕 이터널]]'
   - label: 대주역 옛 명부
     items:
     - 월백풍청 [[키카게]]
@@ -1620,7 +1647,7 @@
     - 겐륜사이
     - 효
     - 소총
-    - 토왕
+    - '[[토왕 이터널|토왕]]'
   - label: 거점·협력
     items:
     - '[[선호대]]'
@@ -1703,6 +1730,24 @@
   title: 우버클래스 · 해협과 과학도시
   image: /images/factions/emblems/uberclass.webp
   theme: *id006
+  sections:
+  - label: 항해와 과학
+    cards:
+    - epithet: 1등항해선장
+      name: '[[칼]]'
+      sub: 해협의 아버지
+      image: /images/characters/karl-portrait.webp
+      focus: 53% 24%
+    - epithet: 교수
+      name: '[[미커스 교수]]'
+      sub: 과학기술 전승
+      image: /images/characters/mikus-portrait.webp
+      focus: 60% 24%
+    - epithet: 파괴장치
+      name: '[[로던 파괴장치|로던]]'
+      sub: 온 더 RX 설립자
+      image: /images/characters/rodon-portrait.webp
+      focus: 51% 39%
   groups:
   - label: 세력
     items:
@@ -1721,8 +1766,8 @@
     items:
     - '[[온 더 RX]]'
     - '[[번트헤드]]'
-    - 미커스 교수
-    - 로던
+    - '[[미커스 교수]]'
+    - '[[로던 파괴장치|로던]]'
   - label: 후대
     items:
     - '[[신젠 코퍼레이션]]'
@@ -2021,3 +2066,35 @@
     - '[[체어맨 공제회]]'
     - '[[진리]]'
     - '[[레전드리]]'
+- id: 선호대
+  title: 선호대 · 검의 성지
+  image: /images/factions/emblems/kagari.webp
+  theme:
+    border: '#796a93'
+    head: 'linear-gradient(180deg, #30213b, #100c17)'
+    body: '#100c17'
+    title: '#efddff'
+    accent: '#c6b5d9'
+  sections:
+  - label: 선호대 인물
+    cards:
+    - epithet: 검신
+      name: '[[카가리 쇼군]]'
+      image: /images/characters/kagari-portrait.webp
+      focus: 50% 25%
+    - epithet: 북왕
+      name: '[[북왕 코지티거|코지티거]]'
+      image: /images/characters/koji-tiger-portrait.webp
+      focus: 65% 20%
+    - epithet: 대주역 · 토왕
+      name: '[[토왕 이터널|이터널]]'
+      image: /images/characters/eternal-portrait.webp
+      focus: 56% 23%
+    - epithet: 대주역 · 달의 도인
+      name: '[[도란]]'
+      image: /images/characters/doran-portrait.webp
+  groups:
+  - label: 관련
+    items:
+    - '[[선호대]]'
+    - '[[카가리의 심복]]'
