@@ -1991,26 +1991,26 @@
       sub: 제9 직속신관 · 본좌 퐌 전속 보좌
   - label: 8자좌 (八子座)
     cards:
-    - epithet: 동좌
+    - epithet: 동좌 (動座)
       name: 무빙
       sub: '[[레전드리]] · 직속신관 감류 고사기'
-    - epithet: 수좌
+    - epithet: 수좌 (獸座)
       name: 너구리
       sub: '[[레전드리]] · 직속신관 겐륜사이'
-    - epithet: 인좌
+    - epithet: 인좌 (仁座)
       name: '[[인좌 아리키|아리키]]'
       sub: Q의세계 · 직속신관 웃는얼굴
       image: /images/characters/ariki-portrait.webp
       focus: 50% 30%
-    - epithet: 면좌
+    - epithet: 면좌 (面座)
       name: 8페이스
       sub: 직속신관 미확인
-    - epithet: 소좌
+    - epithet: 소좌 (素座)
       name: 아타무스
       sub: 직속신관 미확인
     - epithet: 사좌 (死座)
       name: 헤데라박사
-      sub: 직속신관 캐스머스3악마
+      sub: 체인 · 직속신관 ???
     - epithet: 자좌
       name: 미공개
     - epithet: 자좌
