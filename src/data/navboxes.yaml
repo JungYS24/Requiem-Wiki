@@ -221,6 +221,45 @@
     name: 여신
     note: 자애의 여신
     image: /images/characters/goddess-elunas-tria-portrait.webp
+- id: 언더왈츠의 계약자들
+  title: 언더왈츠의 계약자들
+  symbol: 🎼
+  theme:
+    border: '#b8a2e0'
+    head: 'linear-gradient(150deg, #9b86d8, #6a56a6)'
+    body: '#1d1730'
+    title: 'linear-gradient(180deg, #ffffff 0%, #eadfff 50%, #c7b2f2 100%)'
+    accent: '#dcccff'
+  sections:
+  - label: 언더왈츠 HQ
+    cards:
+    - name: '[[버넬 샤크로우|☄️ 버넬 샤크로우]]'
+      sub: 마술사
+      image: /images/characters/burnell-sharkrow-portrait-2.webp
+    - name: '[[에이미 치르네|🍑 에이미 치르네]]'
+      image: /images/characters/amy-chirne-portrait.webp
+    - name: '[[차차 트리아|🕊️ 차차]]'
+      sub: 역장
+      image: /images/characters/chacha-tria-portrait.webp
+    - name: '[[라비린스 클로이|🐰 라비린스 클로이]]'
+      sub: 석양
+      image: /images/characters/labyrinth-chloe-portrait.webp
+    - name: '[[리케디 프리오|💠 리케디 프리오]]'
+      sub: 탑주
+      image: /images/characters/likedy-prio-portrait.webp
+    - name: '[[유리안 윈더|🍃 유리안 윈더]]'
+      sub: 전령
+      image: /images/characters/yurian-winder-portrait.webp
+    - name: '[[렌 카쿠라|🌌 렌 카쿠라]]'
+      sub: 만월
+      image: /images/characters/ren-kakura-portrait.webp
+    - name: '[[야누 실바르|⚖️ 야누 실바르]]'
+      image: /images/characters/yanu-silvar-portrait.webp
+    - name: '[[릴리트 사사라키|🖤 릴리트 사사라키]]'
+    - name: '[[케인|✝️ 케인]]'
+      sub: 마담
+      image: /images/characters/kain-portrait.webp
+    - name: '[[줄리반|🍩 줄리반]]'
 - id: 아홉 신인
   title: 아홉신인
   symbol: 九神人
