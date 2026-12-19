@@ -237,6 +237,7 @@
       sub: 마술사
       image: /images/characters/burnell-sharkrow-portrait-2.webp
     - name: '[[에이미 치르네|🍑 에이미 치르네]]'
+      sub: 사형수
       image: /images/characters/amy-chirne-portrait.webp
     - name: '[[차차 트리아|🕊️ 차차]]'
       sub: 역장
@@ -254,12 +255,17 @@
       sub: 만월
       image: /images/characters/ren-kakura-portrait.webp
     - name: '[[야누 실바르|⚖️ 야누 실바르]]'
+      sub: 대법관
       image: /images/characters/yanu-silvar-portrait.webp
     - name: '[[릴리트 사사라키|🖤 릴리트 사사라키]]'
+      sub: 사신
+      image: /images/characters/lilith-sasaraki-portrait.webp
     - name: '[[케인|✝️ 케인]]'
       sub: 마담
       image: /images/characters/kain-portrait.webp
     - name: '[[줄리반|🍩 줄리반]]'
+      sub: 푸른 별
+      image: /images/characters/julivan-portrait.webp
 - id: 아홉 신인
   title: 아홉신인
   symbol: 九神人
