@@ -1972,6 +1972,7 @@
       focus: 50% 30%
 - id: 체어맨 공제회
   title: 체어맨 공제회
+  image: /images/factions/emblems/chairman-association.webp
   theme:
     border: '#c5ad75'
     head: 'linear-gradient(180deg, #39493c, #18211c)'
@@ -1987,7 +1988,8 @@
     cards:
     - epithet: 보좌
       name: 은갈까마귀
-  - label: 여덟 자좌
+      sub: 제9 직속신관 · 본좌 퐌 전속 보좌
+  - label: 8자좌 (八子座)
     cards:
     - epithet: 동좌
       name: 무빙
