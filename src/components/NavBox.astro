@@ -11,7 +11,7 @@ const { titleMap } = await wikiIndex();
 const auto = entry?.data.category ? ((await categoryIndex()).get(entry.data.category) ?? []) : [];
 const link = (s: string) => wikiTextToHtml(s, titleMap, base);
 const portraitLink = (name: string) => {
-  if (!['GM', '적명 아홉 세력', '팔부신군', '엘루나스 귀인들', '아스트론', '그란디스 4영웅', '사신봉옥', '존스 워리어즈', '여명연대', '사신마', '엘루나스 신관', '카가리의 심복', '피의 하수인', '신의 자리에 오른 자'].includes(id)) return undefined;
+  if (!['GM', '적명 아홉 세력', '팔부신군', '엘루나스 귀인들', '아스트론', '그란디스 4영웅', '사신봉옥', '존스 워리어즈', '여명연대', '사신마', '엘루나스 신관', '카가리의 심복', '피의 하수인', '신의 자리에 오른 자', '체어맨 공제회', '가디언즈'].includes(id)) return undefined;
   const parsed = parseWikiLinks(name)[0];
   const target = parsed && titleMap.get(normalizeTitle(parsed.target));
   return target ? docUrl(target, linkAnchor(titleMap, parsed) ?? undefined) : undefined;

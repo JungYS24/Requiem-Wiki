@@ -1198,6 +1198,12 @@
     - epithet: 환신천하
       name: '[[쿠링 쿠르르]]'
       image: /images/characters/kuring-kururu-portrait.webp
+  - label: 상비군
+    cards:
+    - epithet: 북왕
+      name: '[[북왕 코지티거|코지티거]]'
+      image: /images/characters/koji-tiger-portrait.webp
+      focus: 65% 20%
   groups:
   - label: 세력
     items:
@@ -1215,9 +1221,10 @@
   - label: 상비군
     items:
     - 극조 [[극조 카르볼페건|카르볼페건]]
+    - '[[북왕 코지티거]]'
   - label: 창설·협력
     items:
-    - 북왕
+    - '[[북왕 코지티거]]'
     - '[[우룡 아이저스]]'
     - 르네
     - '[[장의사 하트]]'
@@ -1467,6 +1474,13 @@
   title: 가디언즈 · 제국의 방패
   image: /images/factions/emblems/guardians.webp
   theme: *id001
+  sections:
+  - label: 초대 황제
+    cards:
+    - epithet: 라쿨러스 제국 초대 황제
+      name: '[[라쿨러스 드렉서스]]'
+      image: /images/characters/rakulus-drexus-portrait.webp
+      focus: 50% 25%
   groups:
   - label: 세력
     items:
@@ -1479,6 +1493,7 @@
     - '[[솔리안 솔저]] (라쿨러스 제국 전군 총사령관 · 투신)'
   - label: 라쿨러스 제국
     items:
+    - 초대 황제 [[라쿨러스 드렉서스]]
     - 마지막 황제 [[라쿨러스 에고]]
   - label: 근거
     items:
@@ -1580,6 +1595,13 @@
       sub: 아홉신인 7위
       image: /images/characters/kagari-portrait.webp
       focus: 50% 25%
+  - label: 선호대 관련 인물
+    cards:
+    - epithet: 북왕
+      name: '[[북왕 코지티거|코지티거]]'
+      sub: 여명연대 상비군
+      image: /images/characters/koji-tiger-portrait.webp
+      focus: 65% 20%
   groups:
   - label: 세력
     items:
@@ -1769,13 +1791,13 @@
     cards:
     - epithet: 고대신
       name: '[[만라]]'
-      image: /images/characters/manra-portrait.webp
-      focus: 50% 20%
+      image: /images/characters/manra-ancient-myth.webp
+      focus: 52% 36%
   - label: 사신마
     cards:
     - epithet: 적왕
       name: '[[벨페굽]]'
-      image: /images/notion-archive/stand-belpegub-1.webp
+      image: /images/characters/belpegub-portrait.webp
       focus: 50% 25%
     - epithet: 역마
       name: '[[역마 프란치|프란치]]'
@@ -1929,8 +1951,8 @@
     cards:
     - epithet: 부두교 제1숭배대상
       name: '[[만라|고대신 만라]]'
-      image: /images/characters/manra-portrait.webp
-      focus: 50% 25%
+      image: /images/characters/manra-ancient-myth.webp
+      focus: 52% 36%
     - epithet: 신성교
       name: '[[쿠링 쿠르르|환신 쿠링 쿠르르]]'
       image: /images/characters/kuring-kururu-portrait.webp
@@ -1948,3 +1970,52 @@
       name: '[[라그니스 그니실라 라그송|그니실라]]'
       image: /images/characters/gnisila-portrait.webp
       focus: 50% 30%
+- id: 체어맨 공제회
+  title: 체어맨 공제회
+  theme:
+    border: '#c5ad75'
+    head: 'linear-gradient(180deg, #39493c, #18211c)'
+    body: '#151d19'
+    title: 'linear-gradient(180deg, #fff6d9 0%, #d8c291 100%)'
+    accent: '#c2d2b8'
+  sections:
+  - label: 본좌
+    cards:
+    - epithet: 본좌
+      name: 퐌
+  - label: 보좌
+    cards:
+    - epithet: 보좌
+      name: 은갈까마귀
+  - label: 여덟 자좌
+    cards:
+    - epithet: 동좌
+      name: 무빙
+      sub: '[[레전드리]] · 직속신관 감류 고사기'
+    - epithet: 수좌
+      name: 너구리
+      sub: '[[레전드리]] · 직속신관 겐륜사이'
+    - epithet: 인좌
+      name: '[[인좌 아리키|아리키]]'
+      sub: Q의세계 · 직속신관 웃는얼굴
+      image: /images/characters/ariki-portrait.webp
+      focus: 50% 30%
+    - epithet: 면좌
+      name: 8페이스
+      sub: 직속신관 미확인
+    - epithet: 소좌
+      name: 아타무스
+      sub: 직속신관 미확인
+    - epithet: 사좌 (死座)
+      name: 헤데라박사
+      sub: 직속신관 캐스머스3악마
+    - epithet: 자좌
+      name: 미공개
+    - epithet: 자좌
+      name: 미공개
+  groups:
+  - label: 관련 문서
+    items:
+    - '[[체어맨 공제회]]'
+    - '[[진리]]'
+    - '[[레전드리]]'
