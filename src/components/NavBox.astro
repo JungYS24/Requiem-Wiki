@@ -114,7 +114,7 @@ const style = t
           <div class="navbox-cards" style={`--nb-cols:${sec.cards.length <= 4 ? sec.cards.length : sec.cards.length % 4 === 0 ? 4 : sec.cards.length % 3 === 0 ? 3 : 4}`}>
             {sec.cards.map((c) => (
               <div class="navbox-card">
-                {entry.data.cardImages && (portraitLink(c.name) ? (
+                {entry.data.cardImages && (id === '팔부신군' && !c.image ? (sec.label === '신장' && <div class="navbox-card-img" aria-hidden="true" />) : portraitLink(c.name) ? (
                   <a class="navbox-card-img block" href={portraitLink(c.name)} aria-label={portraitLabel(c.name) + ' 문서로 이동'}>
                     <img src={href(c.image ?? '/images/portrait-placeholder.svg')} alt="" loading="lazy" style={`object-position:${c.focus ?? '50% 20%'}`} />
                   </a>

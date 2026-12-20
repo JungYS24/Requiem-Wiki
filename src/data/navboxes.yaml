@@ -1008,6 +1008,9 @@
       name: '[[스가 요시히로]]'
       sub: 제5번대 · 아수라
       image: /images/characters/suga-yoshihiro-portrait.webp
+    - epithet: 백익
+      name: 오이란토 아즈
+      sub: 제6번대 · 가루다 (임시 신장 대리)
     - epithet: 갑골왕
       name: '[[바란사가 반 프라임 닷치]]'
       sub: 제7번대 · 카르빈
@@ -1021,11 +1024,9 @@
     - epithet: 천투천갑
       name: '[[아이테르 풀쉬메트]]'
       sub: 제1번대 · 보좌
-      image: /images/characters/aither-fullshmet-portrait.webp
     - epithet: 사희
       name: '[[비연 비바리]]'
       sub: 제2번대 · 3석
-      image: /images/characters/biyeon-vibari-portrait.webp
   groups:
   - label: 세계와 편제
     items:
