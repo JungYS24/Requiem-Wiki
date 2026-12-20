@@ -1072,10 +1072,13 @@
     - '식신 [[호인 레이바라]]'
     - 보좌 샹그리아 사사라키
     - 3석 데모닉 카이저
+    - '[[도란|겟소우 (겟쇼)]] (제7석 · 삼천세계 시트)'
   - label: 관련 여정
     items:
     - '[[라피스 아퀼라]]'
     - '[[사신봉옥의 여정]]'
+    - '[[삼천세계의 귀인들]]'
+    - '[[삼천세계의 여정]]'
   symbol: 八部神軍
 - id: 언더왈츠 정치권
   title: 언더왈츠 · 다섯 정치권
@@ -2142,3 +2145,65 @@
     items:
     - '[[선호대]]'
     - '[[카가리의 심복]]'
+
+- id: 삼천세계의 귀인들
+  title: 삼천세계의 귀인들
+  theme:
+    border: '#8dabc5'
+    head: 'linear-gradient(160deg, #293c57, #151525)'
+    body: '#171b29'
+    title: 'linear-gradient(180deg, #fff5d7, #bccde9 65%, #90a9d0)'
+    accent: '#d4e0f7'
+  symbol: ✦
+  sections:
+  - label: 현행 귀인 명부
+    cards:
+    - epithet: 소녀 기계공
+      name: '[[헤르메스]]'
+      image: /images/characters/hermes-portrait.webp
+    - epithet: 핏빛 남작
+      name: '[[얄다바오트]]'
+      image: /images/characters/yaldabaoth-portrait.webp
+    - epithet: 금갑의 용기사
+      name: '[[라피스 아퀼라]]'
+      image: /images/characters/lapis-aquila-portrait.webp
+    - epithet: 불타버린 시체
+      name: '[[필립스 프리오]]'
+      image: /images/characters/philips-portrait.webp
+    - epithet: 꿈꾸는 학자
+      name: '[[블뢰사르 프로스트|블뢰사르]]'
+      image: /images/characters/samsen-bloesar.webp
+    - epithet: 콧수염 남작
+      name: '[[이미스]]'
+      image: /images/characters/imis-portrait.webp
+    - epithet: 만월의 계약자
+      name: '[[렌 카쿠라]]'
+      image: /images/characters/ren-kakura-portrait.webp
+    - epithet: 류를 깨우친 사내
+      name: '[[염왕 아스란|아스란]]'
+      image: /images/characters/asran-flame-king-portrait.webp
+    - epithet: 도넛을 문 사내
+      name: '[[주빈]]'
+      image: /images/characters/jubin-portrait.webp
+    - epithet: 꽃향기의 여인
+      name: '[[클로비스]]'
+      image: /images/characters/clovis-portrait.webp
+  - label: 안내자 · 마허라의 현지 인물
+    cards:
+    - epithet: 귀인을 안내해주는 천사
+      name: '[[라파엘라]]'
+      image: /images/characters/raphaela-portrait.webp
+    - epithet: 마허라 제7석
+      name: '[[도란|겟소우 (겟쇼)]]'
+      image: /images/characters/samsen-getsou.jpg
+  groups:
+  - label: 세력과 이야기
+    items:
+    - '[[삼천세계의 귀인들]]'
+    - '[[삼천세계]]'
+    - '[[삼천세계의 여정]]'
+    - '[[서사침식]]'
+    - '[[팔부신군]]'
+  - label: 관련 인물
+    items:
+    - '[[메피스타]] (행방 미확인)'
