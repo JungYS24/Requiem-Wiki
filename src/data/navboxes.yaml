@@ -2155,7 +2155,7 @@
     body: '#171b29'
     title: 'linear-gradient(180deg, #fff5d7, #bccde9 65%, #90a9d0)'
     accent: '#d4e0f7'
-  symbol: ✦
+  symbol: 三千
   sections:
   - label: 현행 귀인 명부
     cards:
