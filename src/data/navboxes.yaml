@@ -372,7 +372,7 @@
       image: /images/characters/hermes-portrait.webp
     - epithet: 역왕
       name: '[[얄다바오트|얄타퀴드]]'
-      image: /images/characters/yaldabaoth-portrait.webp
+      image: /images/characters/yaldabaoth-portrait-new.jpg
     - epithet: 은방울의 검희
       name: '[[신율]]'
       image: /images/characters/sinyul-blueroeje.webp
@@ -656,7 +656,7 @@
     - epithet: 역왕
       name: '[[얄다바오트]]'
       sub: 혈속성 · 베레스
-      image: /images/characters/yaldabaoth-portrait.webp
+      image: /images/characters/yaldabaoth-portrait-new.jpg
     - epithet: 번뇌룡제
       name: '[[라피스 아퀼라]]'
       sub: 뇌속성 · 헤루툼
@@ -1951,7 +1951,7 @@
       focus: 50% 20%
     - epithet: 죽음
       name: '[[얄다바오트]]'
-      image: /images/characters/yaldabaoth-portrait.webp
+      image: /images/characters/yaldabaoth-portrait-new.jpg
       focus: 50% 20%
     - epithet: 생명
       name: '[[비건]]'
@@ -2163,7 +2163,7 @@
       image: /images/characters/hermes-portrait.webp
     - epithet: 핏빛 남작
       name: '[[얄다바오트]]'
-      image: /images/characters/yaldabaoth-portrait.webp
+      image: /images/characters/yaldabaoth-portrait-new.jpg
     - epithet: 금갑의 용기사
       name: '[[라피스 아퀼라]]'
       image: /images/characters/lapis-aquila-portrait.webp
