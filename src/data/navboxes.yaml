@@ -372,7 +372,8 @@
       image: /images/characters/hermes-portrait.webp
     - epithet: 역왕
       name: '[[얄다바오트|얄타퀴드]]'
-      image: /images/characters/yaldabaoth-portrait-new.jpg
+      image: /images/characters/yaldabaoth-main.webp
+      focus: 50% 6%
     - epithet: 은방울의 검희
       name: '[[신율]]'
       image: /images/characters/sinyul-blueroeje.webp
@@ -656,7 +657,8 @@
     - epithet: 역왕
       name: '[[얄다바오트]]'
       sub: 혈속성 · 베레스
-      image: /images/characters/yaldabaoth-portrait-new.jpg
+      image: /images/characters/yaldabaoth-main.webp
+      focus: 50% 6%
     - epithet: 번뇌룡제
       name: '[[라피스 아퀼라]]'
       sub: 뇌속성 · 헤루툼
@@ -971,7 +973,7 @@
     - 피니티 프리오 (아들)
   - label: 삼천세계
     items:
-    - 너겟 프리오 · 제4번대 보좌
+    - '[[너겟 프리오]] · 제4번대 보좌'
     - '[[팔부신군]]'
   - label: 후보 기록
     items:
@@ -1027,11 +1029,18 @@
     - epithet: 사희
       name: '[[비연 비바리]]'
       sub: 제2번대 · 3석
+    - epithet: 호권왕
+      name: '[[너겟 프리오]]'
+      sub: 제4번대 · 보좌
+    - epithet: 청사신
+      name: '[[알고르 펫사]]'
+      sub: 제7번대 · 보좌
   groups:
   - label: 세계와 편제
     items:
     - '[[삼천세계]]'
     - '[[팔부신군]]'
+    - '[[카르빈 성채]]'
   - label: 天 · 데바 중앙
     items:
     - '상왕 [[파르바티 살사]]'
@@ -1051,7 +1060,7 @@
   - label: 乾闥婆 · 간다르 남부
     items:
     - '뇌신 [[쿠지야 아쿠사베]]'
-    - 호권왕 너겟 프리오
+    - '호권왕 [[너겟 프리오]]'
   - label: 阿修羅 · 아수라 나락
     items:
     - 명왕 [[스가 요시히로]]
@@ -1066,7 +1075,7 @@
   - label: 緊那羅 · 카르빈 서부
     items:
     - 갑골왕 [[바란사가 반 프라임 닷치]]
-    - 청사신 알고르 펫사
+    - '청사신 [[알고르 펫사]]'
     - 3석 이노스 커터
   - label: 摩睺羅迦 · 마허라 동부
     items:
@@ -1952,8 +1961,8 @@
       focus: 50% 20%
     - epithet: 죽음
       name: '[[얄다바오트]]'
-      image: /images/characters/yaldabaoth-portrait-new.jpg
-      focus: 50% 20%
+      image: /images/characters/yaldabaoth-main.webp
+      focus: 50% 6%
     - epithet: 생명
       name: '[[비건]]'
       image: /images/characters/vegan-portrait.webp
@@ -2164,7 +2173,8 @@
       image: /images/characters/hermes-portrait.webp
     - epithet: 핏빛 남작
       name: '[[얄다바오트]]'
-      image: /images/characters/yaldabaoth-portrait-new.jpg
+      image: /images/characters/yaldabaoth-main.webp
+      focus: 50% 6%
     - epithet: 금갑의 용기사
       name: '[[라피스 아퀼라]]'
       image: /images/characters/lapis-aquila-portrait.webp
@@ -2173,7 +2183,8 @@
       image: /images/characters/philips-portrait.webp
     - epithet: 꿈꾸는 학자
       name: '[[블뢰사르 프로스트|블뢰사르]]'
-      image: /images/characters/samsen-bloesar.webp
+      image: /images/characters/bleusar-frost-portrait.webp
+      focus: 50% 8%
     - epithet: 콧수염 남작
       name: '[[이미스]]'
       image: /images/characters/imis-portrait.webp
@@ -2195,8 +2206,8 @@
       image: /images/characters/raphaela-portrait.webp
     - epithet: 마허라 제7석
       name: '[[겟쇼우]]'
-      image: /images/characters/samsen-getsou.jpg
-      focus: 50% 35%
+      image: /images/characters/getsou-portrait.webp
+      focus: 50% 12%
   groups:
   - label: 세력과 이야기
     items:
