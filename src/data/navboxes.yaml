@@ -207,7 +207,7 @@
   - number: '18'
     role: 만월
     name: 스페이드 원 아이드 잭
-    image: /images/characters/spade-jack.png
+    image: /images/characters/spade-jack-front.webp
   - number: '19'
     role: 석양
     name: 버건디 브라이트
@@ -555,7 +555,7 @@
     - epithet: 모든 것을 보는 자
       name: '[[스페이드 원 아이드 잭]]'
       sub: 만월 · 단장
-      image: /images/characters/spade-jack.png
+      image: /images/characters/spade-jack-front.webp
     - epithet: 미소 짓는 자
       name: '[[루나틱 토실토트 주니어]]'
       sub: 광대
@@ -1032,9 +1032,14 @@
     - epithet: 호권왕
       name: '[[너겟 프리오]]'
       sub: 제4번대 · 보좌
+    - epithet: 그림자 공주
+      name: '[[라크네시온]]'
+      sub: 제5번대 · 보좌
     - epithet: 청사신
       name: '[[알고르 펫사]]'
       sub: 제7번대 · 보좌
+    - name: '[[샹그리아 사사라키]]'
+      sub: 제8번대 · 보좌
   groups:
   - label: 세계와 편제
     items:
@@ -1064,7 +1069,7 @@
   - label: 阿修羅 · 아수라 나락
     items:
     - 명왕 [[스가 요시히로]]
-    - 그림자 공주 라크네시온
+    - '보좌 그림자 공주 [[라크네시온]]'
     - 3석 슈나이더 슬렉
     - 4석 스콜피온
   - label: 迦樓羅 · 가루다 상공
@@ -1080,7 +1085,7 @@
   - label: 摩睺羅迦 · 마허라 동부
     items:
     - '식신 [[호인 레이바라]]'
-    - 보좌 샹그리아 사사라키
+    - '보좌 [[샹그리아 사사라키]]'
     - 3석 데모닉 카이저
     - '[[겟쇼우|겟소우 (겟쇼)]] (제7석 · 삼천세계 시트)'
   - label: 관련 여정
