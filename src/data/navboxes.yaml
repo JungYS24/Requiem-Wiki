@@ -521,7 +521,8 @@
     cards:
     - epithet: 정복왕
       name: '[[바르한 폰 알렉서스]]'
-      image: /images/characters/alexus-portrait.webp
+      image: /images/characters/alexus-conqueror.webp
+      focus: 50% 14%
       sub: 1위
     - epithet: 제천대성
       name: '[[페인트 치히로]]'
@@ -593,8 +594,8 @@
     - epithet: 광월의 악마
       name: '[[오펠 사사라키|주사사]]'
       sub: No. 03 · 하위권
-      image: /images/characters/opel-1.jpg
-      focus: 50% 25%
+      image: /images/characters/opel-dimension-recorder.webp
+      focus: 50% 11%
     - epithet: 계약의 악마
       name: '[[메제펠리스]]'
       sub: No. 04
@@ -858,8 +859,8 @@
       focus: 50% 50%
     - epithet: 화룡
       name: '[[클로비스]]'
-      image: /images/characters/clovis-portrait.webp
-      focus: 50% 50%
+      image: /images/characters/clovis-card.webp
+      focus: 50% 24%
     - epithet: 정령검객
       name: '[[힛비 프리오]]'
       image: /images/characters/hitbi-frio-portrait.webp
@@ -2204,8 +2205,8 @@
       image: /images/characters/jubin-portrait.webp
     - epithet: 꽃향기의 여인
       name: '[[클로비스]]'
-      image: /images/characters/clovis-portrait.webp
-      focus: 50% 35%
+      image: /images/characters/clovis-card.webp
+      focus: 50% 24%
     - epithet: 귀인을 안내해주는 천사
       name: '[[라파엘라]]'
       image: /images/characters/raphaela-portrait.webp
