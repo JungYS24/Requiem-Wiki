@@ -1398,23 +1398,18 @@
     - '[[용족관리본부]]'
   symbol: RX
 - id: 용족관리본부
-  title: 용족관리본부 · 관리종 승계
-  theme: *id006
-  illustration:
-    src: /images/factions/dragon-bureau.webp
-    caption: '상단: 우룡 / 아래 우측부터: 이미스 · 코비코 · 크샬라디오스 · 이카투스 · 페이기가스'
+  title: 용족관리본부
+  theme:
+    border: '#3f5f63'
+    head: '#16272b'
+    body: '#10191c'
+    title: '#e6f1ef'
+    accent: '#a9c9c5'
   groups:
-  - label: 기관
-    items:
-    - '[[용족관리본부]]'
-    - '[[용종]]'
-  - label: 관련 인물
-    items:
-    - '[[코비코 크림슨]]'
   - label: 본부장
     items:
     - 갑룡왕 [[페이기가스]]
-  - label: R179 1~6
+  - label: 승계 서열
     items:
     - 1 [[크루일 크림슨]]
     - 2 [[페이기가스]]
@@ -1422,27 +1417,74 @@
     - 4 잔인무도
     - 5 [[이미스]]
     - 6 [[크샬라디오스]]
-  - label: R179 7~12
-    items:
     - 7 [[이카투스]]
     - 8 [[우룡 아이저스|아이저스]]
     - 9 주갑
     - 10 플라스 사이가
     - 11 소총
     - 12 젠
-  - label: R179 13~17
-    items:
     - 13 시나몬 잭
     - 14 리노 사우로스
     - 15 비스마르크
     - 16 천공투과
     - 17 자이콥스터
-  - label: 인력·연구
+  - label: 관련 인물
     items:
     - '[[토왕 이터널|이터널]] (전 부사)'
+    - '[[코비코 크림슨]]'
+  - label: 관련 문서
+    items:
+    - '[[용족관리본부]]'
+    - '[[용종]]'
     - '[[온 더 RX]]'
     - '[[네이처 유니온]]'
-  symbol: 龍
+- id: 칠계룡
+  title: 칠계룡
+  symbol: 七鶏竜
+  theme:
+    border: '#5b5566'
+    head: 'linear-gradient(180deg, #2b2733, #141218)'
+    body: '#141218'
+    title: '#f4f0fa'
+    accent: '#cfc8da'
+  sections:
+  - label: 일곱 용
+    cards:
+    - epithet: 마룡
+      name: '[[크루일 크림슨]]'
+      image: /images/characters/kruil-crimson-portrait.webp
+      focus: 48% 20%
+      color: '#7a35c9'
+    - epithet: 갑룡왕
+      name: '[[페이기가스]]'
+      image: /images/characters/peigigas-portrait.webp
+      focus: 60% 12%
+      color: '#1c3fa8'
+    - epithet: 폭룡왕
+      name: '[[이미스]]'
+      image: /images/characters/imis-portrait.webp
+      focus: 50% 20%
+      color: '#12a39a'
+    - epithet: 우룡
+      name: '[[우룡 아이저스|아이저스]]'
+      image: /images/characters/aizers-portrait.webp
+      focus: 25% 50%
+      color: '#a5d64c'
+    - epithet: 혈룡
+      name: '[[이카투스]]'
+      image: /images/characters/icatus-main.webp
+      focus: 28% 20%
+      color: '#d3202f'
+    - epithet: 풍운아
+      name: '[[크샬라디오스]]'
+      image: /images/characters/kshaladios-portrait.webp
+      focus: 38% 20%
+      color: '#f0479b'
+    - epithet: 화룡
+      name: '[[클로비스]]'
+      image: /images/characters/clovis-card.webp
+      focus: 42% 24%
+      color: '#ffd0de'
 - id: 미식가 협회
   title: 미식가 협회 · 8대 거성
   theme: *id007

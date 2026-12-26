@@ -345,6 +345,26 @@ details.ib-fold > summary::-webkit-details-marker { display: none; }
 }
 
 
+/* 상징색이 지정된 인물 카드 — 이름칸 전체를 상징색으로 채운다. */
+.navbox-card-colored .navbox-card-text { flex: 1; background: var(--card-color); color: var(--card-ink); }
+.navbox-card-colored .navbox-card-epithet, .navbox-card-colored .navbox-card-sub { color: inherit; }
+.navbox-themed .navbox-card-colored .navbox-card-name { color: inherit; background: none; }
+
+/* 칠계룡: 일곱 용을 세로 초상으로 한 줄에. 좁은 화면에서는 첫 용을 넓게, 나머지는 두 칸씩. */
+.navbox-seven-dragons .navbox-cards { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.navbox-seven-dragons .navbox-card:last-child { border-right: 1px solid var(--card-color); } /* 초상 높이를 옆 칸과 맞춘다 */
+.navbox-seven-dragons .navbox-card-img { aspect-ratio: 3 / 5; }
+.navbox-seven-dragons .navbox-card-img img { transition: transform .25s ease; }
+.navbox-seven-dragons a.navbox-card-img:hover img { transform: scale(1.04); }
+.navbox-seven-dragons .navbox-card-text { padding-inline: .2rem; font-size: .82rem; }
+.navbox-seven-dragons .navbox-card-name { font-size: .92rem; line-height: 1.35; word-break: keep-all; }
+@media (max-width: 760px) {
+  .navbox-seven-dragons .navbox-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .navbox-seven-dragons .navbox-card:first-child { grid-column: 1 / -1; }
+  .navbox-seven-dragons .navbox-card-img { aspect-ratio: 4 / 3; }
+  .navbox-seven-dragons .navbox-card:first-child .navbox-card-img { aspect-ratio: 2 / 1; }
+}
+
 /* 칠황·아홉신인의 서열 명부 — 레퀴엠의 금속 인장과 색상으로 독립 디자인. */
 .navbox-ranked .navbox-head { padding: .85rem .6rem .75rem; }
 .navbox-ranked .navbox-symbol { letter-spacing: .16em; font-size: 1.75rem; }

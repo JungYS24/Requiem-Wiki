@@ -11,7 +11,7 @@ const { titleMap } = await wikiIndex();
 const auto = entry?.data.category ? ((await categoryIndex()).get(entry.data.category) ?? []) : [];
 const link = (s: string) => wikiTextToHtml(s, titleMap, base);
 const portraitLink = (name: string) => {
-  if (!['GM', '적명 아홉 세력', '팔부신군', '엘루나스 귀인들', '아스트론', '그란디스 4영웅', '사신봉옥', '존스 워리어즈', '여명연대', '사신마', '엘루나스 신관', '카가리의 심복', '피의 하수인', '신의 자리에 오른 자', '체어맨 공제회', '가디언즈', '우버클래스', '온 더 RX', '선호대', '언더왈츠의 계약자들', '삼천세계의 귀인들'].includes(id)) return undefined;
+  if (!['GM', '적명 아홉 세력', '팔부신군', '엘루나스 귀인들', '아스트론', '그란디스 4영웅', '사신봉옥', '존스 워리어즈', '여명연대', '사신마', '엘루나스 신관', '카가리의 심복', '피의 하수인', '신의 자리에 오른 자', '체어맨 공제회', '가디언즈', '우버클래스', '온 더 RX', '선호대', '언더왈츠의 계약자들', '삼천세계의 귀인들', '칠계룡'].includes(id)) return undefined;
   const parsed = parseWikiLinks(name)[0];
   const target = parsed && titleMap.get(normalizeTitle(parsed.target));
   return target ? docUrl(target, linkAnchor(titleMap, parsed) ?? undefined) : undefined;
@@ -19,6 +19,16 @@ const portraitLink = (name: string) => {
 const portraitLabel = (name: string) => {
   const parsed = parseWikiLinks(name)[0];
   return parsed?.label ?? parsed?.target ?? name;
+};
+// 상징색 이름칸: 배경 밝기에 따라 대비가 큰 글자색(흰색·먹색)을 고른다
+const cardColor = (hex?: string) => {
+  if (!hex) return undefined;
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return `--card-color:${hex};--card-ink:${lum > 0.2 ? '#17121c' : '#ffffff'}`;
 };
 const t = entry?.data.theme;
 const isGrad = (c?: string) => !!c && c.includes('gradient(');
@@ -28,7 +38,7 @@ const style = t
   : undefined;
 ---
 {entry ? (
-  <details class:list={["navbox", { "navbox-themed": t, "navbox-arcana": id === "21 아르카나", "navbox-faction-map": id === "적명 아홉 세력", "navbox-ranked": entry.data.rankings.length > 0 }]} style={style} open={(entry.data.rankings.length > 0 || id === "삼천세계의 귀인들") && current === id}>
+  <details class:list={["navbox", { "navbox-themed": t, "navbox-arcana": id === "21 아르카나", "navbox-faction-map": id === "적명 아홉 세력", "navbox-seven-dragons": id === "칠계룡", "navbox-ranked": entry.data.rankings.length > 0 }]} style={style} open={(entry.data.rankings.length > 0 || id === "삼천세계의 귀인들") && current === id}>
     <summary>
       <div class="navbox-head">
         {entry.data.symbol ? <div class="navbox-symbol">{entry.data.symbol}</div> : entry.data.image && <img src={href(entry.data.image)} alt="" class:list={["navbox-emblem mx-auto mb-1 h-12 w-auto", { "navbox-faction-emblem": entry.data.image.startsWith("/images/factions/emblems/") }]} />}
@@ -113,7 +123,7 @@ const style = t
           <div class="navbox-section-head"><span class="navbox-title">{sec.label}</span></div>
           <div class="navbox-cards" style={`--nb-cols:${sec.cards.length <= 4 ? sec.cards.length : sec.cards.length % 4 === 0 ? 4 : sec.cards.length % 3 === 0 ? 3 : 4}`}>
             {sec.cards.map((c) => (
-              <div class="navbox-card">
+              <div class:list={["navbox-card", { "navbox-card-colored": c.color }]} style={cardColor(c.color)}>
                 {entry.data.cardImages && (id === '팔부신군' && !c.image ? (sec.label === '신장' && <div class="navbox-card-img" aria-hidden="true" />) : portraitLink(c.name) ? (
                   <a class="navbox-card-img block" href={portraitLink(c.name)} aria-label={portraitLabel(c.name) + ' 문서로 이동'}>
                     <img src={href(c.image ?? '/images/portrait-placeholder.svg')} alt="" loading="lazy" style={`object-position:${c.focus ?? '50% 20%'}`} />

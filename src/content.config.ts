@@ -87,6 +87,7 @@ const navboxes = defineCollection({
         sub: z.string().optional(),     // 아래 줄 (서열·소속 등)
         image: z.string().optional(),   // 없으면 빈 초상
         focus: z.string().optional(),   // 자르는 위치 (object-position), 기본 '50% 20%'
+        color: z.string().regex(/^#[0-9a-f]{6}$/i).optional(), // 상징색 (#rrggbb). 이름칸을 이 색으로 채움
         under: z.array(z.object({       // 같은 카드 아래에 붙는 하위 줄 (예: 본좌 밑의 보좌)
           name: z.string(),
           epithet: z.string().optional(),
