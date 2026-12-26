@@ -993,56 +993,42 @@
     - epithet: 상왕
       name: '[[파르바티 살사]]'
       sub: 제1번대 · 데바
+      aide: '[[아이테르 풀쉬메트]]'
       image: /images/characters/parvati-salsa-portrait.webp
     - epithet: 뱀신
       name: '[[비연 살무사]]'
       sub: 제2번대 · 나가
+      aide: '[[비연 무자치]]'
       image: /images/characters/biyeon-salmusa-portrait.webp
     - epithet: 흑왕
       name: '[[파이몬]]'
       sub: 제3번대 · 야차
+      aide: '[[알페 슬렉]]'
       image: /images/characters/paimon-portrait.webp
     - epithet: 뇌신
       name: '[[쿠지야 아쿠사베]]'
       sub: 제4번대 · 간다르
+      aide: '[[너겟 프리오]]'
       image: /images/characters/kujiya-akusabe-portrait.webp
     - epithet: 명왕
-      name: '[[스가 요시히로]]'
+      name: '[[슈가 요시히로]]'
       sub: 제5번대 · 아수라
+      aide: '[[라크네시온]]'
       image: /images/characters/suga-yoshihiro-portrait.webp
     - epithet: 백익
       name: 오이란토 아즈
       sub: 제6번대 · 가루다 (임시 신장 대리)
+      aide: '오이란토 코카에시'
     - epithet: 갑골왕
       name: '[[바란사가 반 프라임 닷치]]'
       sub: 제7번대 · 카르빈
+      aide: '[[알고르 펫사]]'
       image: /images/characters/baransaga-normal-portrait.webp
     - epithet: 식신
       name: '[[호인 레이바라]]'
       sub: 제8번대 · 마허라
+      aide: '[[샹그리아 사사라키]]'
       image: /images/characters/hoin-reybara-portrait.webp
-  - label: 보좌 · 석차
-    cards:
-    - epithet: 천투천갑
-      name: '[[아이테르 풀쉬메트]]'
-      sub: 제1번대 · 보좌
-    - epithet: 사희
-      name: '[[비연 비바리]]'
-      sub: 제2번대 · 3석
-    - epithet: 서큐버스
-      name: '[[알페 슬렉]]'
-      sub: 제3번대 · 보좌
-    - epithet: 호권왕
-      name: '[[너겟 프리오]]'
-      sub: 제4번대 · 보좌
-    - epithet: 그림자 공주
-      name: '[[라크네시온]]'
-      sub: 제5번대 · 보좌
-    - epithet: 청사신
-      name: '[[알고르 펫사]]'
-      sub: 제7번대 · 보좌
-    - name: '[[샹그리아 사사라키]]'
-      sub: 제8번대 · 보좌
   groups:
   - label: 세계와 편제
     items:
@@ -1072,7 +1058,7 @@
     - '호권왕 [[너겟 프리오]]'
   - label: 阿修羅 · 아수라 나락
     items:
-    - 명왕 [[스가 요시히로]]
+    - 명왕 [[슈가 요시히로]]
     - '보좌 그림자 공주 [[라크네시온]]'
     - '3석 영집사 [[슈나이더 슬렉]]'
     - 4석 스콜피온

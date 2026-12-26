@@ -154,6 +154,8 @@ details.navbox.navbox-themed { border-color: var(--nb-border); background: var(-
 .navbox-themed .navbox-card-name { color: var(--nb-title); background-image: var(--nb-title-bg); -webkit-background-clip: text; background-clip: text; }
 .navbox-themed .navbox-card-name a.wikilink { color: inherit; }
 .navbox-card-sub { color: var(--color-gold); font-weight: 700; font-size: .85rem; }
+.navbox-card-aide { margin-top: .15rem; font-size: .75rem; line-height: 1.45; color: var(--nb-accent, var(--color-parchment)); word-break: keep-all; }
+.navbox-card-aide a.wikilink { color: inherit; }
 .navbox-card-under { margin-top: .5rem; padding-top: .45rem; border-top: 1px dashed var(--nb-border, var(--color-burgundy)); font-size: .92em; }
 .navbox-toggle { text-align: center; font-size: .82rem; font-weight: 700; padding: .35rem; border-top: 1px solid var(--color-burgundy); color: var(--color-parchment); }
 .navbox-toggle:hover { background: color-mix(in srgb, var(--color-burgundy) 25%, transparent); }

@@ -85,6 +85,7 @@ const navboxes = defineCollection({
         name: z.string(),              // [[문서]] 링크 가능
         epithet: z.string().optional(), // '거울의 악마' 처럼 위에 붙는 이명
         sub: z.string().optional(),     // 아래 줄 (서열·소속 등)
+        aide: z.string().optional(),    // 이름 아래에 작게 '보좌 : 이름'
         image: z.string().optional(),   // 없으면 빈 초상
         focus: z.string().optional(),   // 자르는 위치 (object-position), 기본 '50% 20%'
         color: z.string().regex(/^#[0-9a-f]{6}$/i).optional(), // 상징색 (#rrggbb). 이름칸을 이 색으로 채움

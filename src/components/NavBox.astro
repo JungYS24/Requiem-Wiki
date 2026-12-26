@@ -137,6 +137,7 @@ const style = t
                   {c.epithet && <div class="navbox-card-epithet">'{c.epithet}'</div>}
                   <div class="navbox-card-name" set:html={link(c.name)} />
                   {c.sub && <div class="navbox-card-sub" set:html={link(c.sub)} />}
+                  {c.aide && <div class="navbox-card-aide">보좌 : <span set:html={link(c.aide)} /></div>}
                   {c.under.map((u) => (
                     <div class="navbox-card-under">
                       {u.epithet && <div class="navbox-card-epithet">'{u.epithet}'</div>}
