@@ -74,7 +74,7 @@
 ### [역마 프란치](src/content/characters/franchi.mdx)
 - L16: **[확정 기록 — 2025년 5월 25일]** 고대신 만라 휘하의 네 사신마 중 역마에 해당한다. 상세 기술과 행적은 [미확인].
 
-### [복왕](src/content/characters/fukwang.mdx)
+### [복왕](src/content/characters/alexus.mdx)
 - L16: 본명, 제국에서의 공식 직위, 두 등장 시점의 관계는 [미확인].
 
 ### [글래시어 아크세이버](src/content/characters/glacier-axsaber.mdx)
@@ -235,7 +235,7 @@
 - L22: 데블즈 크라이가 마국과 완전히 동일한 명칭인지, 그 안의 정치 세력인지는 [미확인]
 
 ### [라쿨러스 제국](src/content/locations/rakulus.mdx)
-- L28: **[진행 기록 — 2026년 9월 9일]** 복왕은 만라의 계시를 받았으며 귀인들의 목적을 알고 있었다. 그의 본명과 제국 내 공식 지위는 [미확인].
+- L28: **[진행 기록 — 2026년 9월 9일]** 복왕은 만라의 계시를 받았으며 귀인들의 목적을 알고 있었다. 복왕은 바르한 폰 알렉서스이며 제국 내 공식 지위는 [미확인].
 
 ### [세이클란](src/content/locations/seiklan.mdx)
 - L24: * 회복 장면: 세이클란의 새벽 (최종 정사 여부 [미확인]).
