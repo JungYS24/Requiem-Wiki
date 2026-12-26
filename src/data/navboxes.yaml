@@ -2279,3 +2279,38 @@
     - '[[번류룡 에리스]]'
     - '[[식신 마허라]]'
     - '[[복왕]] (바르한 폰 알렉서스)'
+- id: 장의사의 사역마
+  title: 장의사의 사역마
+  theme:
+    border: '#8f3a46'
+    head: 'linear-gradient(180deg, #3a1219, #100609)'
+    body: '#0f080a'
+    title: '#f6e6e4'
+    accent: '#d9a3a0'
+  sections:
+  - label: 하트의 네 사역마
+    cards:
+    - epithet: 식신
+      name: '[[식신 마허라|마허라]]'
+      sub: '→ [[주빈]]'
+      image: /images/characters/mahoraga-roots.webp
+      focus: 80% 30%
+    - epithet: 돈신
+      name: '[[오돈]]'
+      sub: '→ [[선악마 루블|루블]], [[에이미 치르네|에이미]], [[포엘리아]]'
+      image: /images/characters/odon-portrait.webp
+      focus: 50% 20%
+    - epithet: 혈룡
+      name: '[[이카투스]]'
+      sub: '→ [[클로비스]]'
+      image: /images/characters/icatus-main.webp
+      focus: 50% 20%
+    - epithet: 극조
+      name: '[[극조 카르볼페건|카르볼페건]]'
+      sub: '→ [[염왕 아스란|아스란]]'
+      image: /images/notion-archive/stand-carbol-pegun-1.webp
+      focus: 50% 25%
+  groups:
+  - label: 옛 주인
+    items:
+    - '[[장의사 하트]]'
