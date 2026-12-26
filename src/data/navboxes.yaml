@@ -1258,7 +1258,8 @@
       image: /images/characters/millione-portrait.webp
     - epithet: 변경백
       name: '[[이미스]]'
-      image: /images/characters/imis-portrait.webp
+      image: /images/characters/imis-gwiin.webp
+      focus: 75% 4%
     - epithet: 환신천하
       name: '[[쿠링 쿠르르]]'
       image: /images/characters/kuring-kururu-portrait.webp
@@ -1462,8 +1463,8 @@
       color: '#1c3fa8'
     - epithet: 폭룡왕
       name: '[[이미스]]'
-      image: /images/characters/imis-portrait.webp
-      focus: 50% 20%
+      image: /images/characters/imis-gwiin.webp
+      focus: 75% 4%
       color: '#12a39a'
     - epithet: 우룡
       name: '[[우룡 아이저스|아이저스]]'
@@ -2235,7 +2236,8 @@
       focus: 50% 8%
     - epithet: 콧수염 남작
       name: '[[이미스]]'
-      image: /images/characters/imis-portrait.webp
+      image: /images/characters/imis-gwiin.webp
+      focus: 75% 4%
     - epithet: 만월의 계약자
       name: '[[렌 카쿠라]]'
       image: /images/characters/ren-kakura-portrait.webp
