@@ -6,9 +6,8 @@ const worlds = [
   { title: '월드 오브 그란디스', name: '그란디스', desc: '칠황의 시대', icon: '♔' },
   { title: '적명', name: '적명', desc: '붉은 석양의 대륙', icon: '☀' },
   { title: '언더왈츠', name: '언더왈츠', desc: '점복과 아르카나', icon: '☾' },
-  { title: '진혼', name: '진혼', desc: '융합된 세계', icon: '♫' },
-  { title: '엘루나스', name: '엘루나스', desc: '여신과 계승자', icon: '✧' },
   { title: '삼천세계', name: '삼천세계', desc: '귀인과 서사침식', icon: '三千' },
+  { title: '엘루나스', name: '엘루나스', desc: '여신과 계승자', icon: '✧' },
 ];
 const entries = [
   { label: '인물', namespace: 'characters', detail: '귀인·신격·계승자', icon: '♙' },
@@ -73,7 +72,7 @@ const entries = [
   .home-section h2{font-family:serif;font-size:1.3rem;font-weight:700;color:#ecdfcc;margin-bottom:.75rem}
   .section-heading{display:flex;align-items:baseline;justify-content:space-between}
   .section-heading>a{font-size:.8rem;color:#a79c9b}
-  .world-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+  .world-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
   .world-link{min-height:122px;padding:1.15rem .6rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;text-align:center;background:#201b21;border:1px solid #443942;border-radius:7px}
   .world-link:hover,.entry:hover{background:#2f242b;border-color:#9a796a;transform:translateY(-2px)}
   .world-icon{color:#bf9e79;font-size:1.65rem;line-height:1.2}.world-link strong,.entry strong{color:#f1e7d8;font-size:1rem}.world-link small,.entry small{color:#a99da0;font-size:.76rem}
