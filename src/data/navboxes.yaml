@@ -253,7 +253,8 @@
       image: /images/characters/yurian-winder-portrait.webp
     - name: '[[렌 카쿠라|🌌 렌 카쿠라]]'
       sub: 만월
-      image: /images/characters/ren-kakura-portrait.webp
+      image: /images/characters/ren-kakura-main.webp
+      focus: 62% 30%
     - name: '[[야누 실바르|⚖️ 야누 실바르]]'
       sub: 대법관
       image: /images/characters/yanu-silvar-portrait.webp
@@ -2231,7 +2232,8 @@
       focus: 75% 4%
     - epithet: 만월의 계약자
       name: '[[렌 카쿠라]]'
-      image: /images/characters/ren-kakura-portrait.webp
+      image: /images/characters/ren-kakura-main.webp
+      focus: 62% 30%
     - epithet: 류를 깨우친 사내
       name: '[[염왕 아스란|아스란]]'
       image: /images/characters/asran-flame-king-portrait.webp
