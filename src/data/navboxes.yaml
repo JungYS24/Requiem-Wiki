@@ -971,7 +971,7 @@
   - label: 제단의 서사
     items:
     - '[[필립스 프리오]]'
-    - 피니티 프리오 (아들)
+    - '[[피니티 프리오]] (아들)'
   - label: 삼천세계
     items:
     - '[[너겟 프리오]] · 제4번대 보좌'
@@ -1035,19 +1035,22 @@
     items:
     - '[[삼천세계]]'
     - '[[팔부신군]]'
+    - '[[참백궁]]'
     - '[[카르빈 성채]]'
     - '[[아수라 별채]]'
+    - '[[아천세계]]'
   - label: 天 · 데바 중앙
     items:
     - '상왕 [[파르바티 살사]]'
     - '천투천갑 [[아이테르 풀쉬메트]]'
-    - '[[라파엘라]] (1군 요정 · 임무)'
+    - '5석 [[라파엘라]] (1군 요정)'
   - label: 龍 · 나가 바다
     items:
     - 뱀신 [[비연 살무사]]
     - '[[비연 무자치]] (살무사의 형)'
     - '3석 사희 [[비연 비바리]]'
-    - 4석 너불메기
+    - 4석 [[이미스]] (제2막 이후)
+    - 옛 4석 너불메기
     - 9석 카르카르쥬
   - label: 夜叉 · 야차 북부
     items:
@@ -1079,8 +1082,9 @@
     - '식신 [[호인 레이바라]]'
     - '보좌 [[샹그리아 사사라키]]'
     - 3석 데모닉 카이저
-    - '[[식신 마허라]] (성채 지하)'
+    - '[[식신 마허라]] (보옥이 되어 주빈의 몸속)'
     - '[[겟쇼우|겟소우 (겟쇼)]] (제7석 · 삼천세계 시트)'
+    - '8석 [[주빈]] (제2막 이후)'
   - label: 관련 여정
     items:
     - '[[라피스 아퀼라]]'
@@ -2197,6 +2201,39 @@
     - '[[선호대]]'
     - '[[카가리의 심복]]'
 
+- id: 파편들의 신
+  title: 파편들의 신
+  theme:
+    border: '#4f8fd6'
+    head: 'linear-gradient(160deg, #12305c, #0a0f1e)'
+    body: '#0b1322'
+    title: 'linear-gradient(180deg, #eaf6ff, #8cc4ff 60%, #4f86d0)'
+    accent: '#a9d2ff'
+  symbol: 破片
+  groups:
+  - label: 파편들의 신
+    items:
+    - '[[라그니스 그니실라 라그송|그니실라]]'
+  - label: 세 파편
+    items:
+    - '첫 번째 [[에레티치]] (지옥 · 색욕과 질투)'
+    - '두 번째 [[코벳굴라]] (연옥 · 탐식과 탐욕)'
+    - '마지막 [[엠프리오]] (천국 · 오만과 나태)'
+  - label: 군세
+    items:
+    - '[[잿빛 돌격대]]'
+  - label: 손잡은 이
+    items:
+    - '[[종막]]'
+    - '[[메제펠리스]] (현현 계약)'
+  - label: 관련
+    items:
+    - '[[화신부활 특위]]'
+    - '[[주인 잃은 참백궁]]'
+    - '[[금창쇄]]'
+    - '[[아카샤르 아이번]]'
+    - '[[피니티 프리오]]'
+
 - id: 삼천세계의 귀인들
   title: 삼천세계의 귀인들
   theme:
@@ -2209,9 +2246,6 @@
   sections:
   - label: 현행 귀인 명부
     cards:
-    - epithet: 소녀 기계공
-      name: '[[헤르메스]]'
-      image: /images/characters/hermes-portrait.webp
     - epithet: 핏빛 남작
       name: '[[얄다바오트]]'
       image: /images/characters/yaldabaoth-main.webp
@@ -2226,7 +2260,7 @@
       name: '[[블뢰사르 프로스트|블뢰사르]]'
       image: /images/characters/bleusar-frost-portrait.webp
       focus: 50% 8%
-    - epithet: 콧수염 남작
+    - epithet: 나가 제4석
       name: '[[이미스]]'
       image: /images/characters/imis-gwiin.webp
       focus: 75% 4%
@@ -2237,14 +2271,14 @@
     - epithet: 류를 깨우친 사내
       name: '[[염왕 아스란|아스란]]'
       image: /images/characters/asran-flame-king-portrait.webp
-    - epithet: 도넛을 문 사내
+    - epithet: 마허라 제8석
       name: '[[주빈]]'
       image: /images/characters/jubin-portrait.webp
     - epithet: 꽃향기의 여인
       name: '[[클로비스]]'
       image: /images/characters/clovis-card.webp
       focus: 50% 24%
-    - epithet: 귀인을 안내해주는 천사
+    - epithet: 데바 제5석
       name: '[[라파엘라]]'
       image: /images/characters/raphaela-portrait.webp
     - epithet: 마허라 제7석
@@ -2255,6 +2289,11 @@
       name: '[[베아트리체]]'
       image: /images/characters/beatrice-portrait.webp
       focus: 50% 18%
+  - label: 명부에서 빠진 이
+    cards:
+    - epithet: 소녀 기계공
+      name: '[[헤르메스]]'
+      image: /images/characters/hermes-portrait.webp
     - epithet: 푸른 아지랑이
       name: '[[라그니스 그니실라 라그송|라그니스]]'
       image: /images/characters/samsen-ragnis.webp
@@ -2266,17 +2305,27 @@
     - '[[삼천세계]]'
     - '[[삼천세계의 여정]]'
     - '[[흩어지는 별들]] (제1막)'
+    - '[[주인 잃은 참백궁]] (제2막)'
     - '[[화신부활 특위]]'
+    - '[[초승달 컴퍼니]]'
     - '[[삼천세계의 여담과 비차원]]'
+    - '[[제2막의 여담과 비차원]]'
     - '[[서사침식]]'
     - '[[종막]]'
     - '[[금창쇄]]'
+    - '[[아천세계]]'
     - '[[팔부신군]]'
+    - '[[참백궁]]'
     - '[[아수라 별채]]'
     - '[[키드내퍼]]'
+    - '[[수정무상]]'
   - label: 관련 인물
     items:
-    - '[[메피스타]] (행방 미확인)'
+    - '[[메피스타]] (기억을 잃고 합류)'
+    - '[[피니티 프리오]]'
+    - '[[능이도사]]'
+    - '[[도란]] (겟쇼우의 정체)'
+    - '[[킹 아그라타]]'
     - '[[메리 (호문쿨루스)|메리]]'
     - '[[번류룡 에리스]]'
     - '[[식신 마허라]]'
