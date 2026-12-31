@@ -220,7 +220,8 @@
     role: 세계수
     name: 여신
     note: 자애의 여신
-    image: /images/characters/goddess-elunas-tria-portrait.webp
+    image: /images/characters/goddess-tria-garden.webp
+    focus: 50% 7%
 - id: 언더왈츠의 계약자들
   title: 언더왈츠의 계약자들
   symbol: 🎼
@@ -1428,7 +1429,7 @@
     - 17 자이콥스터
   - label: 관련 인물
     items:
-    - '[[쿠르 요격기]]'
+    - '[[쿠르 요격기]] (문지기)'
     - '[[토왕 이터널|이터널]] (전 부사)'
     - '[[코비코 크림슨]]'
   - label: 관련 문서
@@ -2111,8 +2112,8 @@
       focus: 50% 25%
     - epithet: 민간신앙
       name: '[[여신|자애의 여신 샤리아]]'
-      image: /images/characters/goddess-elunas-tria-portrait.webp
-      focus: 50% 25%
+      image: /images/characters/goddess-tria-garden.webp
+      focus: 50% 5%
     - epithet: XY
       name: 레전드리의 신
       sub: '[[레전드리]]'

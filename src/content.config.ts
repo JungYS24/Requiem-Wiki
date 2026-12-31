@@ -66,7 +66,7 @@ const navboxes = defineCollection({
     // 21 아르카나: 00, 01~20, 21의 카드 슬롯 (역사적 명부와 별개)
     arcanaSlots: z.array(z.object({
       number: z.string(), role: z.string(), name: z.string(),
-      image: z.string().optional(), crossed: z.boolean().default(false),
+      image: z.string().optional(), focus: z.string().optional(), crossed: z.boolean().default(false),
       tone: z.enum(['teal']).optional(), note: z.string().optional(),
     })).default([]),
     // 대표 세력용 색 테마 (CSS 색 값). 비우면 기본 버건디 테마

@@ -80,7 +80,7 @@ const style = t
                     'arcana-slot-world': slot.number === '21' }]}
                   aria-label={slot.number + ' ' + slot.role + ' · ' + slot.name + (slot.note ? ' · ' + slot.note : '')}>
                   <div class="arcana-slot-portrait">
-                    {slot.image ? <img src={href(slot.image)} alt="" loading="lazy" />
+                    {slot.image ? <img src={href(slot.image)} alt="" loading="lazy" style={slot.focus && `object-position:${slot.focus}`} />
                       : <span class="arcana-slot-symbol" aria-hidden="true">{slot.number === '09' ? '？' : '✦'}</span>}
                     <span class="arcana-slot-number">{slot.number}</span>
                   </div>
