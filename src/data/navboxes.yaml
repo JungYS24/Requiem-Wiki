@@ -1586,7 +1586,7 @@
     - '[[폰 바르한]]'
     - '[[언터처블 GX]]'
     - '[[좀먹는 자들]]'
-    - 부두교단
+    - '[[부두교|부두교단]]'
   - label: 고대신·마국
     items:
     - '[[만라]]'
@@ -2176,6 +2176,51 @@
     - '[[체어맨 공제회]]'
     - '[[진리]]'
     - '[[레전드리]]'
+- id: 부두교
+  title: 부두교
+  image: /images/factions/emblems/budugyo.webp
+  theme:
+    border: '#8f5a45'
+    head: 'linear-gradient(160deg, #3a0c0e, #0d0808)'
+    body: '#140c0c'
+    title: 'linear-gradient(180deg, #f7e6d6, #cfa58a 60%, #a8604a)'
+    accent: '#d9b29a'
+  sections:
+  - label: 제1숭배대상
+    cards:
+    - epithet: 고대신
+      name: '[[만라]]'
+      sub: 그란디스와 적명의 조물주
+      image: /images/characters/manra-ancient-myth.webp
+      focus: 52% 36%
+  groups:
+  - label: 부두교의 악마
+    items:
+    - '[[오펠 사사라키|주사사 오펠]]'
+  - label: 성물
+    items:
+    - '[[데블 다이스]]'
+  - label: 신자
+    items:
+    - '[[명계 통치부]] 전원'
+    - '[[사신마]]'
+    - '[[크루일 크림슨]]'
+    - '[[바르한 폰 알렉서스]]'
+    - '[[페인트 치히로]]'
+    - '[[리데온]]'
+    - '[[바르한 폰 크루타|크루타]]'
+    - '[[클로비스]]'
+    - '[[이카투스]]'
+    - '[[코비코 크림슨]]'
+    - '[[비건]]'
+    - '[[만복 스님]]'
+    - '[[엑셀바디]]'
+    - '[[오도리카]]'
+  - label: 종주국 · 기원지
+    items:
+    - '[[마국|마국 크라임]]'
+    - 그라니칸 대사막
+
 - id: 그니실라의 파편들
   title: 그니실라의 파편들
   theme:
