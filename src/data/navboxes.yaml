@@ -364,7 +364,8 @@
       image: /images/characters/rosettra-portrait.webp
     - epithet: 달의 검
       name: '[[도란]]'
-      image: /images/characters/doran-portrait.webp
+      image: /images/characters/doran-main.webp
+      focus: 50% 8%
     - epithet: 삼천세계 1군의 요정
       name: '[[라파엘라]]'
       image: /images/characters/raphaela-portrait.webp
@@ -1083,7 +1084,7 @@
     - '보좌 [[샹그리아 사사라키]]'
     - 3석 데모닉 카이저
     - '[[식신 마허라]] (보옥이 되어 주빈의 몸속)'
-    - '[[겟쇼우|겟소우 (겟쇼)]] (제7석 · 삼천세계 시트)'
+    - '7석 [[도란]] (옛 이름 [[겟쇼우]])'
     - '8석 [[주빈]] (제2막 이후)'
   - label: 관련 여정
     items:
@@ -1427,6 +1428,7 @@
     - 17 자이콥스터
   - label: 관련 인물
     items:
+    - '[[쿠르 요격기]]'
     - '[[토왕 이터널|이터널]] (전 부사)'
     - '[[코비코 크림슨]]'
   - label: 관련 문서
@@ -1454,8 +1456,8 @@
       color: '#7a35c9'
     - epithet: 갑룡왕
       name: '[[페이기가스]]'
-      image: /images/characters/peigigas-portrait.webp
-      focus: 60% 12%
+      image: /images/characters/peigigas-main.webp
+      focus: 50% 12%
       color: '#1c3fa8'
     - epithet: 폭룡왕
       name: '[[이미스]]'
@@ -1717,7 +1719,8 @@
       image: /images/characters/kikage-portrait.webp
     - epithet: 달의 도인
       name: '[[도란]]'
-      image: /images/characters/doran-portrait.webp
+      image: /images/characters/doran-main.webp
+      focus: 50% 8%
     - epithet: 토왕
       name: '[[토왕 이터널|이터널]]'
       sub: 토검성
@@ -2194,7 +2197,8 @@
       focus: 56% 23%
     - epithet: 대주역 · 달의 도인
       name: '[[도란]]'
-      image: /images/characters/doran-portrait.webp
+      image: /images/characters/doran-main.webp
+      focus: 50% 8%
   groups:
   - label: 관련
     items:
@@ -2297,9 +2301,9 @@
       name: '[[라파엘라]]'
       image: /images/characters/raphaela-portrait.webp
     - epithet: 마허라 제7석
-      name: '[[겟쇼우]]'
-      image: /images/characters/getsou-portrait.webp
-      focus: 50% 12%
+      name: '[[도란]]'
+      image: /images/characters/doran-main.webp
+      focus: 50% 8%
     - epithet: 아수라 제5석
       name: '[[베아트리체]]'
       image: /images/characters/beatrice-portrait.webp
@@ -2340,7 +2344,7 @@
     - '[[메피스타]] (그니실라가 잠식한 몸)'
     - '[[피니티 프리오]]'
     - '[[능이도사]]'
-    - '[[도란]] (겟쇼우의 정체)'
+    - '[[겟쇼우]] (도란이 백면을 쓴 이름)'
     - '[[킹 아그라타]]'
     - '[[메리 (호문쿨루스)|메리]]'
     - '[[번류룡 에리스]]'
