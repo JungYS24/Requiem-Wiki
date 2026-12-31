@@ -1017,7 +1017,7 @@
       aide: '[[라크네시온]]'
       image: /images/characters/suga-yoshihiro-portrait.webp
     - epithet: 백익
-      name: 오이란토 아즈
+      name: 오이란토 아즈란
       sub: 제6번대 · 가루다 (임시 신장 대리)
       aide: '오이란토 코카에시'
     - epithet: 갑골왕
@@ -1069,7 +1069,7 @@
     - '5석 [[베아트리체]]'
   - label: 迦樓羅 · 가루다 상공
     items:
-    - 임시 신장 대리 오이란토 아즈
+    - 임시 신장 대리 오이란토 아즈란
     - 보좌 오이란토 코카에시
     - 전 신장 오이란토 마비키
   - label: 緊那羅 · 카르빈 서부
@@ -2201,8 +2201,8 @@
     - '[[선호대]]'
     - '[[카가리의 심복]]'
 
-- id: 파편들의 신
-  title: 파편들의 신
+- id: 그니실라의 파편들
+  title: 그니실라의 파편들
   theme:
     border: '#4f8fd6'
     head: 'linear-gradient(160deg, #12305c, #0a0f1e)'
@@ -2210,29 +2210,44 @@
     title: 'linear-gradient(180deg, #eaf6ff, #8cc4ff 60%, #4f86d0)'
     accent: '#a9d2ff'
   symbol: 破片
-  groups:
-  - label: 파편들의 신
-    items:
-    - '[[라그니스 그니실라 라그송|그니실라]]'
-  - label: 세 파편
-    items:
-    - '첫 번째 [[에레티치]] (지옥 · 색욕과 질투)'
-    - '두 번째 [[코벳굴라]] (연옥 · 탐식과 탐욕)'
-    - '마지막 [[엠프리오]] (천국 · 오만과 나태)'
-  - label: 군세
-    items:
-    - '[[잿빛 돌격대]]'
-  - label: 손잡은 이
-    items:
-    - '[[종막]]'
-    - '[[메제펠리스]] (현현 계약)'
-  - label: 관련
-    items:
-    - '[[화신부활 특위]]'
-    - '[[주인 잃은 참백궁]]'
-    - '[[금창쇄]]'
-    - '[[아카샤르 아이번]]'
-    - '[[피니티 프리오]]'
+  banner:
+    text: 종막
+    link: 종막
+    color: '#d5f5e0'
+    bg: '#0a4a2a'
+  sections:
+  - label: 화신
+    cards:
+    - epithet: 화신
+      name: '[[라그니스 그니실라 라그송|그니실라]]'
+      sub: 허무 · 파편들의 섬
+      image: /images/characters/gnisila-manifest.webp
+      focus: 50% 0%
+  - label: 파편 3악마
+    cards:
+    - name: '[[에레티치]]'
+      sub: 오만 · 2번대
+      image: /images/characters/eretici.webp
+      focus: 50% 12%
+    - name: '[[코벳굴라]]'
+      sub: 음욕 · 7번대
+      image: /images/characters/covetgula.webp
+      focus: 50% 5%
+    - name: '[[엠프리오]]'
+      sub: 나태 · 1번대
+      image: /images/characters/emprio.webp
+      focus: 50% 5%
+  - label: 침식귀
+    textOnly: true
+    cards:
+    - name: '[[침식룡]]'
+      sub: 질투 · 3번대
+    - name: '[[키드내퍼]]'
+      sub: 야욕 · 5번대
+    - name: '[[텐파오니]]'
+      sub: 분노 · 4번대
+    - name: '[[식신 마허라#뿌리의 최후|식신의 뿌리]]'
+      sub: 식탐 · 8번대
 
 - id: 삼천세계의 귀인들
   title: 삼천세계의 귀인들
@@ -2321,7 +2336,7 @@
     - '[[수정무상]]'
   - label: 관련 인물
     items:
-    - '[[메피스타]] (기억을 잃고 합류)'
+    - '[[메피스타]] (그니실라가 잠식한 몸)'
     - '[[피니티 프리오]]'
     - '[[능이도사]]'
     - '[[도란]] (겟쇼우의 정체)'

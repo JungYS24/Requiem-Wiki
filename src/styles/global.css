@@ -389,6 +389,15 @@ details.ib-fold > summary::-webkit-details-marker { display: none; }
 .navbox-banner { background: var(--banner-bg, #000); border-bottom: 1px solid var(--nb-border, #444); text-align: center; padding: .55rem .5rem; font-weight: 900; font-size: 1.05rem; letter-spacing: .25em; }
 .navbox-banner a, .navbox-banner span { color: var(--banner-fg, #2ec4b6); text-decoration: none; }
 .navbox-banner a:hover { text-decoration: underline; }
+
+/* 그니실라의 파편들: 세로 삽화가 잘리지 않게 칸을 높이고, 세 파편은 휴대폰에서도 한 줄로 둔다 */
+.navbox-gnisila .navbox-card-img { aspect-ratio: 4 / 5; }
+.navbox-gnisila .navbox-cards[style*="--nb-cols:1"] { grid-template-columns: minmax(0, 34%); }
+.navbox-gnisila .navbox-cards[style*="--nb-cols:3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) {
+  .navbox-gnisila .navbox-cards[style*="--nb-cols:1"] { grid-template-columns: minmax(0, 56%); }
+  .navbox-gnisila .navbox-card-sub { font-size: .76rem; word-break: keep-all; }
+}
 .rank-member-name { display: flex; align-items: center; justify-content: center; min-width: 0; padding: .4rem .2rem; line-height: 1.35; font-size: .77rem; font-weight: 700; overflow-wrap: anywhere; color: var(--nb-accent); }
 .rank-member-name a.wikilink { color: inherit; }
 .rank-member-name a.wikilink:hover { color: #fff5d9; text-decoration: underline; }

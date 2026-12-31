@@ -81,6 +81,7 @@ const navboxes = defineCollection({
     cardImages: z.boolean().default(true), // false 면 인물 카드에 일러스트 없이 글자만
     sections: z.array(z.object({
       label: z.string(),
+      textOnly: z.boolean().default(false), // true 면 이 단만 일러스트 없이 글자만
       cards: z.array(z.object({
         name: z.string(),              // [[문서]] 링크 가능
         epithet: z.string().optional(), // '거울의 악마' 처럼 위에 붙는 이명
