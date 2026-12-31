@@ -1700,7 +1700,7 @@
     - '[[아르칸달]]'
     - '[[리유니온]]'
 - id: 카가리의 심복
-  title: 카가리의 심복 · 선호대 · 검의 길
+  title: 카가리의 심복 · 선호대 · 검의 성지
   image: /images/factions/emblems/kagari.webp
   theme:
     border: '#796a93'
@@ -2175,40 +2175,6 @@
     - '[[체어맨 공제회]]'
     - '[[진리]]'
     - '[[레전드리]]'
-- id: 선호대
-  title: 선호대 · 검의 성지
-  image: /images/factions/emblems/kagari.webp
-  theme:
-    border: '#796a93'
-    head: 'linear-gradient(180deg, #30213b, #100c17)'
-    body: '#100c17'
-    title: '#efddff'
-    accent: '#c6b5d9'
-  sections:
-  - label: 선호대 인물
-    cards:
-    - epithet: 검신
-      name: '[[카가리 쇼군]]'
-      image: /images/characters/kagari-portrait.webp
-      focus: 50% 25%
-    - epithet: 북왕
-      name: '[[북왕 코지티거|코지티거]]'
-      image: /images/characters/koji-tiger-portrait.webp
-      focus: 65% 20%
-    - epithet: 대주역 · 토왕
-      name: '[[토왕 이터널|이터널]]'
-      image: /images/characters/eternal-portrait.webp
-      focus: 56% 23%
-    - epithet: 대주역 · 달의 도인
-      name: '[[도란]]'
-      image: /images/characters/doran-main.webp
-      focus: 50% 8%
-  groups:
-  - label: 관련
-    items:
-    - '[[선호대]]'
-    - '[[카가리의 심복]]'
-
 - id: 그니실라의 파편들
   title: 그니실라의 파편들
   theme:
