@@ -2312,15 +2312,6 @@
       name: '[[베아트리체]]'
       image: /images/characters/beatrice-portrait.webp
       focus: 50% 18%
-  - label: 명부에서 빠진 이
-    cards:
-    - epithet: 소녀 기계공
-      name: '[[헤르메스]]'
-      image: /images/characters/hermes-portrait.webp
-    - epithet: 푸른 아지랑이
-      name: '[[라그니스 그니실라 라그송|라그니스]]'
-      image: /images/characters/samsen-ragnis.webp
-      focus: 50% 40%
   groups:
   - label: 세력과 이야기
     items:
@@ -2345,6 +2336,8 @@
     - '[[수정무상]]'
   - label: 관련 인물
     items:
+    - '[[헤르메스]]'
+    - '[[라그니스 그니실라 라그송|라그니스]]'
     - '[[메피스타]] (그니실라가 잠식한 몸)'
     - '[[피니티 프리오]]'
     - '[[능이도사]]'
