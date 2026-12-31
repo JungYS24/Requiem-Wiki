@@ -1,6 +1,8 @@
 // [[문서]] / [[문서|표시 텍스트]] / [[문서#문단]] / [[문서#문단|표시 텍스트]] 공용 파서.
 // 노드(remark 플러그인)와 Astro 페이지 양쪽에서 import 한다.
 
+import { slug } from 'github-slugger';
+
 export const WIKILINK_RE = /\[\[([^\[\]|#]+)(?:#([^\[\]|]+))?(?:\|([^\[\]]+))?\]\]/g;
 
 export function parseWikiLinks(text) {
@@ -58,8 +60,9 @@ export function joinBase(base, path) {
   return `${b}/${path.replace(/^\/+/, '')}`;
 }
 
+/** 문단 이름은 본문 제목의 id 와 같은 규칙(github-slugger)으로 바꾼다. 띄어쓰기는 - 가 된다. */
 export function docHref(base, title, anchor) {
-  return joinBase(base, `w/${encodeURIComponent(title)}/`) + (anchor ? `#${encodeURIComponent(anchor)}` : '');
+  return joinBase(base, `w/${encodeURIComponent(title)}/`) + (anchor ? `#${encodeURIComponent(slug(anchor))}` : '');
 }
 
 const esc = (s) =>
