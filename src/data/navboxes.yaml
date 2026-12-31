@@ -914,7 +914,7 @@
   theme: *id001
   symbol: ✧
 - id: 귀족 가문
-  title: 귀족 및 가계 · 원전의 명부
+  title: '[[귀족 가문|귀족 및 가계]] · 원전의 명부'
   theme: *id002
   groups:
   - label: 가문
@@ -1700,7 +1700,7 @@
     - '[[아르칸달]]'
     - '[[리유니온]]'
 - id: 카가리의 심복
-  title: 카가리의 심복 · 선호대 · 검의 성지
+  title: '카가리의 심복 · 선호대 · [[선호대|검의 성지]]'
   image: /images/factions/emblems/kagari.webp
   theme:
     border: '#796a93'
@@ -1905,7 +1905,7 @@
   symbol: XINZeN
 
 - id: 그란디스 4영웅
-  title: 월드 오브 그란디스 · 최초의 귀인
+  title: '월드 오브 그란디스 · [[그란디스 4영웅|최초의 귀인]]'
   sections:
   - label: 최초의 귀인 · 4영웅
     cards:
@@ -2190,11 +2190,12 @@
     color: '#d5f5e0'
     bg: '#0a4a2a'
   sections:
-  - label: 푸른 아지랑이의 신
-    textOnly: true
+  - textOnly: true
     cards:
-    - name: '[[라그니스 그니실라 라그송|그니실라]]'
+    - epithet: 푸른 아지랑이의 신
+      name: '[[라그니스 그니실라 라그송|그니실라]]'
       sub: 허무 · 파편들의 섬
+      note: 사특한 파편들의 신
   - label: 파편 3악마
     cards:
     - epithet: 첫번째 파편

@@ -41,6 +41,7 @@ const wiki = defineCollection({
 const navboxes = defineCollection({
   loader: file('src/data/navboxes.yaml'),
   schema: z.object({
+    // ' · ' 로 나눈 이름마다 같은 제목·별칭의 문서로 자동 연결. 이름이 다르면 [[문서|표시]] 로 직접 지정
     title: z.string(),
     image: z.string().optional(),
     // 세력 전용 삽화는 펼친 세력표 안에서 원본 비율로 표시한다.
@@ -80,12 +81,13 @@ const navboxes = defineCollection({
     // 인물 카드 단 (나무위키 세력 틀처럼 일러스트를 잘라 보여 줌)
     cardImages: z.boolean().default(true), // false 면 인물 카드에 일러스트 없이 글자만
     sections: z.array(z.object({
-      label: z.string(),
+      label: z.string().optional(),  // 비우면 소제목 줄 없이 카드만
       textOnly: z.boolean().default(false), // true 면 이 단만 일러스트 없이 글자만
       cards: z.array(z.object({
         name: z.string(),              // [[문서]] 링크 가능
         epithet: z.string().optional(), // '거울의 악마' 처럼 위에 붙는 이명
         sub: z.string().optional(),     // 아래 줄 (서열·소속 등)
+        note: z.string().optional(),    // sub 아래 빨간 글자 칭호
         aide: z.string().optional(),    // 이름 아래에 작게 '보좌 : 이름'
         image: z.string().optional(),   // 없으면 빈 초상
         focus: z.string().optional(),   // 자르는 위치 (object-position), 기본 '50% 20%'

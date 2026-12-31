@@ -124,6 +124,10 @@ details.toc:not([open]) .toc-chevron { transform: rotate(-90deg); }
 /* ---------- 내비게이션 박스 ---------- */
 details.navbox { border: 2px solid var(--color-burgundy); background: var(--color-slate-card); }
 details.navbox > summary { list-style: none; cursor: pointer; }
+/* 제목 이름 = 문서로 이동, 그 밖의 머리 부분 = 펼치기·접기 */
+.navbox-title-link { color: inherit; padding: .55rem .3rem; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--nb-accent, var(--color-parchment)) 65%, transparent); text-underline-offset: .28em; }
+.navbox-title-link:hover, .navbox-title-link:focus-visible { text-decoration-style: solid; }
+.navbox-head > .navbox-title { line-height: 2.1; }
 details.navbox > summary::-webkit-details-marker { display: none; }
 .navbox-head { background: #2a0f1a; color: #fff; text-align: center; font-weight: 700; font-size: .92rem; padding: .6rem; }
 .navbox-symbol { font-family: var(--font-serif, serif); font-size: 1.6rem; font-weight: 900; letter-spacing: .3em; color: var(--color-gold); margin-bottom: .2rem; }
@@ -154,10 +158,11 @@ details.navbox.navbox-themed { border-color: var(--nb-border); background: var(-
 .navbox-themed .navbox-card-name { color: var(--nb-title); background-image: var(--nb-title-bg); -webkit-background-clip: text; background-clip: text; }
 .navbox-themed .navbox-card-name a.wikilink { color: inherit; }
 .navbox-card-sub { color: var(--color-gold); font-weight: 700; font-size: .85rem; }
+.navbox-card-note { color: #ff6464; font-weight: 700; font-size: .85rem; }
 .navbox-card-aide { margin-top: .15rem; font-size: .75rem; line-height: 1.45; color: var(--nb-accent, var(--color-parchment)); word-break: keep-all; }
 .navbox-card-aide a.wikilink { color: inherit; }
 .navbox-card-under { margin-top: .5rem; padding-top: .45rem; border-top: 1px dashed var(--nb-border, var(--color-burgundy)); font-size: .92em; }
-.navbox-toggle { text-align: center; font-size: .82rem; font-weight: 700; padding: .35rem; border-top: 1px solid var(--color-burgundy); color: var(--color-parchment); }
+.navbox-toggle { text-align: center; font-size: .82rem; font-weight: 700; padding: .65rem .35rem; border-top: 1px solid var(--color-burgundy); color: var(--color-parchment); }
 .navbox-toggle:hover { background: color-mix(in srgb, var(--color-burgundy) 25%, transparent); }
 .navbox-body { border-top: 1px solid var(--color-burgundy); font-size: .88rem; }
 .navbox-row { display: flex; border-bottom: 1px solid var(--color-slate-line); }
