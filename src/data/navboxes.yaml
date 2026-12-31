@@ -2183,31 +2183,32 @@
     body: '#0b1322'
     title: 'linear-gradient(180deg, #eaf6ff, #8cc4ff 60%, #4f86d0)'
     accent: '#a9d2ff'
-  symbol: 破片
+  image: /images/icons/gnisila-flame.webp
   banner:
     text: 종막
     link: 종막
     color: '#d5f5e0'
     bg: '#0a4a2a'
   sections:
-  - label: 화신
+  - label: 푸른 아지랑이의 신
+    textOnly: true
     cards:
-    - epithet: 화신
-      name: '[[라그니스 그니실라 라그송|그니실라]]'
+    - name: '[[라그니스 그니실라 라그송|그니실라]]'
       sub: 허무 · 파편들의 섬
-      image: /images/characters/gnisila-manifest.webp
-      focus: 50% 0%
   - label: 파편 3악마
     cards:
-    - name: '[[에레티치]]'
+    - epithet: 첫번째 파편
+      name: '[[에레티치]]'
       sub: 오만 · 2번대
       image: /images/characters/eretici.webp
       focus: 50% 12%
-    - name: '[[코벳굴라]]'
+    - epithet: 두번째 파편
+      name: '[[코벳굴라]]'
       sub: 음욕 · 7번대
       image: /images/characters/covetgula.webp
       focus: 50% 5%
-    - name: '[[엠프리오]]'
+    - epithet: 마지막 파편
+      name: '[[엠프리오]]'
       sub: 나태 · 1번대
       image: /images/characters/emprio.webp
       focus: 50% 5%
