@@ -869,8 +869,8 @@
       focus: 50% 50%
     - epithet: 적왕
       name: '[[주빈]]'
-      image: /images/characters/jubin-portrait.webp
-      focus: 50% 50%
+      image: /images/characters/jubin-hongryong.webp
+      focus: 50% 6%
     - epithet: 사냥꾼
       name: '[[크리스티나]]'
       image: /images/characters/christina-portrait.webp
@@ -1260,8 +1260,8 @@
       image: /images/characters/millione-portrait.webp
     - epithet: 변경백
       name: '[[이미스]]'
-      image: /images/characters/imis-gwiin.webp
-      focus: 75% 4%
+      image: /images/characters/imis-sakurai.webp
+      focus: 50% 6%
     - epithet: 환신천하
       name: '[[쿠링 쿠르르]]'
       image: /images/characters/kuring-kururu-portrait.webp
@@ -1466,8 +1466,8 @@
       color: '#1c3fa8'
     - epithet: 폭룡왕
       name: '[[이미스]]'
-      image: /images/characters/imis-gwiin.webp
-      focus: 75% 4%
+      image: /images/characters/imis-sakurai.webp
+      focus: 50% 6%
       color: '#12a39a'
     - epithet: 우룡
       name: '[[우룡 아이저스|아이저스]]'
@@ -1916,8 +1916,8 @@
       focus: 50% 22%
     - epithet: 적왕
       name: '[[주빈]]'
-      image: /images/characters/jubin-portrait.webp
-      focus: 50% 22%
+      image: /images/characters/jubin-hongryong.webp
+      focus: 50% 6%
     - epithet: 선악마
       name: '[[선악마 루블|루블]]'
       image: /images/characters/ruble-portrait.webp
@@ -2291,8 +2291,8 @@
       focus: 50% 8%
     - epithet: 나가 제4석
       name: '[[이미스]]'
-      image: /images/characters/imis-gwiin.webp
-      focus: 75% 4%
+      image: /images/characters/imis-sakurai.webp
+      focus: 50% 6%
     - epithet: 만월의 계약자
       name: '[[렌 카쿠라]]'
       image: /images/characters/ren-kakura-main.webp
@@ -2302,7 +2302,8 @@
       image: /images/characters/asran-flame-king-portrait.webp
     - epithet: 마허라 제8석
       name: '[[주빈]]'
-      image: /images/characters/jubin-portrait.webp
+      image: /images/characters/jubin-hongryong.webp
+      focus: 50% 6%
     - epithet: 꽃향기의 여인
       name: '[[클로비스]]'
       image: /images/characters/clovis-card.webp
