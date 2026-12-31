@@ -8,7 +8,7 @@ import Notice from '../../components/Notice.astro';
 import NavBox from '../../components/NavBox.astro';
 import Gallery from '../../components/Gallery.astro';
 import { editUrl, historyUrl } from '../../lib/site';
-import { wikiIndex, backlinksOf, categoriesOf, categoryUrl, docUrl, NAMESPACES, namespaceOf, type Doc } from '../../lib/wiki';
+import { wikiIndex, backlinksOf, categoriesOf, categoryUrl, docUrl, NAMESPACES, namespaceOf, href, type Doc } from '../../lib/wiki';
 
 export async function getStaticPaths() {
   const { docs } = await wikiIndex();
@@ -45,12 +45,11 @@ const images = d.images.length ? d.images : d.image ? [{ src: d.image, caption: 
           <span>{NAMESPACES[namespaceOf(doc)] ?? ''} 문서</span>
         </p>
       </div>
-      {filePath && (
-        <div class="doc-actions flex overflow-hidden rounded border border-slate-line text-sm" data-pagefind-ignore>
-          <a href={editUrl(filePath)} target="_blank" rel="noopener">✎ 편집</a>
-          <a href={historyUrl(filePath)} target="_blank" rel="noopener">⟲ 역사</a>
-        </div>
-      )}
+      <div class="doc-actions flex overflow-hidden rounded border border-slate-line text-sm" data-pagefind-ignore>
+        {filePath && <a href={editUrl(filePath)} target="_blank" rel="noopener">✎ 편집</a>}
+        {filePath && <a href={historyUrl(filePath)} target="_blank" rel="noopener">⟲ 역사</a>}
+        <a id="doc-prev" href={href()} title="이전 문서가 없으면 대문으로 이동">← 이전</a>
+      </div>
     </div>
     {visibleAliases.length > 0 && (
       <p class="mb-2 text-sm text-mist">다른 이름: {visibleAliases.map((a) => a.split('#')[0]).join(', ')}</p>
@@ -101,6 +100,58 @@ const images = d.images.length ? d.images : d.image ? [{ src: d.image, caption: 
   </article>
 
   <script>
+    // 0) [이전]: 이 탭에서 본 문서 순서를 기억해 직전 문서로 돌아간다. 문단 이동(#)은 세지 않고, 이전 문서가 없으면 대문으로 간다.
+    {
+      type Step = { u: string; t: string; i?: number; y: number }; // i·y: 화면 맨 위에 보이던 요소의 순번과 위치
+      const marks = () => [...document.querySelectorAll('article :is(h1, h2, h3, h4, p, li, tr, summary)')];
+      const KEY = 'wiki-trail', BACK = 'wiki-trail-back';
+      const link = document.getElementById('doc-prev') as HTMLAnchorElement;
+      const home = link.href;
+      const here = location.pathname;
+      const read = (): Step[] => { try { return JSON.parse(sessionStorage.getItem(KEY) ?? '[]'); } catch { return []; } };
+      const write = (s: Step[]) => { try { sessionStorage.setItem(KEY, JSON.stringify(s.slice(-50))); } catch { /* 저장 불가: 대문으로 */ } };
+      const sync = (viaHistory: boolean) => {
+        let trail = read();
+        const seen = trail.map((s) => s.u).lastIndexOf(here);
+        if (viaHistory && seen >= 0) trail = trail.slice(0, seen + 1); // 브라우저 뒤로 가기
+        else if (trail.at(-1)?.u !== here) trail.push({ u: here, t: document.querySelector('h1')?.textContent ?? '', y: 0 });
+        write(trail);
+        const prev = trail.at(-2);
+        link.href = prev?.u ?? home;
+        link.title = prev ? `이전 문서: ${prev.t}` : '이전 문서가 없어 대문으로 이동';
+      };
+      const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+      sync(nav?.type === 'back_forward');
+      addEventListener('pageshow', (e) => { if (e.persisted) sync(true); });
+      addEventListener('pagehide', () => {
+        const trail = read();
+        const last = trail.at(-1);
+        if (last?.u !== here) return;
+        const all = marks();
+        last.i = scrollY > 0 ? all.findIndex((el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.top >= 0; }) : -1;
+        last.y = last.i >= 0 ? all[last.i].getBoundingClientRect().top : 0;
+        write(trail);
+      });
+      link.addEventListener('click', (e) => {
+        if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        const trail = read();
+        if (trail.length < 2) return;
+        write(trail.slice(0, -1));
+        try { sessionStorage.setItem(BACK, '1'); } catch { /* 무시 */ }
+      });
+      // [이전]으로 돌아온 문서는 읽던 위치로
+      try {
+        if (sessionStorage.getItem(BACK)) {
+          sessionStorage.removeItem(BACK);
+          const { i = -1, y = 0 } = read().at(-1) ?? {};
+          if (i >= 0) addEventListener('load', () => {
+            const el = marks()[i];
+            if (el) scrollTo({ top: scrollY + el.getBoundingClientRect().top - y, behavior: 'instant' });
+          }, { once: true });
+        }
+      } catch { /* 무시 */ }
+    }
+
     // 1) 문단 제목 클릭 → 해당 문단 접기/펼치기 (나무위키식)
     const body = document.querySelector('.wiki-body')!;
     const level = (el: Element) => { const m = /^H([2-4])$/.exec(el.tagName); return m ? Number(m[1]) : 0; };

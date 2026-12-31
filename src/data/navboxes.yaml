@@ -223,7 +223,7 @@
     image: /images/characters/goddess-tria-garden.webp
     focus: 50% 7%
 - id: 언더왈츠의 계약자들
-  title: 언더왈츠의 계약자들
+  title: '[[언더왈츠|언더왈츠의 계약자들]]'
   symbol: 🎼
   theme:
     border: '#b8a2e0'
@@ -643,7 +643,7 @@
     items:
     - '[[쿠링 쿠르르]]'
 - id: 엘루나스 귀인들
-  title: 엘루나스 귀인들
+  title: '[[엘루나스|엘루나스 귀인들]]'
   theme:
     border: '#7f9cc9'
     head: 'linear-gradient(180deg, #1d2a4a, #0d1428)'
@@ -1442,7 +1442,7 @@
     - '[[온 더 RX]]'
     - '[[네이처 유니온]]'
 - id: 칠계룡
-  title: 칠계룡
+  title: '[[용종|칠계룡]]'
   symbol: 七鶏竜
   theme:
     border: '#5b5566'
@@ -2316,7 +2316,7 @@
     - '[[식신 마허라]]'
     - '[[복왕]] (바르한 폰 알렉서스)'
 - id: 장의사의 사역마
-  title: 장의사의 사역마
+  title: '[[장의사 하트|장의사의 사역마]]'
   theme:
     border: '#8f3a46'
     head: 'linear-gradient(180deg, #3a1219, #100609)'
