@@ -2404,7 +2404,7 @@
   - cols: 1
     cards:
     - epithet: '하데스'
-      name: '셀 브레이커'
+      name: '[[셀 브레이커]]'
       color: '#0b0b0d'
   - cols: 5
     cards:
@@ -2415,7 +2415,7 @@
       name: '???'
       color: '#f07c1b'
     - epithet: '아폴론'
-      name: '쿤 모스틱스'
+      name: '[[쿤 모스틱스]]'
       color: '#f6d32d'
     - epithet: '아르테미스'
       name: '???'
@@ -2433,7 +2433,7 @@
       name: '???'
       color: '#f58bb8'
     - epithet: '디오니소스'
-      name: '주파'
+      name: '[[주파]]'
       color: '#7a35c9'
     - epithet: '아레스'
       name: '???'
