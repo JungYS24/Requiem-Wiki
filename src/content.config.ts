@@ -80,9 +80,11 @@ const navboxes = defineCollection({
     }).optional(),
     // 인물 카드 단 (나무위키 세력 틀처럼 일러스트를 잘라 보여 줌)
     cardImages: z.boolean().default(true), // false 면 인물 카드에 일러스트 없이 글자만
+    epithetQuotes: z.boolean().default(true), // false 면 이명을 따옴표 없이 표시
     sections: z.array(z.object({
       label: z.string().optional(),  // 비우면 소제목 줄 없이 카드만
       textOnly: z.boolean().default(false), // true 면 이 단만 일러스트 없이 글자만
+      cols: z.number().int().positive().optional(), // 카드 열 수 고정. 모바일에서도 유지 (비우면 장수에 따라 자동)
       cards: z.array(z.object({
         name: z.string(),              // [[문서]] 링크 가능
         epithet: z.string().optional(), // '거울의 악마' 처럼 위에 붙는 이명

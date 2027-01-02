@@ -131,7 +131,7 @@ const style = t
       {entry.data.sections.map((sec) => (
         <div class="navbox-section">
           {sec.label && <div class="navbox-section-head"><span class="navbox-title">{sec.label}</span></div>}
-          <div class="navbox-cards" style={`--nb-cols:${sec.cards.length <= 4 ? sec.cards.length : sec.cards.length % 4 === 0 ? 4 : sec.cards.length % 3 === 0 ? 3 : 4}`}>
+          <div class:list={["navbox-cards", { "navbox-cards-fixed": sec.cols }]} style={`--nb-cols:${sec.cols ?? (sec.cards.length <= 4 ? sec.cards.length : sec.cards.length % 4 === 0 ? 4 : sec.cards.length % 3 === 0 ? 3 : 4)}`}>
             {sec.cards.map((c) => (
               <div class:list={["navbox-card", { "navbox-card-colored": c.color }]} style={cardColor(c.color)}>
                 {entry.data.cardImages && !sec.textOnly && (id === '팔부신군' && !c.image ? (sec.label === '신장' && <div class="navbox-card-img" aria-hidden="true" />) : portraitLink(c.name) ? (
@@ -144,7 +144,7 @@ const style = t
                   </div>
                 ))}
                 <div class="navbox-card-text">
-                  {c.epithet && <div class="navbox-card-epithet">'{c.epithet}'</div>}
+                  {c.epithet && <div class="navbox-card-epithet">{entry.data.epithetQuotes ? `'${c.epithet}'` : c.epithet}</div>}
                   <div class="navbox-card-name" set:html={link(c.name)} />
                   {c.sub && <div class="navbox-card-sub" set:html={link(c.sub)} />}
                   {c.note && <div class="navbox-card-note" set:html={link(c.note)} />}

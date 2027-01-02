@@ -356,6 +356,16 @@ details.ib-fold > summary::-webkit-details-marker { display: none; }
 .navbox-card-colored .navbox-card-text { flex: 1; background: var(--card-color); color: var(--card-ink); }
 .navbox-card-colored .navbox-card-epithet, .navbox-card-colored .navbox-card-sub { color: inherit; }
 .navbox-themed .navbox-card-colored .navbox-card-name { color: inherit; background: none; }
+/* 열 수를 고정한 단: 모바일에서도 같은 배치를 유지하고 글자만 줄인다 */
+.navbox-cards.navbox-cards-fixed { grid-template-columns: repeat(var(--nb-cols), minmax(0, 1fr)); justify-content: stretch; }
+.navbox-cards-fixed .navbox-card-name, .navbox-cards-fixed .navbox-card-epithet { word-break: keep-all; }
+@media (max-width: 640px) {
+  .navbox-cards-fixed[style*="--nb-cols:5"] .navbox-card-text { padding: .5rem .1rem .6rem; }
+  .navbox-cards-fixed[style*="--nb-cols:5"] .navbox-card-epithet { font-size: .7rem; letter-spacing: -.02em; }
+  .navbox-cards-fixed[style*="--nb-cols:5"] .navbox-card-name { font-size: .86rem; line-height: 1.35; }
+}
+/* 표 안의 담당 색 이름칸 */
+.color-chip { display: inline-block; min-width: 3.6em; padding: .1rem .55rem; border: 1px solid #8a8792; border-radius: .25rem; text-align: center; font-weight: 700; }
 
 /* 칠계룡: 일곱 용을 세로 초상으로 한 줄에. 좁은 화면에서는 첫 용을 넓게, 나머지는 두 칸씩. */
 .navbox-seven-dragons .navbox-cards { grid-template-columns: repeat(7, minmax(0, 1fr)); }
