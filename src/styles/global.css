@@ -364,6 +364,9 @@ details.ib-fold > summary::-webkit-details-marker { display: none; }
   .navbox-cards-fixed[style*="--nb-cols:5"] .navbox-card-epithet { font-size: .7rem; letter-spacing: -.02em; }
   .navbox-cards-fixed[style*="--nb-cols:5"] .navbox-card-name { font-size: .86rem; line-height: 1.35; }
 }
+/* 칭호 띠: 칸 색과 상관없이 회색 글씨가 읽히도록 어두운 바탕을 깐다 */
+.navbox-card-caption { display: grid; place-items: center; padding: .25rem .2rem; background: #17161b; color: #b4b1bb; text-align: center; font-size: .76rem; line-height: 1.35; word-break: keep-all; }
+@media (max-width: 640px) { .navbox-cards-fixed[style*="--nb-cols:5"] .navbox-card-caption { min-height: 2.35rem; font-size: .68rem; letter-spacing: -.02em; } }
 /* 표 안의 담당 색 이름칸 */
 .color-chip { display: inline-block; min-width: 3.6em; padding: .1rem .55rem; border: 1px solid #8a8792; border-radius: .25rem; text-align: center; font-weight: 700; }
 

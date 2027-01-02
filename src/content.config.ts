@@ -89,6 +89,7 @@ const navboxes = defineCollection({
         name: z.string(),              // [[문서]] 링크 가능
         epithet: z.string().optional(), // '거울의 악마' 처럼 위에 붙는 이명
         sub: z.string().optional(),     // 아래 줄 (서열·소속 등)
+        caption: z.string().optional(), // 칸 맨 아래 어두운 띠에 작은 회색 글씨로 넣는 칭호
         note: z.string().optional(),    // sub 아래 빨간 글자 칭호
         aide: z.string().optional(),    // 이름 아래에 작게 '보좌 : 이름'
         image: z.string().optional(),   // 없으면 빈 초상
